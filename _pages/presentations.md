@@ -6,7 +6,7 @@ classes: presentations-page
 excerpt: "Invited talks, conference presentations, and posters on wildfire smoke, atmospheric chemistry, and air quality."
 ---
 
-<p class="page__updated">Updated November 30, 2026</p>
+<p class="page__updated">Updated September 11, 2026</p>
 
 ## Invited talks
 - **L. Jin** (2027): A Satellite View of Ozone Chemistry from Fresh Biomass-Burning Plumes to Downwind Cities. *Invited presentation in the Regional Air Quality session, 29th Conference on Atmospheric Chemistry, 107th AMS Annual Meeting, Denver, CO, January 10–14, 2027.*
