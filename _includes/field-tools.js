@@ -8,15 +8,15 @@ function mountTools(ui) {
     c130: {
       name:'WE-CAN · C‑130',
       story:[
-        'In 2018, the NSF/NCAR C‑130 sampled 27 plumes near wildfires in the western U.S. Three widely used fire inventories listed every fire we sampled. We used data from the full campaign to check how much those fires emitted.',
-        '2018 年，NSF/NCAR 的 C‑130 在美国西部的火场附近观测了 27 股烟。三套常用的野火排放清单都记录了这些火灾。至于排放量估得准不准，我们用整个观测期间的数据做了检验。'
+        'The NSF/NCAR C‑130 sampled 27 fresh smoke plumes in the western U.S. Repeated passes through individual plumes showed how quickly the chemistry changed as the smoke drifted downwind.',
+        'NSF/NCAR 的 C‑130 在美国西部的火场附近采集了 27 股烟羽的样本。飞机多次穿过同一股烟羽，我们就能对比前后的观测结果，看烟雾的成分变得有多快。'
       ]
     },
     dc8: {
       name:'FIREX-AQ · DC‑8',
       story:[
-        'In 2019, NASA’s DC‑8 sampled smoke from a different set of fires. We saw the same pattern as in WE-CAN: most organic gases were more abundant in the smoke than GEOS-Chem predicted.',
-        '2019 年，NASA 的 DC‑8 飞机在别的火场也测到了相似的结果。和前一年一样，烟里大多数有机气体的浓度都比 GEOS-Chem 模型预测的高。'
+        'In 2019, NASA’s DC‑8 sampled smoke from a different set of fires. We compared those measurements with GEOS-Chem predictions to see whether the model showed the same biases across two fire seasons.',
+        '2019 年，NASA 的 DC‑8 在其他火场采集了烟雾样本。我们把这批观测数据和 GEOS-Chem 的模拟结果作了对比，看看前一年发现的偏差是否再次出现。'
       ]
     }
   };
@@ -25,14 +25,14 @@ function mountTools(ui) {
       name: ['TEMPO and TROPOMI','TEMPO 和 TROPOMI'],
       type: ['Satellite instruments','卫星观测'],
       intro: [
-        'TEMPO scans North America about once an hour during daylight. It shows how air pollution changes over the course of a day.',
-        '白天，TEMPO 大约每小时观测一次北美。把早上和下午的观测图放在一起，就能看出空气污染有哪些变化。'
+        'Aircraft and ground stations give us detailed measurements at specific locations. Satellites let us see how air pollution varies across entire regions.',
+        '飞机和地面站能细致地观测局地的大气成分。借助卫星，我们还能看到污染物在整个区域的分布。'
       ],
       use: [
-        'TROPOMI covers nearly the whole globe each day, so researchers can compare air pollution across regions.',
-        'TROPOMI 每天的观测范围几乎覆盖全球，方便研究人员比较不同地区的空气污染情况。'
+        'TEMPO scans North America about once an hour during daylight, showing how pollution changes throughout the day. TROPOMI maps nearly the entire globe each day, so we can compare pollution across regions and fire seasons.',
+        '白天，TEMPO 大约每小时扫描一次北美，能看出空气污染从早到晚的变化。TROPOMI 每天的观测范围几乎覆盖全球，方便我们比较不同地区、不同年份野火季的空气污染情况。'
       ],
-      caption: ['Both instruments map gases such as nitrogen dioxide and formaldehyde.', '两台仪器都能观测大气中二氧化氮和甲醛等气体的分布。'],
+      caption: ['Both instruments map nitrogen dioxide and formaldehyde, two gases that help us study ozone formation.', '两台仪器都能观测二氧化氮和甲醛的分布，帮助我们研究臭氧是怎样生成的。'],
       links: [
         ['NASA · TEMPO', 'NASA · TEMPO', 'https://weather.ndc.nasa.gov/tempo/mission.html'],
         ['ESA · TROPOMI', 'ESA · TROPOMI', 'https://esoc.esa.int/content/sentinel-5p']
@@ -42,8 +42,8 @@ function mountTools(ui) {
       name: ['WE-CAN and FIREX-AQ', 'WE-CAN 和 FIREX-AQ'],
       type: ['Aircraft campaigns', '飞机观测'],
       use: [
-        'Research planes crossed the smoke repeatedly as it drifted downwind. I use those measurements to study what fires emit and how the mixture changes along the way.',
-        '科研飞机在离火场不同距离的地方反复穿过烟带。我用这些数据研究野火排出了哪些气体，烟飘远后成分又有什么变化。'
+        'Research aircraft sample wildfire smoke near the fire and farther downwind. I use these measurements to study what fires emit and how chemical reactions change the smoke as it travels.',
+        '科研飞机既在火场附近采样，也追踪随风飘远的烟雾。我用这些数据研究野火排放了哪些物质，以及它们在大气中发生了哪些化学变化。'
       ],
       links: [
         ['WE-CAN', 'WE-CAN 项目', 'https://www.eol.ucar.edu/field_projects/we-can'],
@@ -52,17 +52,17 @@ function mountTools(ui) {
       studies: ['emissions','age']
     },
     station: {
-      name: ['Ground measurements in Missoula', '米苏拉的地面观测'],
+      name: ['Wildfire smoke at ground level', '野火烟雾的地面观测'],
       type: ['Missoula Science Observatory (MSO)', '米苏拉科学观测站（MSO）'],
       intro: [
-        'In September 2020, smoke from fires across the western U.S. reached Missoula, Montana. Much of it had traveled for days.',
-        '2020 年 9 月，美国西部多地的野火烟雾飘到了蒙大拿州米苏拉市。不少烟雾已经在空中飘了好几天。'
+        'Wildfire smoke can travel for days before reaching a community. The gases we measure at ground level offer clues to how the smoke changed along the way.',
+        '野火烟雾有时要飘上好几天才到城里。看看烟里还剩下哪些气体、各有多少，就能推断烟雾在途中发生了哪些变化。'
       ],
       use: [
-        'We tracked hourly averages for 75 organic gases at the observatory. Together with local ozone and fine particle measurements, these data showed what people were breathing far from the fires.',
-        '我们在观测站测了 75 种有机气体，算出每小时的平均浓度，再结合当地的臭氧和细颗粒物数据，看看远离火场的人们吸进了哪些污染物。'
+        'In September 2020, we combined hourly measurements of 75 organic gases in Missoula, Montana, with local ozone and fine particle data. We used these observations to identify the pollutants people breathed and assess potential health risks.',
+        '2020 年 9 月，野火烟雾笼罩了蒙大拿州米苏拉市。我们在当地逐小时跟踪 75 种有机气体的浓度变化，再结合臭氧和细颗粒物的监测数据，了解居民吸入了哪些污染物，并评估潜在的健康风险。'
       ],
-      caption: ['Ground stations can pick up changes in smoke chemistry far from a fire.', '烟飘了几天，地面观测仍能看出它的成分在途中发生了哪些变化。'],
+      caption: ['The chemical composition of aged smoke offers clues to what happened along the way.', '烟雾抵达地面时的化学组成，能为了解它在途中发生的变化提供线索。'],
       links: [
         ['Missoula data', '米苏拉观测数据', 'https://doi.org/10.5281/zenodo.18209324'],
         ['Methods', '观测方法', 'https://acp.copernicus.org/articles/26/11047/2026/#section2']
@@ -73,14 +73,14 @@ function mountTools(ui) {
       name: ['GEOS-Chem', 'GEOS-Chem'],
       type: ['Atmospheric chemistry model', '大气化学模型'],
       intro: [
-        'GEOS-Chem is an open-source model. It uses weather and emissions data to simulate where smoke travels and how its chemistry changes.',
-        'GEOS-Chem 是一个开源大气化学模型。它根据气象和排放数据，模拟烟雾往哪儿飘、成分怎么变。'
+        'GEOS-Chem is an open-source atmospheric chemistry model. It simulates how pollutants enter the air, travel with the wind and react with other chemicals.',
+        'GEOS-Chem 是一个开源大气化学模型。它能模拟污染物如何进入大气、随风飘到哪里，又会发生哪些化学反应。'
       ],
       use: [
-        'For each aircraft measurement, I check what the model predicted at that time, place and altitude. I can then see which gas concentrations it got right and which it missed.',
-        '我按飞机采样的时间、地点和高度，找出模型里对应的气体浓度。再和实测值一比，就知道哪些气体的浓度算高了，哪些算低了。'
+        'I compare model predictions with aircraft measurements at the same time, location and altitude. When the two disagree, I change the emissions or chemistry in the model to test what might explain the difference.',
+        '我沿着科研飞机的航线，对比同一时间、地点和高度的模拟值与实测值。如果两者对不上，我就调整模型中的排放量或化学反应，看看偏差可能出在哪里。'
       ],
-      caption: ['The dashed line traces a flight through the model grid.', '虚线是飞行路线，方格是模型网格。'],
+      caption: ['The dashed line follows the aircraft’s path through the model grid.', '方格是模型网格，虚线是飞机穿过网格的航线。'],
       links: [
         ['GEOS-Chem project', 'GEOS-Chem 官网', 'https://geoschem.github.io/'],
         ['Documentation', '模型使用指南', 'https://geos-chem.readthedocs.io/en/stable/']
