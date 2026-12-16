@@ -173,9 +173,13 @@ html:has(.frozen,dialog[open]) .equipment *{animation-play-state:paused}
 #study.reading:lang(zh-Hans) #question{line-height:1.31;letter-spacing:0}
 #study.reading #finding{line-height:1.52;margin-top:.68rem}
 #study.reading:lang(zh-Hans) #finding{line-height:1.68}
-#study .citation{font-size:.875rem;font-weight:450;line-height:1.4;margin:.73rem 0 1.18rem;color:var(--soft)}
-.citation a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--line);text-underline-offset:.19em}
-.citation a:is(:hover,:focus-visible){color:var(--brand);text-decoration-color:currentColor}
+#study .citation{position:relative;font-size:.9rem;font-weight:450;line-height:1.7;margin:.73rem 0 1.18rem;color:var(--soft)}
+.citation a{display:inline-block;color:var(--brand);font-weight:580;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em}
+.citation a:is(:hover,:focus-visible){color:var(--accent)}
+.citation a::after{content:" ↗";font-size:.9em}
+#related-paper{white-space:nowrap}
+#study .citation [role=tooltip]{white-space:normal}
+#next.has-next::after{content:" →"}
 .note-actions{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap;padding-top:.85rem;border-top:1px solid var(--line)}
 #study #again{color:var(--soft);font-size:.94rem;min-height:44px}
 #study #again:is(:hover,:focus-visible){color:var(--accent)}

@@ -38,7 +38,8 @@
       item.classList.remove("dismissed");
       if(!tip)return;
       const rect=link.getBoundingClientRect();
-      if(item.classList.contains("research-citation")){
+      // In a quiz the tooltip is aligned to the whole citation row inside the dialog.
+      if(item.classList.contains("research-citation") && !item.closest("dialog")){
         const center=(rect.width-tip.offsetWidth)/2;
         tip.style.left=Math.max(8-rect.left,Math.min(center,root.clientWidth-8-rect.left-tip.offsetWidth))+"px";
       }

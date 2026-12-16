@@ -6,7 +6,12 @@ layout: field
       <svg class="flock" viewBox="0 0 125 77" aria-hidden="true" fill="currentColor">
         <path d="M6 36q13-6 23 2 6-11 22-10-16 4-20 15Q23 35 6 36Zm51-18Q69 16 75 21 82 13 95 15 83 16 76 26 69 19 57 18Zm22 35q11-7 19 0 5-8 18-8-12 4-17 13-8-7-20-5Z"/>
       </svg>
-      <h1 id="headline"><span data-zh="从山火到">From wildfires to </span><em data-zh="我们呼吸的空气">the air we breathe</em><span class="period" data-zh=""></span></h1>{% unless page.view == "home" %}<p data-zh="几百公里外烧起山火，烟却能飘到你窗前。这一路上，烟发生了哪些变化？">A fire hundreds of miles away can send smoke to your doorstep. What happens to it along the way?</p>{% endunless %}
+      <h1 id="headline"><span data-zh="从山火到">From wildfires to </span><em data-zh="我们呼吸的空气">the air we breathe</em><span class="period" data-zh=""></span></h1>
+      {% if page.view == "home" %}
+      <p class="study-jump"><span data-zh="这四道互动题来自">Four interactive quizzes based on </span><a href="#lib-title"><span data-zh="三篇已发表的论文">three published studies</span><span aria-hidden="true"> ↓</span></a></p>
+      {% else %}
+      <p data-zh="几百公里外烧起山火，烟却能飘到你窗前。这一路上，烟发生了哪些变化？">A fire hundreds of miles away can send smoke to your doorstep. What happens to it along the way?</p>
+      {% endif %}
 
     </div>
     <div class="scene-frame">
@@ -176,6 +181,9 @@ layout: field
           <p class="meta"><a lang="en" href="https://doi.org/{{ paper.doi }}" aria-describedby="paper-title-{{ study.slug }}">{{ study.short }} · {{ study.date }}</a><span role="tooltip" id="paper-title-{{ study.slug }}"><strong lang="en">{{ paper.journal | escape }}</strong><br><span data-zh="{{ study.paperTitleZh | escape }}">{{ paper.title | escape }}</span></span></p>
           <h3 data-zh="{{ study.title[1] | escape }}">{{ study.title[0] | escape }}</h3>
           <p class="takeaway" data-zh="{{ study.finding[1] | escape }}">{{ study.finding[0] | escape }}</p>
+          {% if study.additionalFinding %}
+          <p class="takeaway" data-zh="{{ study.additionalFinding[1] | escape }}">{{ study.additionalFinding[0] | escape }}</p>
+          {% endif %}
         </div>
       </article>
     {% endfor %}

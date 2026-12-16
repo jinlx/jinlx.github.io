@@ -311,6 +311,12 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 [data-page=home] .footrow{padding-block:clamp(1.45rem,2.45vw,2.1rem)}
 [data-page=home] .footrow h2{font-size:clamp(1.5rem,2.15vw,1.85rem);margin-bottom:.4rem}
 [data-page=home] .headline p{margin-top:.62rem;max-width:36rem;font-size:clamp(1.05rem,1.31vw,1.125rem);line-height:1.42;text-wrap:balance}
+[data-page=home] .headline .study-jump{margin-top:.42rem;line-height:1.4;color:var(--soft);font-size:clamp(.95rem,1.25vw,1.08rem)}
+.study-jump>span{display:inline-block}
+.study-jump>span:lang(en){margin-right:.23em}
+.study-jump a{color:var(--brand);font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.study-jump a:is(:hover,:focus-visible){color:var(--accent)}
+#lib-title{scroll-margin-top:1.25rem}
 .spotlight{display:inline-flex;align-items:center;gap:.55rem;margin-top:.32rem;min-height:44px;font-weight:650;font-size:1rem;color:var(--brand)}
 .spotlight span:last-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.23em}
 .spotlight:hover{color:var(--accent)}

@@ -157,6 +157,17 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
     $("#question").textContent=view.heading[language];
     $("#finding").textContent=view.body[language];
   }
+  function citePaper(id,study){
+    const anchor=$("#"+id), tip=$("#"+id+"-title");
+    anchor.href="https://doi.org/"+study.doi;
+    anchor.textContent=(study.short||study.journal)+" "+study.date;
+    // Reuse the translated paper title already shown under What we found.
+    const title=$("#paper-title-"+study.slug+" span");
+    tip.replaceChildren();
+    add(tip,"strong",study.journal).lang="en";
+    add(tip,"br");
+    add(tip,"span",title?.textContent||study.slug);
+  }
   function reveal(selection,direct=false){
     const s=stops[active];
     // A shortcut to a finding should leave its map question available.
@@ -185,14 +196,19 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
     compare(0);
     $("#takeaway").setAttribute("aria-live","polite");
     $("#question").removeAttribute("aria-describedby");
-    const study=studies[s.study];
-    const journal=study.short||study.journal;
-    $("#original").href="https://doi.org/"+study.doi;
-    $("#original").textContent=study.citeAs
-      ? study.citeAs+" ("+study.date+"), "+journal
-      : journal+" ("+study.date+")";
+    const related=studies[s.relatedStudy];
+    $("#paper-label").textContent=related?tr("Related papers:","相关论文："):tr("Paper:","论文原文：");
+    citePaper("original",studies[s.study]);
+    $("#related-paper").hidden=!related;
+    if(related)citePaper("related",related);
+    else{
+      $("#related").removeAttribute("href");
+      $("#related").textContent="";
+      $("#related-title").replaceChildren();
+    }
     const todo=stops.map((_,n)=>(active+n+1)%stops.length).find(n=>n!==active && !visited.has(n));
     $("#next").textContent=todo===undefined ? tr("Back to the scene","回到主画面"):tr("Next quiz","下一题");
+    $("#next").classList.toggle("has-next",todo!==undefined);
     $("#next").onclick=()=>todo===undefined?panel.close():showStudy(todo);
     panel.scrollTop=0;
     $("#book-title").focus({preventScroll:true});

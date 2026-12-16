@@ -28,7 +28,11 @@
         <button class="reveal plain" type="button" data-zh="看答案">Show answer</button>
       </div>
       <div id="answer" hidden>
-        <p class="citation"><a id="original" lang="en"></a></p>
+        <p class="citation">
+          <span id="paper-label"></span>
+          <span class="research-citation"><a id="original" lang="en" aria-describedby="original-title"></a><span role="tooltip" id="original-title"></span></span>
+          <span id="related-paper" hidden><span aria-hidden="true"> · </span><span class="research-citation"><a id="related" lang="en" aria-describedby="related-title"></a><span role="tooltip" id="related-title"></span></span></span>
+        </p>
         <div class="note-actions">
           <button id="again" type="button" class="plain" data-zh="再猜一次">Try again</button>
           <button id="next" type="button"></button>
