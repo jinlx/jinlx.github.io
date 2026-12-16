@@ -1,85 +1,43 @@
 ---
+layout: field-page
 title: "Research"
 permalink: /research/
 author_profile: true
 classes: research-page
-excerpt: "Four connected research themes spanning wildfire-smoke emissions, evolving chemistry, chemical mechanisms, and health-relevant pollutant exposure."
+excerpt: "Lixu Jin studies wildfire emissions, smoke chemistry and exposure to air pollution using aircraft, ground stations, satellites and atmospheric models."
+last_modified_at: "2026-12-15"
 redirect_from:
   - /researches/
 ---
 
-<p class="page__updated">Updated October 12, 2026</p>
+<p class="page__updated">Updated December 15, 2026</p>
 
-## From plumes to people
+<h2 id="from-plumes-to-people">From plumes to people</h2>
+<p>I study how wildfire emissions and atmospheric chemistry shape the air people breathe downwind.</p>
+<p>I combine aircraft, ground and satellite observations with atmospheric models to quantify wildfire emissions and trace how gases in smoke react to form ozone and fine particles. My goal is to use what we learn from individual smoke plumes to better predict air quality and human exposure across entire regions.</p>
 
-My research asks where atmospheric models diverge from observations and what those differences reveal about wildfire emissions and smoke chemistry. I combine aircraft and surface measurements, chemical-mechanism development, and atmospheric modeling to investigate fresh and aged smoke.
+{% include field-research-figure.html %}
 
-My satellite work extends these questions across fires, regions, and atmospheric conditions. By combining satellite and surface observations, I test how broadly our understanding of smoke chemistry in individual plumes explains regional smoke–ozone relationships.
+<h2 id="emissions">What share of VOC emissions comes from wildfires?</h2>
 
-<nav class="research-jump-links" aria-label="Research topics">
-  <a href="#emissions">Emissions</a>
-  <span aria-hidden="true">·</span>
-  <a href="#smoke-evolution">Smoke evolution</a>
-  <span aria-hidden="true">·</span>
-  <a href="#furanoid-chemistry">Furanoid chemistry</a>
-  <span aria-hidden="true">·</span>
-  <a href="#exposure-health">Exposure and health</a>
-</nav>
+<p>An emissions inventory can miss a fire entirely or underestimate how much vegetation burned in a fire it records. I test satellite-based inventories in the GEOS-Chem model using data from the WE-CAN and FIREX-AQ aircraft campaigns and ground measurements of carbon monoxide (CO). The aircraft measurements also reveal volatile organic compounds (VOCs) that the model omits. Accounting for those gases helps me estimate how much wildfires contribute to a region’s total VOC emissions.</p>
 
-<figure class="research-figure">
-  <a class="research-figure__link" href="/images/research_theme.jpg" data-no-lightbox aria-label="Open the full-size research schematic">
-    <img
-      src="/images/research_theme.jpg"
-      alt="Schematic linking satellite, aircraft, and surface observations with atmospheric models to trace wildfire smoke from emissions to community exposure."
-      width="871"
-      height="400"
-    />
-  </a>
-  <figcaption>Observations and models connect wildfire emissions to the air people breathe. <a href="/images/research_theme.jpg" data-no-lightbox>Open the full-size schematic</a>. <span class="research-figure__mobile-hint">Tap the figure to enlarge it.</span></figcaption>
-</figure>
+<p class="research-citations"><strong>Related publications:</strong> <span class="research-citation"><a href="https://doi.org/10.5194/acp-23-5969-2023" aria-describedby="research-paper-1">Jin et al., 2023, <em>ACP</em></a><span role="tooltip" id="research-paper-1">Constraining emissions of volatile organic compounds from western US wildfires with WE-CAN and FIREX-AQ airborne observations</span></span> <span aria-hidden="true">·</span> <span class="research-citation"><a href="https://doi.org/10.5194/acp-26-11047-2026" aria-describedby="research-paper-2">Jin et al., 2026, <em>ACP</em></a><span role="tooltip" id="research-paper-2">Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city</span></span></p>
 
-## 1. How much do western U.S. wildfires emit? {#emissions}
+<h2 id="smoke-evolution">What controls ozone formation as smoke ages?</h2>
 
-I study both the amount of gases released by wildfires and the chemical diversity of those emissions. I combine aircraft observations of fresh plumes, satellite-derived fire inventories, ground measurements of aged smoke, and GEOS-Chem sensitivity simulations to examine these questions.
+<p>I use repeated aircraft measurements of a plume and a chemical box model to estimate its cumulative exposure to hydroxyl radicals (OH). This measure of chemical age helps explain why ozone forms at different rates in plumes that have spent the same time in the air. In some fresh plumes, VOCs limit ozone production either alone or together with nitrogen oxides (NOₓ). Within hours, NOₓ can become the main limiting factor. I test whether indicators developed for urban air can identify that shift in smoke.</p>
 
-In our western U.S. tests, three fire inventories generally detected the large fires sampled by aircraft, yet simulated fire-related increases in carbon monoxide (CO) and several directly emitted volatile organic compounds (VOCs) were only about one-third to one-seventh as large as observed. Finding the fires was not enough to quantify the gases they released.
+<p class="research-citations"><strong>Related publications:</strong> <span class="research-citation"><a href="https://doi.org/10.1126/sciadv.ads2157" aria-describedby="research-paper-3">Jin et al., 2026, <em>Sci. Adv.</em></a><span role="tooltip" id="research-paper-3">Ozone photochemistry in fresh biomass burning smoke over the United States</span></span> <span aria-hidden="true">·</span> <span class="research-citation"><a href="https://doi.org/10.5194/acp-26-11047-2026" aria-describedby="research-paper-4">Jin et al., 2026, <em>ACP</em></a><span role="tooltip" id="research-paper-4">Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city</span></span></p>
 
-The biomass-burning VOCs represented in GEOS-Chem accounted for only about half of the total VOC-to-CO emission ratio measured across 161 compounds. After accounting for both gaps, we estimated that wildfires supplied about 45% of western U.S. primary VOC emissions during the active 2018 fire season.
+<h2 id="furanoid-chemistry">Which reactions must air quality models capture?</h2>
 
-Increasing emissions alone does not fix every pollutant. In a separate aged-smoke test, tripling modeled biomass-burning VOC and CO emissions improved several gases but could not correct gases and PM₂.₅ at the same time. These results connect the emissions question to how the mixture changes as smoke ages.
+<p>Air quality models often group gases that react in similar ways. When I develop chemical mechanisms for wildfire smoke, I use aircraft observations to test how these simplifications affect predictions of ozone and fine particles. My current work focuses on furanoids, a family of organic compounds that some models omit or track only through their first oxidation step. I use laboratory data, aircraft observations and a global atmospheric model to investigate how much glyoxal and secondary organic aerosol form in subsequent reactions.</p>
 
-**Related publications.** [Jin et al., 2023, *ACP*](/publications/2023-wildfire-voc-emissions/) ([paper](https://doi.org/10.5194/acp-23-5969-2023)) · [Jin et al., 2026, *ACP*](/publications/2026-aged-wildfire-smoke/) ([paper](https://doi.org/10.5194/acp-26-11047-2026))
+<p class="research-citations"><strong>Related publications:</strong> <span class="research-citation"><a href="https://doi.org/10.1126/sciadv.ads2157" aria-describedby="research-paper-5">Jin et al., 2026, <em>Sci. Adv.</em></a><span role="tooltip" id="research-paper-5">Ozone photochemistry in fresh biomass burning smoke over the United States</span></span> <span aria-hidden="true">·</span> <span class="research-citation"><a href="https://doi.org/10.1039/D2EA00063F" aria-describedby="research-paper-6">Permar et al., 2023, <em>Environ. Sci.: Atmos.</em></a><span role="tooltip" id="research-paper-6">Atmospheric OH reactivity in the western United States determined from comprehensive gas-phase measurements during WE-CAN</span></span></p>
 
-## 2. How does smoke chemistry evolve? {#smoke-evolution}
+<h2 id="exposure-health">How do we assess health risks far downwind?</h2>
 
-I combine aircraft and ground observations with chemical-age diagnostics, chemical box models, and three-dimensional models to follow VOC loss and the formation of ozone and peroxyacetyl nitrate (PAN). Chemical clocks help estimate how much oxidation the smoke has experienced.
+<p>Smoke can travel for days before it reaches a community. I compare ground measurements of reactive gases with those of longer-lived CO to distinguish chemical losses from dilution along the way. I then estimate long-term health risks using both measured and modeled concentrations to see which modeling errors matter most. To estimate an upper bound on lifetime cancer risk, we assumed a similar smoke season every year for 70 years. Fine particles accounted for most of the excess risk in that scenario. For chronic noncancer hazards, we used annual average exposure. Hazardous gases such as acrolein and formaldehyde contributed most to the hazard index.</p>
 
-Smoke can react at very different rates from one fire to another. Across five selected daytime plumes, chemical age explained 40–70% of the between-plume variation in VOC loss and ozone and PAN formation. At least two plumes began under VOC-limited or transitional conditions and moved toward NOₓ-limited conditions as they aged.
-
-In a separate Missoula aged-smoke case, GEOS-Chem OH exposure was about twice the value inferred from ground-based chemical clocks, and the model underestimated several oxygenated VOCs. These comparisons test whether models capture both the initial wildfire VOC mixture and its evolution downwind.
-
-My current work combines satellite and surface observations with trajectory analysis to investigate when smoke is associated with changes in regional ozone and where plume-scale understanding may need refinement.
-
-**Related publications.** [Jin et al., 2026, *Science Advances*](/publications/2026-fresh-smoke-ozone/) ([paper](https://doi.org/10.1126/sciadv.ads2157)) · [Jin et al., 2026, *ACP*](/publications/2026-aged-wildfire-smoke/) ([paper](https://doi.org/10.5194/acp-26-11047-2026))
-
-## 3. How do reactive wildfire VOCs shape smoke chemistry? {#furanoid-chemistry}
-
-The chemical composition of smoke matters for how it evolves. Aircraft-constrained modeling identifies furanoids—together with acrolein and 1,3-butadiene—as important contributors to VOC reactivity that are omitted or simplified in reduced chemical mechanisms. At the sampled plume centers, a detailed gas-phase mechanism reproduced much of the inferred OH and observed ozone behavior when supplied with a fuller VOC mixture.
-
-My ongoing work examines how furanoid oxidation affects oxygenated VOCs, glyoxal, and secondary organic aerosol from plume to global scales. I combine laboratory-derived aerosol yields, explicit chemical-mechanism development, aircraft constraints, and global chemical transport modeling.
-
-**Published foundation.** [Jin et al., 2026, *Science Advances*](/publications/2026-fresh-smoke-ozone/) ([paper](https://doi.org/10.1126/sciadv.ads2157)) · [Permar et al., 2023, *Environmental Science: Atmospheres*](https://doi.org/10.1039/D2EA00063F)
-
-**Project outputs.** [AGU 2024 abstract](https://agu.confex.com/agu/agu24/meetingapp.cgi/Paper/1649115) · [IGC11 slides](/files/IGC11-D3-P05-Jin.pdf) · Furanoid mechanism manuscript in preparation
-
-## 4. What did multi-day smoke bring to Missoula? {#exposure-health}
-
-I study what reaches communities after smoke has traveled and reacted for several days. During September 2020, much of the regional smoke reaching Missoula had undergone this aging, although smaller nearby fires may also have contributed. During smoke periods, CO, fine particulate matter (PM₂.₅), and measured VOCs were 2–8 times their background levels.
-
-I combined long-term air-quality records, hourly measurements of 75 VOCs, chemical transport modeling, and toxicity-based exposure metrics to examine what this smoke brought to the city. In an upper-bound screening scenario that assumed a person experienced a 2020-like smoke season every year for 70 years, PM₂.₅ accounted for about 90% of the estimated cancer risk. Measured hazardous gases dominated the chronic noncancer risk estimate.
-
-These are screening estimates, not measurements of illness. They show why assessing particles and gases together gives a fuller picture of wildfire-smoke exposure.
-
-**Related publication.** [Jin et al., 2026, *ACP*](/publications/2026-aged-wildfire-smoke/) ([paper](https://doi.org/10.5194/acp-26-11047-2026))
-
-If you are interested in collaboration on wildfire emissions, smoke chemistry, satellite integration, atmospheric modeling, or exposure and health applications, please use my [contact page](/contact/).
+<p class="research-citations"><strong>Related publication:</strong> <span class="research-citation"><a href="https://doi.org/10.5194/acp-26-11047-2026" aria-describedby="research-paper-7">Jin et al., 2026, <em>ACP</em></a><span role="tooltip" id="research-paper-7">Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city</span></span></p>

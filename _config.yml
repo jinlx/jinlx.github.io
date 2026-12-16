@@ -137,11 +137,13 @@ exclude:
   - .jekyll-assets-cache
   - .sass-cache
   - CHANGELOG
+  - CONTRIBUTING.md
   - Capfile
   - Gemfile
   - Gruntfile.js
   - LICENSE
   - README
+  - README.md
   - Rakefile
   - assets/js/_main.js
   - assets/js/plugins
@@ -152,6 +154,7 @@ exclude:
   - markdown_generator
   - node_modules
   - package.json
+  - scripts
   - talkmap
   - talkmap.ipynb
   - talkmap.py

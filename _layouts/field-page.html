@@ -1,0 +1,27 @@
+---
+layout: field
+---
+{% assign heading = page.display_title | default: page.title %}
+<div class="academic">
+  <article class="page {{ page.classes }}" itemscope itemtype="http://schema.org/CreativeWork">
+    <meta itemprop="headline" content="{{ page.title | escape }}">
+    {% assign description = page.summary_intro | default: page.excerpt | default: page.description %}
+    {% if description %}<meta itemprop="description" content="{{ description | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {% if page.publication_date %}<meta itemprop="datePublished" content="{{ page.publication_date | date: '%F' }}">{% endif %}
+    {% if page.last_modified_at %}<meta itemprop="dateModified" content="{{ page.last_modified_at | date: '%F' }}">{% endif %}
+    <div class="page__inner-wrap">
+      <header>
+        <h1 class="page__title" itemprop="headline">{{ heading | escape_once | replace: '野火烟雾飘了几天后', '野火烟雾飘了几天后<wbr>' | replace: '新鲜野火烟雾按下了', '新鲜野火烟雾按下了<wbr>' | replace: '野火排出的气体', '野火排出的气体<wbr>' }}</h1>
+        {% if page.collection == 'publications' %}
+        <p class="page__date"><strong>Published:</strong> <time datetime="{{ page.publication_date | date: '%F' }}">{{ page.publication_date | date: '%B %-d, %Y' }}</time></p>
+        {% endif %}
+      </header>
+      <section class="page__content" itemprop="text">
+        {{ content }}
+      </section>
+      {% if page.collection == 'publications' or page.collection == 'publications_zh' %}
+        {% include post_pagination.html %}
+      {% endif %}
+    </div>
+  </article>
+</div>

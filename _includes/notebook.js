@@ -1,0 +1,234 @@
+function startNotebook(chapter, fieldArt, mountTools, mountScene) {
+  const {stops,studies}=chapter;
+  const $ = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const root = document.documentElement;
+  const pins = stops.map(stop => $('.pin[data-stop="'+stop.id+'"]'));
+  const panel = $("#study");
+  const params = new URLSearchParams(location.search);
+  const title = document.title;
+  const pageLinks = all("[data-local]").map(a=>[a,a.getAttribute('href')]);
+  const translatedLinks = all("[data-zh-url]").map(a=>[a,a.getAttribute('href')]);
+  function syncLinks(){
+    for(const [link,href] of translatedLinks)link.setAttribute('href',tr(href,link.dataset.zhUrl));
+    for(const [link,href] of pageLinks){
+      const url=new URL(href,location.href);
+      if(language)url.searchParams.set("lang","zh");
+      if(root.dataset.light==="night")url.searchParams.set("light","night");
+      link.href=url.href;
+    }
+  }
+  if(params.get("light")==="night")root.dataset.light="night";
+  const translations = all("[data-zh]").map(el => [el,el.textContent,el.dataset.zh]);
+  let language=root.lang==="zh-Hans"?1:0, active=0;
+  const visited = new Set();
+  const tr = (en,zh) => language ? zh : en;
+  // Update the shareable link without scrolling or adding a history entry per quiz.
+  function shareView(stop){
+    const url=new URL(location.href);
+    url.searchParams.set("lang",tr("en","zh"));
+    if(stop)url.hash=stop;
+    if(url.href!==location.href)history.replaceState(history.state,"",url);
+  }
+  function add(parent,tag,content,className){
+    const el=document.createElement(tag);
+    if(content) el.textContent=content;
+    if(className) el.className=className;
+    parent.append(el);
+    return el;
+  }
+  function link(parent,label,href){
+    const a=add(parent,"a",label);
+    a.href=href;
+    return a;
+  }
+  function readingList(){
+    for(const figure of all("[data-illustration]")){
+      if(figure.dataset.illustration)figure.innerHTML=fieldArt.sketch(figure.dataset.illustration,tr);
+    }
+  }
+  function syncLight(){
+    syncLinks();
+    const night=root.dataset.light==="night";
+    // The browser selects the responsive artwork only on the first night view.
+    const template=night && $("#night-scene");
+    if(template)template.replaceWith(template.content);
+    const background=$(night?".night img":".day img");
+    if(background)root.style.setProperty("--art",'url("'+background.getAttribute("src")+'")');
+    const title=night ? tr("Switch to daylight","切换到白天") : tr("Switch to night","切换到夜晚");
+    for(const button of all(".sky,.light")){
+      button.title=title;
+      button.setAttribute("aria-label",title);
+    }
+  }
+  for(const b of all(".light,.sky")) b.onclick=()=>{
+    root.dataset.light=root.dataset.light==="day"?"night":"day";
+    syncLight();
+    progress();
+  };
+  function paint(){
+    root.lang=tr("en","zh-Hans");
+    document.title=tr(title,"金理旭 Lixu Jin · "+(root.dataset.page==="home"?"大气化学":chapter.title[1]));
+    for (const [el,en,zh] of translations) el.textContent=tr(en,zh);
+    $(".lang").textContent=tr("中文","EN");
+    $(".lang").lang=tr("zh-Hans","en");
+    for (const bio of all(".bio-en,.bio-zh"))bio.hidden=bio.lang!==root.lang;
+    $(".lang").setAttribute("aria-label",tr("切换到中文","Switch to English"));
+    $(".menu").setAttribute("aria-label",tr("Menu","菜单"));
+    $("#nav").setAttribute("aria-label",tr("Main","主导航"));
+    all(".close").forEach(b=>b.setAttribute("aria-label",tr("Close","关闭")));
+    $("#atlas").setAttribute("aria-label",chapter.description[language]);
+    if($(".day img"))$(".day img").alt=chapter.alt[language];
+    if($(".chapters"))$(".chapters").setAttribute("aria-label",tr("Research themes","研究主题"));
+    syncLight();
+    readingList();
+    progress();
+  }
+  $(".lang").onclick=()=>{language=1-language;paint();shareView();};
+  function progress(){
+    pins.forEach((b,i)=>{
+      b.classList.toggle("seen",visited.has(i));
+      b.setAttribute("aria-label",pinLabel(i)+(visited.has(i)?tr(" · Read again"," · 再读一次"):""));
+    });
+    $("#invite").hidden=visited.size<stops.length;
+    if(!$("#invite").hidden) {
+      const day=root.dataset.light==="day";
+      $("#invite").textContent=tr("You’ve visited every stop.","所有站点都走完了。")+
+        ($(".sky")?tr(" Try clicking the "+(day?"sun.":"moon."),"再点点天上的"+(day?"太阳":"月亮")+"试试？"):"");
+    }
+  }
+  function pinLabel(i){return pins[i].querySelector(".pinname").textContent;}
+  function showStudy(i,retry=false,direct=false){
+    const s=stops[i];
+    active=i;
+    shareView(s.id);
+    $("#book-title").textContent=tr("Quick quiz","猜一猜");
+    $("#step").textContent=(i+1)+" / "+stops.length;
+    $("#station").textContent=pinLabel(i);
+    if(!panel.open)panel.showModal();
+    panel.dataset.stop=s.id;
+    if(direct || (visited.has(i) && !retry))return reveal(null,direct);
+    panel.classList.remove("reading");
+    $("#takeaway").removeAttribute("aria-live");
+    $("#book-title").removeAttribute("aria-describedby");
+    $("#station").hidden=$("#setting").hidden=false;
+    $("#verdict").hidden=$("#finding").hidden=true;
+    $("#question").textContent=s.question[language];
+    $("#question").setAttribute("aria-describedby","setup");
+    $("#setup").textContent=s.setup[language];
+    $("#setting").textContent=s.setting[language];
+    const sketch=$("#sketch");
+    sketch.innerHTML=fieldArt.sketch(s.id,tr);
+    if(s.sketchAlt){
+      sketch.removeAttribute("aria-hidden");
+      sketch.setAttribute("role","img");
+      sketch.setAttribute("aria-label",s.sketchAlt[language]);
+    } else {
+      sketch.setAttribute("aria-hidden","true");
+      sketch.removeAttribute("role");
+      sketch.removeAttribute("aria-label");
+    }
+    $("#sketch").hidden=false;
+    $("#views").hidden=true;
+    $("#guesses").replaceChildren();
+    s.choices[language].forEach((label,n)=>{
+      const guess=add($("#guesses"),"button",label);
+      guess.type="button";
+      guess.onclick=()=>reveal(n);
+    });
+    $("#answer").hidden=true;
+    $("#quiz").hidden=false;
+    focusHeading();
+  }
+  function focusHeading(){
+    panel.scrollTop=0;
+    $("#question").focus({preventScroll:true});
+  }
+  function compare(index){
+    const s=stops[active], view=s.views[index];
+    // The answer belongs to the first chart, not the follow-up comparison.
+    const verdict=$("#verdict");
+    verdict.hidden=index!==0 || !verdict.textContent;
+    $("#book-title").setAttribute("aria-describedby",verdict.hidden?"step question":"step verdict question");
+    all(".switcher button").forEach((b,k)=>b.setAttribute("aria-pressed",String(k===index)));
+    const plot=$("#display");
+    plot.setAttribute("aria-label", view.label[language]);
+    plot.innerHTML=fieldArt.plot(s.id,index,tr);
+    $("#question").textContent=view.heading[language];
+    $("#finding").textContent=view.body[language];
+  }
+  function reveal(selection,direct=false){
+    const s=stops[active];
+    // A shortcut to a finding should leave its map question available.
+    if(!direct) visited.add(active);
+    progress();
+    panel.classList.add("reading");
+    $("#book-title").textContent=tr("Field notes","研究笔记");
+    $("#quiz").hidden=$("#sketch").hidden=$("#setting").hidden=$("#station").hidden=true;
+    $("#answer").hidden=$("#views").hidden=$("#finding").hidden=false;
+    $("#again").textContent=direct?tr("Try the quiz","试试这道题"):
+      selection===null?tr("Back to question","返回题目"):tr("Try again","再猜一次");
+
+    const verdict=$("#verdict");
+    const prefix=selection===s.right?tr("Correct! ","答对了！"):tr("Answer: ","答案：");
+    verdict.textContent=direct?"":prefix+s.choices[language][s.right];
+    const controls=$(".switcher");
+    controls.setAttribute("aria-label",tr("Choose a chart","切换图表"));
+    controls.replaceChildren();
+    controls.hidden=s.views.length<2;
+    s.views.forEach((view,index)=>{
+      const b=add(controls,"button",view.label[language]);
+      b.type="button";
+      b.setAttribute("aria-controls","display takeaway");
+      b.onclick=()=>compare(index);
+    });
+    compare(0);
+    $("#takeaway").setAttribute("aria-live","polite");
+    $("#question").removeAttribute("aria-describedby");
+    const study=studies[s.study];
+    const journal=study.short||study.journal;
+    $("#original").href="https://doi.org/"+study.doi;
+    $("#original").textContent=study.citeAs
+      ? study.citeAs+" ("+study.date+"), "+journal
+      : journal+" ("+study.date+")";
+    const todo=stops.map((_,n)=>(active+n+1)%stops.length).find(n=>n!==active && !visited.has(n));
+    $("#next").textContent=todo===undefined ? tr("Back to the scene","回到主画面"):tr("Next quiz","下一题");
+    $("#next").onclick=()=>todo===undefined?panel.close():showStudy(todo);
+    panel.scrollTop=0;
+    $("#book-title").focus({preventScroll:true});
+  }
+  $("#again").onclick=()=>showStudy(active,true);
+  $(".reveal").onclick=()=>reveal(null);
+  panel.querySelector(".close").onclick=()=>panel.close();
+  panel.addEventListener("click",e=>{if(e.target===panel)panel.close()});
+  pins.forEach((pin,i)=>{pin.onclick=()=>showStudy(i);});
+  for(const button of all("[data-result]")){
+    const i=stops.findIndex(stop=>stop.id===button.dataset.result);
+    if(i<0)continue;
+    if(fieldArt.spotlight)button.querySelector(".spot-illustration").innerHTML=fieldArt.spotlight(stops[i].id);
+    button.onclick=()=>showStudy(i,false,true);
+    button.hidden=false;
+  }
+  paint();
+  function followLink(){
+    const id=location.hash.slice(1);
+    const index=stops.findIndex(stop=>stop.id===id);
+    if(index>=0){
+      $("#atlas").scrollIntoView({block:"center",behavior:"instant"});
+      showStudy(index);
+    }
+  }
+  window.addEventListener("hashchange",followLink);
+  panel.addEventListener("close",()=>{
+    if(panel.open)return;
+    if(stops.some(s=>"#"+s.id===location.hash))shareView("atlas");
+    if(document.activeElement===document.body)pins[active].focus({preventScroll:true});
+  });
+  followLink();
+  const studyFor=id=>studies[stops.find(stop=>stop.id===id)?.study];
+  const ui={$,all,root,panel,tr,link,studyFor,get language(){return language;}};
+  if(mountTools)mountTools(ui);
+  if(mountScene)mountScene(ui);
+}
+"use strict";
+// Ink illustrations and small, self-contained diagrams. No network or chart libraries.

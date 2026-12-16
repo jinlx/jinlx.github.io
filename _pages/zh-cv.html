@@ -1,0 +1,60 @@
+---
+layout: field-page
+title: "个人简历"
+seo_title: "个人简历 | 金理旭 Lixu Jin"
+lang: zh-CN
+permalink: /zh/cv/
+author_profile: false
+classes: cv-page
+excerpt: "金理旭的现职、教育经历、专业技能及完整英文简历。"
+last_modified_at: "2026-12-01"
+---
+
+{% assign cv = site.data.cv %}
+{% assign phd = cv.education | where: "institution", "University of Montana" | first %}
+{% assign bachelor = cv.education | where: "institution", "Lanzhou University" | first %}
+{% assign computing = cv.skills | where: "category", "Programming and computing" | first %}
+{% assign models = cv.skills | where: "category", "Models and observations" | first %}
+
+<p class="page__updated">更新于 {{ cv.updated | date: "%Y 年 %-m 月 %-d 日" }}</p>
+
+<p><a href="{{ cv.pdf_url }}" class="btn btn--primary">下载完整英文简历（PDF）</a></p>
+
+<h2 id="current-position">现职</h2>
+
+<p><strong>博士后研究员</strong>，罗格斯大学，{{ cv.current_position.years | replace: '–present', ' 年至今' }}<em>（与 Xiaomeng Jin 教授合作）</em></p>
+
+<p>研究方向：野火烟雾化学、卫星观测与大气模拟、空气质量与人群污染暴露。</p>
+
+<h2 id="education">教育经历</h2>
+
+<ul>
+  <li>
+    <p>化学博士，蒙大拿大学，{{ phd.year }} 年<em>（与 Lu Hu 和 Robert J. Yokelson 两位教授合作）</em></p>
+  </li>
+  <li>
+    <p>大气科学荣誉学士，兰州大学，{{ bachelor.year }} 年</p>
+  </li>
+</ul>
+
+<h2 id="skills">专业技能</h2>
+
+<ul>
+  <li>
+    <p>编程与计算：{{ computing.items | escape }}</p>
+  </li>
+  <li>
+    <p>模型与观测：{{ models.items | escape }}</p>
+  </li>
+  <li>
+    <p>仪器数据分析：PTR-ToF-MS 和 TOGA 观测数据</p>
+  </li>
+  <li>
+    <p>数据分析：数据可视化、统计分析与机器学习</p>
+  </li>
+  <li>
+    <p>科研协作：学术写作、跨团队合作与项目管理</p>
+  </li>
+</ul>
+
+<p>ORCID：<a href="https://orcid.org/{{ cv.contact.orcid }}">{{ cv.contact.orcid }}</a></p>

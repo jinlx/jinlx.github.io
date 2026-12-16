@@ -1,0 +1,369 @@
+{
+  "id": "wildfire",
+  "name": [
+    "Wildfire smoke",
+    "野火烟雾"
+  ],
+  "title": [
+    "Follow the smoke",
+    "跟着烟走"
+  ],
+  "headline": [
+    [
+      "From wildfires to ",
+      "从山火到"
+    ],
+    [
+      "the air we breathe",
+      "我们呼吸的空气"
+    ],
+    [
+      "",
+      ""
+    ]
+  ],
+  "intro": [
+    "A fire hundreds of miles away can send smoke to your doorstep. What happens to it along the way?",
+    "几百公里外烧起山火，烟却能飘到你窗前。这一路上，烟发生了哪些变化？"
+  ],
+  "library": [
+    "What we found",
+    "我们发现了什么？"
+  ],
+  "description": [
+    "Explore four questions from three wildfire smoke studies and the tools behind them",
+    "跟着烟走四站，了解三项野火烟雾研究和研究方法"
+  ],
+  "alt": [
+    "A research plane crosses a wildfire plume as a satellite passes overhead. Smoke drifts over the mountains, through town and past a walker and an air monitor by the river.",
+    "卫星从上空掠过，科研飞机穿过烟羽。山火的烟越过群山，飘进小城。河边的行人和空气监测站也笼罩在淡淡的烟雾中。"
+  ],
+  "tools": [
+    "flight",
+    "station",
+    "model",
+    "satellite"
+  ],
+  "studies": [
+    {
+      "slug": "2023-wildfire-voc-emissions",
+      "paperTitleZh": "利用 WE-CAN 和 FIREX-AQ 机载观测约束美国西部野火的挥发性有机物排放量",
+      "citeAs": "Jin et al.",
+      "title": [
+        "All three inventories underestimated wildfire emissions",
+        "三套清单都低估了野火排放量"
+      ],
+      "finding": [
+        "Fire emissions inventories estimate how much of each pollutant a fire releases. All three inventories we tested included the fires we sampled in 2018. For carbon monoxide and several organic gases, the increases we measured above background levels were about three to seven times what GEOS-Chem predicted using one of those inventories (GFAS). Even after we tripled fire emissions in the model, it still underestimated formaldehyde and two organic acids. It may have underestimated how much of each gas formed as the smoke traveled.",
+        "研究人员用卫星观测等数据估算野火排出的各类污染物有多少，再把结果汇成排放清单。2018 年我们观测到的野火，三套清单里都有记录。但扣除背景浓度后，飞机测到的一氧化碳和几种有机气体的浓度增幅约为 GEOS-Chem 用其中一套清单（GFAS）算出的三到七倍。即使把模型里的野火排放量调到三倍，算出的甲醛、甲酸和乙酸浓度还是偏低。烟雾飘散途中也会生成这些物质，模型可能少算了这一部分。"
+      ],
+      "doi": "10.5194/acp-23-5969-2023",
+      "journal": "Atmospheric Chemistry and Physics",
+      "date": "2023",
+      "short": "ACP",
+      "illustration": "emissions"
+    },
+    {
+      "slug": "2026-fresh-smoke-ozone",
+      "paperTitleZh": "美国上空新鲜生物质燃烧烟羽中的臭氧光化学",
+      "citeAs": "Jin et al.",
+      "title": [
+        "Chemical age helps explain why ozone forms faster in some plumes",
+        "为什么有的烟里臭氧生成得更快？"
+      ],
+      "finding": [
+        "In five plumes tracked by aircraft, the fastest net ozone formation rate was about four times the slowest over the first five hours. Using chemical age instead of elapsed time narrowed the gap to about twofold. Chemical age tracks exposure to hydroxyl radicals (OH). Aircraft data and modeling suggest that in the first two hours, gases at the plume center could encounter as much OH in one hour as in three to four hours in typical air.",
+        "我们用飞机追踪了五股烟。离开火场后的头五个小时里，臭氧的净生成速度最快约为最慢的四倍。改用化学年龄来算，最快的约是最慢的两倍。化学年龄取决于烟里的气体一路上接触了多少羟基自由基（OH）。根据飞机观测和模型估算，最初的两个小时里，烟团中心一小时的 OH 暴露量就能抵上普通空气里的三四个小时。"
+      ],
+      "doi": "10.1126/sciadv.ads2157",
+      "journal": "Science Advances",
+      "date": "2026",
+      "short": "Sci. Adv.",
+      "illustration": "age"
+    },
+    {
+      "slug": "2026-aged-wildfire-smoke",
+      "paperTitleZh": "美国西部一座城市观测到的老化野火烟雾：排放特征、化学过程与健康影响",
+      "citeAs": "Jin et al.",
+      "title": [
+        "Both models missed how ozone changed in heavy smoke",
+        "两套模型都没算准浓烟中的臭氧变化"
+      ],
+      "finding": [
+        "In September 2020, smoke reached a western U.S. city in three waves. Some had traveled for days. On days with light smoke, more particles generally meant more ozone. In heavy smoke, ozone leveled off or fell. GEOS-Chem and AIRPACT predicted a rise. In our upper-bound estimate for 70 years of similar smoke seasons, fine particles (PM₂.₅) accounted for about 90% of the extra lifetime cancer risk. Hazardous gases accounted for 88% of the chronic noncancer hazard index based on annual average exposure.",
+        "2020 年 9 月，三轮野火烟雾飘到美国西部的一座城市。有些烟飘了好几天才到。烟较淡的日子里，细颗粒物越多，臭氧浓度往往越高。烟很浓时，臭氧浓度却不再升高，有时反而下降。GEOS-Chem 和 AIRPACT 都没算出这一点。我们假设连续 70 年都遇上这样的烟季，估算出额外终生患癌风险的上限。其中约九成来自细颗粒物（PM₂.₅）。按全年平均暴露水平估算，有害气体占慢性非致癌危害指数的 88%。"
+      ],
+      "doi": "10.5194/acp-26-11047-2026",
+      "journal": "Atmospheric Chemistry and Physics",
+      "date": "2026",
+      "short": "ACP",
+      "illustration": "transport"
+    }
+  ],
+  "stops": [
+    {
+      "id": "emissions",
+      "label": [
+        "What fires emit",
+        "野火排放"
+      ],
+      "study": 0,
+      "quizLink": [
+        "How well did the model predict wildfire pollution?",
+        "模型算出的浓度比飞机实测的高还是低？"
+      ],
+      "setting": [
+        "WE-CAN research flights · Western U.S. · 2018",
+        "2018 年 · 美国西部 · WE-CAN 飞行观测"
+      ],
+      "question": [
+        "Did the model get the smoke right?",
+        "模型算得准吗？"
+      ],
+      "setup": [
+        "A fire inventory estimates how much pollution fires release. We tried three inventories in the same model. For most gases, were the predicted concentrations higher or lower than what we measured from the plane?",
+        "排放清单用来估算野火排出了多少污染物。我们把三套清单分别用在同一个模型里。跟飞机实测值比，模型算出的大多数气体浓度是高了还是低了？"
+      ],
+      "choices": [
+        [
+          "Too low with all three inventories",
+          "Too high with all three inventories",
+          "It depended on the inventory"
+        ],
+        [
+          "用哪套清单都偏低",
+          "用哪套清单都偏高",
+          "有的清单算高了，有的算低了"
+        ]
+      ],
+      "right": 0,
+      "views": [
+        {
+          "label": [
+            "Concentration increases",
+            "浓度增幅"
+          ],
+          "heading": [
+            "All three inventories underestimated emissions",
+            "三套清单都低估了野火排放量"
+          ],
+          "body": [
+            "All three inventories picked up the fires we sampled. Yet GEOS-Chem underestimated carbon monoxide (CO) and most organic gases. Seven of nine ground stations also measured more CO than the model predicted with GFAS. A year later, FIREX-AQ flights showed a similar pattern.",
+            "我们观测的火场，三套清单里都有记录。可不管用哪一套，GEOS-Chem 算出的一氧化碳（CO）和大多数有机气体的浓度都偏低。用 GFAS 清单模拟时，九个地面站中有七个测到的 CO 浓度也比模拟值高。第二年，FIREX-AQ 在别的火场也测到了类似的结果。"
+          ]
+        },
+        {
+          "label": [
+            "Tripling emissions",
+            "调到三倍"
+          ],
+          "heading": [
+            "The model still underestimated formaldehyde and two organic acids",
+            "甲醛和两种有机酸的浓度还是偏低"
+          ],
+          "body": [
+            "Tripling fire emissions in GFAS brought predictions for the first four gases closer to what we measured. Formaldehyde and the two acids also form as smoke travels. The model may have underestimated how much formed along the way.",
+            "把 GFAS 清单里的野火排放量调到三倍后，前四种气体的模拟浓度更接近实测值了。烟雾飘散途中还会生成甲醛、甲酸和乙酸。模型可能少算了这一部分。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "age",
+      "label": [
+        "How smoke ages",
+        "烟雾怎么变"
+      ],
+      "study": 1,
+      "setting": [
+        "One clock counts hours. The chemical clock tracks exposure to hydroxyl radicals (OH), which react quickly with many gases.",
+        "一只钟记录时间，另一只看烟里的气体一路上接触了多少羟基自由基（OH）。OH 能和许多气体迅速反应。"
+      ],
+      "question": [
+        "Can smoke age in fast-forward?",
+        "飘了一小时的烟有多“老”？"
+      ],
+      "setup": [
+        "We tracked five smoke plumes by aircraft. One hour after the smoke left the fire, what did the chemical clock read at the center of the plumes?",
+        "我们用飞机追踪了五股烟。烟雾离开火场一小时后，你猜烟团中心的化学钟走了多久？"
+      ],
+      "choices": [
+        [
+          "Less than an hour",
+          "About an hour",
+          "About three to four hours"
+        ],
+        [
+          "不到一小时",
+          "差不多一小时",
+          "大约三四个小时"
+        ]
+      ],
+      "right": 2,
+      "views": [
+        {
+          "label": [
+            "Two clocks",
+            "两只钟"
+          ],
+          "heading": [
+            "Smoke chemistry runs in fast-forward",
+            "烟里的一小时能抵三四个小时"
+          ],
+          "body": [
+            "We used aircraft measurements and a chemical model to estimate OH exposure. OH levels were so high in fresh smoke that gases at the plume center could encounter as much OH in one hour as in three to four hours in typical air.",
+            "我们用飞机观测数据和化学模型估算了烟中气体接触到的 OH 有多少。烟刚离开火场时，烟团中心的 OH 浓度很高，一小时的暴露量就能抵上普通空气里的三四个小时。"
+          ]
+        },
+        {
+          "label": [
+            "Ozone formation",
+            "臭氧生成"
+          ],
+          "heading": [
+            "Why ozone forms faster in some plumes",
+            "为什么有的烟里臭氧生成得更快？"
+          ],
+          "body": [
+            "OH helps start the reactions that form ozone. Some plumes encountered more OH than others. Across five plumes, the fastest net ozone formation rate was about four times the slowest. Recalculating the rates using chemical age narrowed that gap to about twofold.",
+            "OH 能引发一连串生成臭氧的反应。同样一小时，有的烟接触到的 OH 更多。我们追踪的五股烟中，臭氧净生成速度最快的约是最慢的四倍。改用化学年龄来算，最快的约是最慢的两倍。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "label": [
+        "Far from the fire",
+        "几百公里外"
+      ],
+      "study": 2,
+      "sketchAlt": [
+        "Possible smoke paths from California, Oregon and Idaho to the ground station in Missoula, Montana.",
+        "示意图：烟雾可能从加州、俄勒冈州和爱达荷州飘到蒙大拿州米苏拉的地面观测站。"
+      ],
+      "setting": [
+        "September 2020 · Possible routes to Missoula",
+        "2020 年 9 月 · 烟雾可能经过的路线"
+      ],
+      "question": [
+        "Did smokier days always mean more ozone?",
+        "浓烟天的臭氧一定更多吗？"
+      ],
+      "setup": [
+        "Some smoke traveled for days before reaching Missoula, Montana. Fires in California, Oregon and Idaho were likely sources. Nearby fires may have contributed too. We compared days with different levels of fine particles. What did we find?",
+        "有些烟飘了好几天才到蒙大拿州的米苏拉。烟可能来自加州、俄勒冈州和爱达荷州的野火，附近的山火也可能添了些烟。我们把烟淡和烟浓的日子放在一起比较。你猜，地面臭氧浓度有什么不同？"
+      ],
+      "choices": [
+        [
+          "More particles always meant more ozone",
+          "Ozone leveled off or fell in heavy smoke",
+          "More particles always meant less ozone"
+        ],
+        [
+          "烟越浓，臭氧越多",
+          "烟很浓时，臭氧不再增多，有时反而减少",
+          "烟越浓，臭氧越少"
+        ]
+      ],
+      "right": 1,
+      "views": [
+        {
+          "label": [
+            "Data vs. models",
+            "实测与模拟"
+          ],
+          "heading": [
+            "Both models missed the turn in heavy smoke",
+            "两套模型都没算出这个转折"
+          ],
+          "body": [
+            "On days with light smoke, more fine particles generally meant more ground-level ozone. On days with heavy smoke, ozone leveled off or fell. GEOS-Chem and AIRPACT both predicted that ozone would keep rising.",
+            "烟较淡的日子里，细颗粒物越多，地面臭氧浓度往往越高。烟很浓时，臭氧浓度却不再升高，有时反而下降。GEOS-Chem 和 AIRPACT 都预测臭氧浓度会继续升高。"
+          ]
+        },
+        {
+          "label": [
+            "Sunlight",
+            "阳光"
+          ],
+          "heading": [
+            "Less sunlight reached the ground in heavy smoke",
+            "烟浓时地面的阳光也弱了"
+          ],
+          "body": [
+            "During one heavy-smoke episode, the daily average amount of sunlight reaching the ground dropped by about half. Sunlight powers the reactions that form ozone, so less light may have slowed them down. Cooler air and weaker mixing may have mattered too.",
+            "有一段时间烟特别浓，地面每天接收到的阳光少了约一半。生成臭氧的反应需要阳光，光照变弱，臭氧生成也可能慢下来。当时气温较低，近地面空气混合也较弱，这些因素都可能影响臭氧浓度。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "label": [
+        "What we breathe",
+        "我们吸进了什么"
+      ],
+      "study": 2,
+      "quizLink": [
+        "How do the health risks from particles and gases differ?",
+        "细颗粒物和有害气体的健康风险有何不同？"
+      ],
+      "setting": [
+        "Wildfire smoke · Missoula, Montana · September 2020",
+        "野火烟雾 · 蒙大拿州米苏拉 · 2020 年 9 月"
+      ],
+      "question": [
+        "Fine particles or hazardous gases?",
+        "细颗粒物和有害气体谁占大头？"
+      ],
+      "setup": [
+        "Imagine a smoke season like this every year for 70 years. In our high-end estimate, fine particles (PM₂.₅) accounted for most of the extra lifetime cancer risk. We used annual average exposure to calculate an index of long-term noncancer hazards. Which group contributed more to that index?",
+        "假设连续 70 年都遇上这样的烟季。按我们估算的风险上限，烟雾带来的额外终生患癌风险主要来自细颗粒物（PM₂.₅）。那癌症以外的长期健康危害呢？我们用全年平均暴露水平算出了慢性非致癌危害指数。你猜，哪一类污染物占比更高？"
+      ],
+      "choices": [
+        [
+          "Fine particles",
+          "Hazardous gases",
+          "Both contributed about equally"
+        ],
+        [
+          "细颗粒物",
+          "有害气体",
+          "两者差不多"
+        ]
+      ],
+      "right": 1,
+      "views": [
+        {
+          "label": [
+            "Noncancer hazards",
+            "非致癌危害"
+          ],
+          "heading": [
+            "A particle monitor misses two key gases",
+            "只测细颗粒物会漏掉什么？"
+          ],
+          "body": [
+            "Hazardous gases accounted for 88% of the chronic noncancer hazard index. Acrolein and formaldehyde contributed the most. A particle monitor misses both. The index flags potential harm to the lungs and heart, but it can’t tell us how many people will get sick.",
+            "有害气体占慢性非致癌危害指数的 88%，其中丙烯醛和甲醛贡献最大。只测细颗粒物，这两种气体都测不到。这个指数能提示心肺可能受到的危害，但不能预测有多少人会生病。"
+          ]
+        },
+        {
+          "label": [
+            "Cancer risk",
+            "患癌风险"
+          ],
+          "heading": [
+            "Particles mattered more for cancer risk",
+            "额外患癌风险主要来自细颗粒物"
+          ],
+          "body": [
+            "Fine particles accounted for about 90% of the extra lifetime cancer risk. That’s a share of the risk, not anyone’s odds of getting cancer. Assuming one-tenth the cancer risk for the same particle exposure gave a nearly even split.",
+            "烟雾带来的额外终生患癌风险中，细颗粒物约占九成。这不是说九成的人会得癌症。我们又算了一次，假设同样的颗粒物暴露带来的致癌风险只有原先估计的十分之一。这时，细颗粒物和有害气体就各占一半左右。"
+          ]
+        }
+      ]
+    }
+  ]
+}

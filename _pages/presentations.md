@@ -1,4 +1,5 @@
 ---
+layout: field-page
 title: "Talks & Posters"
 permalink: /presentations/
 author_profile: true

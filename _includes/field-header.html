@@ -1,0 +1,36 @@
+<body id="top">
+<a class="skip" href="#main" data-zh="跳到正文">{% if zh %}跳到正文{% else %}Skip to content{% endif %}</a>
+<header class="mast">
+  <div class="inner headrow">
+    <a href="/{% if zh %}?lang=zh{% endif %}"{% if page.chapter %} data-zh-url="/?lang=zh"{% endif %} class="wordmark" aria-label="Lixu Jin 金理旭">
+      {% unless en_url == '/research/' %}<span class="headshot"><img src="/art/lixu.jpg" width="1574" height="1280" alt=""></span>{% endunless %}
+      <span class="signature"><strong>Lixu Jin</strong> <span lang="zh-Hans">金理旭</span>
+        <small class="long-role" data-zh="罗格斯大学 · 大气化学">{% if zh %}罗格斯大学 · 大气化学{% else %}Atmospheric chemist · Rutgers University{% endif %}</small>
+        <small class="short-role" data-zh="罗格斯大学 · 大气化学">{% if zh %}罗格斯大学 · 大气化学{% else %}Atmospheric chemist · Rutgers{% endif %}</small>
+        <small class="tiny-role" data-zh="罗格斯大学 · 大气化学">{% if zh %}罗格斯大学 · 大气化学{% else %}Rutgers University{% endif %}</small>
+      </span>
+    </a>
+    <nav id="nav" aria-label="{% if zh %}主导航{% else %}Main{% endif %}">
+      <a href="/{% if zh %}?lang=zh{% endif %}#about" data-zh-url="/?lang=zh#about" data-zh="关于我">{% if zh %}关于我{% else %}About{% endif %}</a>
+      {% for item in site.data.navigation.main %}
+        <a href="{{ prefix }}{{ item.url }}" data-zh-url="/zh{{ item.url }}" data-zh="{{ item.zh }}"{% if en_url contains item.url %} aria-current="page"{% endif %}>{% if zh %}{{ item.zh }}{% else %}{{ item.title | escape }}{% endif %}</a>
+      {% endfor %}
+    </nav>
+    <div class="tools">
+      {% if page.chapter %}
+        <button class="lang" type="button" lang="zh-Hans">中文</button>
+      {% elsif view != 'utility' %}
+        {% if zh %}
+          <a class="lang" href="{{ en_url }}" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+        {% else %}
+          <a class="lang" href="/zh{{ en_url }}" hreflang="zh-CN" lang="zh-Hans" aria-label="切换到中文"{% if view == 'paper' %} id="chinese-summary"{% endif %}>中文</a>
+        {% endif %}
+      {% endif %}
+      <button class="light" type="button" aria-label="{% if zh %}切换到夜晚{% else %}Switch to night{% endif %}" title="{% if zh %}切换到夜晚{% else %}Switch to night{% endif %}">
+        <svg class="moon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.9 8.9 0 0 1 8.6 3.6 9 9 0 1 0 20.4 15.4Z"/><path d="M16 2v5m-2.5-2.5h5m1.5 4.2V12m-1.65-1.65h3.3"/></svg>
+        <svg class="sun" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.22 4.22l2.12 2.12m11.32 11.32 2.12 2.12M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+      </button>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="{% if zh %}菜单{% else %}Menu{% endif %}"><span></span><span></span></button>
+    </div>
+  </div>
+</header>

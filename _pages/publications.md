@@ -1,5 +1,7 @@
 ---
+layout: field-page
 title: "Selected Publications"
+seo_title: "Publications | Lixu Jin"
 permalink: /publications/
 author_profile: true
 classes: publications-page
@@ -7,7 +9,7 @@ excerpt: "Selected peer-reviewed studies of wildfire emissions, smoke chemistry,
 last_modified_at: "2026-09-11"
 ---
 
-<p class="page__updated">Updated September 11, 2026 · * Corresponding author</p>
+<p class="page__updated">Updated September 11, 2026 <span class="corresponding">*&nbsp;Corresponding&nbsp;author</span></p>
 
 ## First-author publications
 
@@ -45,4 +47,4 @@ last_modified_at: "2026-09-11"
 
 - Permar, W., Wielgasz, C., **Jin, L.**, *et al.* (2023). Assessing formic and acetic acid emissions and chemistry in western U.S. wildfire smoke: implications for atmospheric modeling. *Environmental Science: Atmospheres*, 3, 1620–1641. [Paper](https://doi.org/10.1039/D3EA00098B)
 
-For a fuller publication record, see my [Google Scholar profile](https://scholar.google.com/citations?user=Q_sLQJIAAAAJ&hl=en), [ORCID profile](https://orcid.org/0000-0003-1346-5352), or [current CV](/files/CV_Lixu.pdf).
+For a fuller publication record, see my [Google Scholar profile](https://scholar.google.com/citations?user=Q_sLQJIAAAAJ&hl=en), [ORCID profile](https://orcid.org/{{ site.data.cv.contact.orcid }}), or [current CV]({{ site.data.cv.pdf_url }}).

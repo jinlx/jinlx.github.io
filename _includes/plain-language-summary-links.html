@@ -1,9 +1,9 @@
 {% capture story_url %}/publications/{{ include.slug }}/{% endcapture %}
 {% capture story_zh_url %}/zh/publications/{{ include.slug }}/{% endcapture %}
-<span class="publication-summary-inline" role="group" aria-label="Plain-language summaries for {{ include.title }}">
-  <span class="publication-summary-inline__label">Plain-language:</span>
+<span class="publication-summary-inline" role="group" aria-label="{% if page.lang == 'zh-CN' %}论文解读语言{% else %}Plain-language summaries for {{ include.title }}{% endif %}">
+  <span class="publication-summary-inline__label">{% if page.lang == 'zh-CN' %}论文解读：{% else %}Plain-language summary:{% endif %}</span>
   <span class="publication-summary-inline__links">
-    <a class="publication-summary-inline__link" href="{{ story_url | relative_url }}" hreflang="en">English</a>
+    <a class="publication-summary-inline__link" href="{{ story_url | relative_url }}"{% if page.lang == 'zh-CN' %} lang="en"{% endif %} hreflang="en">English</a>
     <a class="publication-summary-inline__link" href="{{ story_zh_url | relative_url }}" lang="zh-CN" hreflang="zh-CN">中文</a>
   </span>
 </span>

@@ -1,0 +1,101 @@
+/* Keep the diagram wider than the reading column on large screens. */
+.academic:has(.field-plate){padding-top:clamp(1.35rem,2.25vw,2.1rem)}
+.research-page:has(.field-plate) .page__inner-wrap{position:relative}
+.research-page:has(.field-plate) .page__title{
+  font:700 .92rem/1.55 var(--sans);color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin:0;
+}
+.research-page:has(.field-plate) .page__updated{
+  position:absolute;top:0;right:0;margin:0;font-size:.9rem;
+}
+.academic .research-page #from-plumes-to-people{
+  font:560 clamp(2.15rem,4.35vw,3.45rem)/1.08 var(--display);letter-spacing:-.042em;
+  padding:0;border:none;margin:.4rem 0 .7rem;
+}
+.academic #from-plumes-to-people+p,
+.academic #from-plumes-to-people+p+p{margin:0 0 .65rem;line-height:1.5;text-wrap:pretty}
+.research-page .research-jump-links{margin:1rem 0 0}
+.academic .field-plate{
+  width:min(92vw,63rem);margin:1.3rem 0 0 50%;transform:translateX(-50%);
+  position:relative;display:grid;grid-template-columns:60fr 40fr;align-items:center;
+  gap:2%;color:var(--ink);font:620 clamp(.9rem,1.44vw,1rem)/1.25 var(--sans);
+  text-align:center;
+}
+/* The same transparent artwork works on the light and dark pages. */
+.method-art{position:absolute;overflow:hidden}
+.field-plate svg{display:block;overflow:hidden}
+.method-map{
+  --arm:clamp(1rem,1.6vw,1.35rem);
+  --stroke:color-mix(in srgb,var(--accent) 78%,transparent);
+  display:grid;align-items:center;
+  grid-template-columns:1fr .28fr 1fr .28fr 1.27fr;
+  grid-template-rows:auto var(--arm) auto var(--arm) auto;
+}
+.method-node{position:relative;display:grid;justify-items:center;gap:.24rem}
+.method-node svg{width:100%;height:auto}
+.satellites{grid-area:1/3}
+.satellites svg{width:66%;max-width:6.45rem}
+.ground-data{grid-area:5/2/6/5}
+.ground-data svg{width:3rem}
+.aircraft-data{grid-area:3/1}
+.aircraft-data svg{width:94%;max-width:9rem}
+.smoke-source{grid-area:3/3;color:var(--accent);font-size:1.05em}
+.smoke-source svg{width:78%;max-width:7.6rem}
+.modeling{grid-area:3/5}
+.modeling svg{width:54%;max-width:6.5rem}
+.modeling span{font-size:.95em}
+/* Four spokes connect methods to a research subject, not steps in a sequence. */
+.method-map::before,.method-map::after{
+  content:"";height:2px;background:var(--stroke);margin:0 .08rem 1.6rem;
+}
+.method-map::before{grid-area:3/2}
+.method-map::after{grid-area:3/4;margin-right:-75%}
+.satellites::after,.ground-data::before{
+  content:"";position:absolute;left:calc(50% - 1px);width:2px;
+  height:calc(var(--arm) - .36rem);background:var(--stroke)
+}
+.satellites::after{top:calc(100% + .24rem)}
+.ground-data::before{bottom:calc(100% + .17rem)}
+.community-air{display:grid;justify-items:center;gap:.62rem}
+.community-air svg{width:93%;max-width:22rem}
+.community-air strong{display:block;font:570 clamp(1.18rem,2.2vw,1.55rem)/1.18 var(--display);letter-spacing:-.025em}
+.community-air span{display:block;font-size:1.12em;font-weight:550;margin-top:.28rem}
+.community-air sub{line-height:0;font-size:.73em}
+html:lang(zh) .academic .research-page #from-plumes-to-people{
+  font-family:'STSong','Songti SC',SimSun,serif;letter-spacing:0;font-weight:700;
+  font-size:clamp(1.7rem,3.25vw,2.65rem);line-height:1.32;text-wrap:balance
+}
+html:lang(zh) .academic #from-plumes-to-people+p,
+html:lang(zh) .academic #from-plumes-to-people+p+p{line-height:1.78}
+html:lang(zh) .community-air strong{letter-spacing:0;line-height:1.3}
+html:lang(zh) .modeling span{line-height:1.48;font-size:.93em}
+@media(max-width:860px){
+  .academic .field-plate{font-size:.9rem}
+  .modeling span{font-size:.875rem}
+  .ground-data svg{width:2.55rem}
+  .method-map{grid-template-columns:1fr .22fr 1fr .22fr 1.35fr}
+}
+@media(max-width:730px){
+  .academic .research-page #from-plumes-to-people{font-size:clamp(1.62rem,7.5vw,2.35rem);text-wrap:balance}
+  .academic .field-plate{
+    width:min(105%,32rem);grid-template-columns:100%;row-gap:1.2rem;margin-top:1.1rem;
+  }
+  .community-air{grid-template-columns:40fr 60fr;gap:.8rem;text-align:left;align-items:center}
+  .community-air svg{width:100%}
+  .community-air div{justify-self:start}
+  .community-air strong{font-size:clamp(1.03rem,4vw,1.4rem);text-wrap:balance}
+  .community-air span{font-size:1rem}
+}
+@media(max-width:460px){
+  .method-map{grid-template-columns:1fr .17fr 1fr .17fr 1.23fr}
+  .satellites svg{width:85%}
+  .modeling svg{width:66%}
+  .smoke-source{font-size:.93rem}
+  .method-node span{overflow-wrap:normal}
+  .modeling span{text-wrap:balance}
+  .community-air{grid-template-columns:37fr 63fr;gap:.55rem}
+  .community-air span{font-size:.92rem}
+  .research-page:has(.field-plate) .page__updated{font-size:.84rem}
+}
+@media print{
+  .academic .field-plate{width:100%;transform:none;margin-left:0;break-inside:avoid}
+}

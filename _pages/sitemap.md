@@ -1,5 +1,6 @@
 ---
-layout: archive
+layout: field-page
+view: utility
 title: "Sitemap"
 permalink: /sitemap/
 author_profile: true

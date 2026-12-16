@@ -1,0 +1,51 @@
+---
+layout: field-page
+title: "代表性论文"
+seo_title: "代表性论文 | 金理旭 Lixu Jin"
+lang: zh-CN
+permalink: /zh/publications/
+author_profile: false
+classes: publications-page
+excerpt: "金理旭的野火烟雾与大气化学研究论文、中英文解读、数据和代码。"
+last_modified_at: "2026-09-11"
+first_author_summaries:
+  - 2026-aged-wildfire-smoke
+  - 2026-fresh-smoke-ozone
+  - 2023-wildfire-voc-emissions
+---
+
+<p class="page__updated">更新于 {{ page.last_modified_at | date: "%Y 年 %-m 月 %-d 日" }} <span class="corresponding">*&nbsp;通讯作者</span></p>
+
+<h2 id="first-author-publications">第一作者论文</h2>
+
+<ul class="publication-list">
+  {% for slug in page.first_author_summaries %}
+  {% assign paper = site.publications | where: 'summary_slug', slug | first %}
+  <li>
+    <strong>Jin, L.*</strong>, <em>et al.</em> ({{ paper.publication_date | date: "%Y" }}). <a lang="en" href="{{ '/zh/publications/' | append: paper.summary_slug | append: '/' | relative_url }}">{{ paper.title | escape }}</a>. <em>{{ paper.journal | escape }}</em>, {{ paper.volume }}, {{ paper.pagination }}. <a href="{{ paper.paper_url }}">原文</a>{% if paper.data_url %} <span aria-hidden="true">·</span> <a href="{{ paper.data_url }}">数据</a>{% endif %}{% if paper.code_url %} <span aria-hidden="true">·</span> <a href="{{ paper.code_url }}">代码</a>{% endif %}{% if paper.code_archive_url %} <span aria-hidden="true">·</span> <a href="{{ paper.code_archive_url }}">代码存档</a>{% endif %}
+    <div class="publication-secondary">
+      {% include plain-language-summary-links.html slug=paper.summary_slug %}
+      {% include publication-media-links.html slug=paper.summary_slug %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+
+<h2 id="selected-coauthored-publications">部分合作论文</h2>
+
+<ul>
+  <li>
+    <p>Cope, E. M., Ketcherside, D. T., <strong>Jin, L.</strong>, <em>et al.</em> (2024). Sources of atmospheric volatile organic compounds during the Salt Lake regional Smoke, Ozone and Aerosol Study (SAMOZA) 2022. <em>Journal of Geophysical Research: Atmospheres</em>, 129, e2024JD041640. <a href="https://doi.org/10.1029/2024JD041640">原文</a></p>
+  </li>
+  <li>
+    <p>Jaffe, D. A., <em>et al.</em> （含 <strong>Jin, L.</strong>） (2024). Key results from the Salt Lake regional Smoke, Ozone and Aerosol Study (SAMOZA). <em>Journal of the Air &amp; Waste Management Association</em>, 74(3), 163–180. <a href="https://doi.org/10.1080/10962247.2024.2301956">原文</a></p>
+  </li>
+  <li>
+    <p>Permar, W., <strong>Jin, L.</strong>, <em>et al.</em> (2023). Atmospheric OH reactivity in the western United States determined from comprehensive gas-phase measurements during WE-CAN. <em>Environmental Science: Atmospheres</em>, 3, 97–114. <a href="https://doi.org/10.1039/D2EA00063F">原文</a></p>
+  </li>
+  <li>
+    <p>Permar, W., Wielgasz, C., <strong>Jin, L.</strong>, <em>et al.</em> (2023). Assessing formic and acetic acid emissions and chemistry in western U.S. wildfire smoke: implications for atmospheric modeling. <em>Environmental Science: Atmospheres</em>, 3, 1620–1641. <a href="https://doi.org/10.1039/D3EA00098B">原文</a></p>
+  </li>
+</ul>
+
+<p>更多论文请见 <a href="https://scholar.google.com/citations?user=Q_sLQJIAAAAJ&amp;hl=en">Google Scholar</a>、<a href="https://orcid.org/{{ site.data.cv.contact.orcid }}">ORCID</a> 或<a href="{{ site.data.cv.pdf_url }}">英文简历（PDF）</a>。</p>

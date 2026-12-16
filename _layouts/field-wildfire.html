@@ -1,0 +1,191 @@
+---
+layout: field
+---
+<section class="hero" aria-labelledby="headline">
+    <div class="headline">
+      <svg class="flock" viewBox="0 0 125 77" aria-hidden="true" fill="currentColor">
+        <path d="M6 36q13-6 23 2 6-11 22-10-16 4-20 15Q23 35 6 36Zm51-18Q69 16 75 21 82 13 95 15 83 16 76 26 69 19 57 18Zm22 35q11-7 19 0 5-8 18-8-12 4-17 13-8-7-20-5Z"/>
+      </svg>
+      <h1 id="headline"><span data-zh="从山火到">From wildfires to </span><em data-zh="我们呼吸的空气">the air we breathe</em><span class="period" data-zh=""></span></h1>{% unless page.view == "home" %}<p data-zh="几百公里外烧起山火，烟却能飘到你窗前。这一路上，烟发生了哪些变化？">A fire hundreds of miles away can send smoke to your doorstep. What happens to it along the way?</p>{% endunless %}
+
+    </div>
+    <div class="scene-frame">
+      <button class="freeze" type="button" aria-controls="atlas" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M8 5v14M16 5v14"/><path class="resume-icon" d="M6 4v16l13-8z"/></svg>
+        <span>Pause</span>
+      </button>
+    <div class="scene" id="atlas" role="group" aria-label="Explore four questions from three wildfire smoke studies and the tools behind them">
+      <div class="painted-sky">
+      <picture class="panorama day"><source media="(max-width: 680px)" srcset="/art/hills.webp"><img src="/art/valley.webp" alt="A research plane crosses a wildfire plume as a satellite passes overhead. Smoke drifts over the mountains, through town and past a walker and an air monitor by the river." fetchpriority="high"></picture>
+      <template id="night-scene"><picture class="panorama night" aria-hidden="true"><source media="(max-width: 680px)" srcset="/art/hills-night.webp"><img src="/art/valley-night.webp" alt=""></picture></template>
+      <canvas class="weather" aria-hidden="true"></canvas>
+      </div>
+      <button class="orbiter" type="button" data-instrument="satellite" aria-label="TEMPO and TROPOMI · Satellite instruments" aria-haspopup="dialog" aria-controls="fieldbook">
+        <svg class="spacecraft" viewBox="0 0 180 98" aria-hidden="true">
+          <defs>
+            <linearGradient id="pv-glass" x2=".3" y2="1">
+              <stop stop-color="#5c91af"/><stop offset=".5" stop-color="#2e637e"/><stop offset="1" stop-color="#113b58"/>
+            </linearGradient>
+            <linearGradient id="foil" x2=".55" y2="1">
+              <stop stop-color="#fff2af"/><stop offset=".4" stop-color="#f8bc55"/><stop offset="1" stop-color="#be5620"/>
+            </linearGradient>
+            <g id="solar-wing" stroke-linejoin="round">
+              <path d="M0 5 4 0h51v35l-4 5H0Z" fill="#fbe0a0" stroke="#173c47" stroke-width="3"/>
+              <path d="M3 6h48v31H3Z" fill="url(#pv-glass)" stroke="#213d4e" stroke-width="2"/>
+              <path d="M15 6v31M27 6v31M39 6v31M3 21h48" stroke="#b1d4d8" stroke-width="1.7"/>
+              <path d="M4 5h20L4 21Z" fill="#f2f7ee" opacity=".24"/>
+            </g>
+          </defs>
+          <g id="survey-craft" transform="rotate(-14 90 49)" stroke="#1d3f44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M48 43h84v7H48z" fill="#f8c371"/>
+            <use href="#solar-wing" x="6" y="26"/>
+            <use href="#solar-wing" x="119" y="26"/>
+            <path d="M89 32V15m0 7L77 10m12 12 12-12" fill="none"/>
+            <path d="M74 11q15 24 31 0z" fill="#fff2c8"/>
+            <circle cx="90" cy="7" r="3.8" fill="#ce5128"/>
+            <path d="M69 32 78 24h29l5 7v29l-9 9H69Z" fill="url(#foil)"/>
+            <path d="M69 32h34v37H69Z" fill="#fbd577"/>
+            <path d="M103 33l8-7v34l-8 8z" fill="#a14f26"/>
+            <path d="M70 34h32v14H70z" fill="#fff4d5" stroke-width="2"/>
+            <path d="M76 41h7m7 0h6" stroke-width="3.6"/>
+            <path d="M77 56h19l4 18H73Z" fill="#52717c"/>
+            <ellipse cx="86.5" cy="74" rx="14" ry="6.8" fill="#112b39" stroke="#fbdfa0" stroke-width="3"/>
+            <ellipse cx="85" cy="73.5" rx="7" ry="3" fill="#a2e6ef" stroke="none"/>
+          </g>
+        </svg>
+      </button>
+      <button class="aircraft" data-craft="c130" type="button" aria-label="WE-CAN and FIREX-AQ" aria-haspopup="dialog" data-instrument="flight" aria-controls="fieldbook" hidden><svg viewBox="0 0 300 128" aria-hidden="true"><use href="#c130"/></svg></button>
+      <button class="sky" tabindex="-1" type="button" aria-label="Switch to night" title="Switch to night"></button>
+      <button class="instrument field-desk" type="button" aria-haspopup="dialog" aria-controls="fieldbook" data-instrument="model" aria-label="GEOS-Chem">
+        <svg viewBox="0 0 178 136" aria-hidden="true" class="equipment">
+          <defs>
+            <linearGradient id="silver" x2=".9" y2=".4"><stop stop-color="#e1dec1"/><stop offset="1" stop-color="#99a79e"/></linearGradient>
+            <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#1b4d55"/><stop offset="1" stop-color="#092e38"/></linearGradient>
+            <pattern id="mesh" width="13" height="11" patternUnits="userSpaceOnUse"><path d="M0 11V0h13" fill="none" stroke="#96d4c1" stroke-width=".7" opacity=".64"/></pattern>
+          </defs>
+          <g stroke="#263e38" stroke-linejoin="round" stroke-width="2.4">
+            <path d="M21 93l-4 42h10l4-42H21Zm40 2 4 41h10l-5-41Zm66-2 5 42h11l-6-42Zm27-6 5 42h8l-5-42Z" fill="#885132"/>
+            <path d="M24 111l115-8v8l-114 7Z" fill="#a05b32"/>
+            <path d="M6 90l32-16 131 6 6 19L9 99Z" fill="#ad5f32"/>
+            <path d="M5 89l23-18 132 1 15 18Z" fill="#e2a45e"/>
+            <path d="M15 86l150 1m-139-9 139 1" fill="none" stroke="#814522" stroke-width="1.3"/>
+            <path d="M41 75 31 17q-1-6 5-6l88-2q5 0 5 5l7 60Z" fill="url(#silver)"/>
+            <path d="M46 70 38 18l85-1 7 52Z" fill="url(#glass)"/>
+            <path d="M41 75h95l-16 12-92-2Z" fill="url(#silver)"/>
+            <path d="M28 85l92 2 16-12v5l-16 11-91-2Z" fill="#586861" stroke-width="1.5"/>
+          </g>
+          <g transform="translate(40 19) skewX(8)">
+            <path d="M0 37 13 24l10 8 14-13 9 7 13-11 23 12v21H0Z" fill="#3d8882"/>
+            <path d="M0 44 13 32l13 7 14-7 19 3 23-8v21H0Z" fill="#14515a"/>
+            <rect width="82" height="49" fill="url(#mesh)"/>
+            <path class="readout" d="M3 38h7l6-14 6 9 11-16 7 12 9-6 7 4 10-17 5 8h8" fill="none" stroke="#ffca71" stroke-width="2.8" stroke-linejoin="round"/>
+          </g>
+          <path d="M43 77h78l-7 5-80-1Z" fill="#324b4c"/><path d="M61 85h25" stroke="#6f8484" stroke-width="2"/>
+          <path d="M149 59q17-5 16 5t-15 7" stroke="#f4ce88" stroke-width="4" fill="none"/>
+          <path d="M137 56h18v19q-9 5-17 0Z" fill="#c25022" stroke="#593b24" stroke-width="1.7"/>
+          <ellipse cx="146" cy="56" rx="9.5" ry="2" fill="#422a1d" stroke="#ffda90" stroke-width="2"/>
+          <path d="M7 91h168" stroke="#ffd081" stroke-width="1.6"/>
+        </svg>
+      </button>
+      <button class="instrument field-tower" type="button" aria-haspopup="dialog" aria-controls="fieldbook" data-instrument="station" aria-label="Missoula Science Observatory">
+        <svg class="equipment" viewBox="0 0 132 190" aria-hidden="true">
+          <g stroke-linejoin="round" stroke-linecap="round" stroke="#233f3b" stroke-width="2.4">
+            <path d="m27 141-9 47h9l10-49m50 0 9 49h10l-9-48m-32 0v44h7l2-45" fill="#9f7650"/>
+            <path d="m25 155 70 22m4-20-75 20" stroke-width="4" stroke="#604935"/>
+            <path d="M108 165V14m-1 70H79M38 79V44m28 37V37" stroke-width="7"/>
+            <path d="M108 165V14m-1 70H79M38 79V44m28 37V37" stroke="#dadcc5" stroke-width="3.4"/>
+            <path d="m27 49 5-6h12l5 6zm29-12 4-5h13l6 5z" fill="#f4e7c2"/>
+            <path d="M31 50h14v10H31ZM60 38h13v9H60Z" fill="#abbbad"/>
+            <g class="spinner"><path d="M89 14h37l-18 4Z" fill="#d5b478"/><path d="M86 10q10-5 10 7H86Zm34 0q11-5 10 7h-10Zm-17 6h10v6h-10Z" fill="#c15c32"/></g>
+            <path d="M15 79h66v64H15Z" fill="#ebddba"/><path d="m81 79 15-7v64l-15 7Z" fill="#8f9e91"/>
+            <path d="m7 81 10-10h66l16 1-15 9Z" fill="#dc8c43"/>
+            <path d="M8 81h76v6H8Z" fill="#9d4423"/>
+            <path d="M21 92h51v28H21Z" fill="#b5c3b8"/>
+            <path d="M20 95h52m-52 6h52m-52 6h52m-52 6h52m-52 6h52" stroke="#586b63" stroke-width="3"/>
+            <path d="M21 93h51m-51 6h51m-51 6h51m-51 6h51m-51 6h51" stroke="#fff1c8"/>
+            <path d="M24 126h25v10H24Z" fill="#30565a"/>
+            <circle class="lamp" cx="66" cy="131" r="4.8" fill="#ff9f43"/>
+          </g>
+        </svg>
+      </button>
+      <button class="pin fire" data-stop="emissions" type="button" aria-haspopup="dialog" aria-controls="study"><span class="target"></span><span class="stem"></span><span class="pinname"><span data-zh="野火排放">What fires emit</span><span class="sign" aria-hidden="true"></span></span></button>
+      <button class="pin plane" data-stop="age" type="button" aria-haspopup="dialog" aria-controls="study"><span class="target"></span><span class="stem"></span><span class="pinname"><span data-zh="烟雾怎么变">How smoke ages</span><span class="sign" aria-hidden="true"></span></span></button>
+      <button class="pin town" data-stop="transport" type="button" aria-haspopup="dialog" aria-controls="study"><span class="target"></span><span class="stem"></span><span class="pinname"><span data-zh="几百公里外">Far from the fire</span><span class="sign" aria-hidden="true"></span></span></button>
+      <button class="pin riverside" data-stop="health" type="button" aria-haspopup="dialog" aria-controls="study"><span class="pinname"><span data-zh="我们吸进了什么">What we breathe</span><span class="sign" aria-hidden="true"></span></span>
+        <svg class="walker" viewBox="0 0 64 88" aria-hidden="true">
+          <ellipse cx="31" cy="84" rx="26" ry="3.4" fill="#142e27" opacity=".62"/>
+          <g stroke="#203438" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+            <g class="striding"><g id="hiker" stroke="#203438" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+              <g class="leg far">
+                <path d="M32 53v14l-3 13" stroke-width="10" fill="none"/>
+                <path d="M25 78h9l6 4v3H25Z" fill="#704731"/>
+              </g>
+              <g class="leg">
+                <path d="M33 53v13l-2 14" stroke-width="11" fill="none"/>
+                <path d="M35 55v11l-2 13" stroke="#456379" stroke-width="4.5" fill="none"/>
+                <path d="M27 78h9l6 4v3H27Z" fill="#a6592e"/>
+                <path d="M28 84h13" stroke="#ffe8aa" stroke-width="2"/>
+              </g>
+              <g class="arm far">
+                <path d="M34 35l4 12 6 5" fill="none" stroke-width="8"/>
+                <circle cx="45" cy="53" r="4" fill="#f1b376"/>
+              </g>
+              <path d="M34 26c10 0 9 15 9 25l-3 6-19-2 3-21q2-8 10-8Z" fill="#d84b20"/>
+              <path d="M36 29l4 20-1 5" fill="none" stroke="#ffc364"/>
+              <path d="M27 31q-14-5-15 5L9 52q8 6 15 2l3-23Z" fill="#2d7766"/>
+              <path d="M11 42h12M13 36h4" stroke="#ffeab3" fill="none"/>
+              <path d="M29 25l-6-9q2-11 16-9l7 9 3 4-4 2q-1 7-11 6Z" fill="#ffc68c"/>
+              <path d="M22 16q1 13 10 11l2-7 3-4Z" fill="#493523"/>
+              <circle cx="42" cy="17.5" r="1.6" fill="#263437" stroke="none"/>
+              <path d="M21 17Q20 0 35 2q10 0 12 11l-8 1Z" fill="#f8ae37"/>
+              <path d="M20 14 50 10l2 4-31 5Z" fill="#ffdb71"/>
+              <path d="M25 24l18 3-2 6-19-4Z" fill="#f8aa34"/>
+              <g class="arm">
+                <path d="M31 35l-2 10 5 9" stroke-width="11" fill="none"/>
+                <path d="M31 35l-2 10 5 9" stroke="#f16c31" stroke-width="7" fill="none"/>
+                <circle cx="35" cy="55" r="4" fill="#ffd098"/>
+              </g>
+            </g></g>
+          </g>
+        </svg>
+      </button>
+      <canvas class="ground-haze" aria-hidden="true"></canvas>
+    </div>
+    </div>
+    <div class="motion-tools">
+      <button type="button" data-instrument="flight" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="飞机观测">Aircraft</span></button>
+      <button type="button" data-instrument="station" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="地面观测">Station</span></button>
+      <button type="button" data-instrument="model" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="大气模型">Model</span></button>
+      <button type="button" data-instrument="satellite" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="卫星观测">Satellite</span></button>
+    </div>
+    <p id="invite" role="status" hidden></p>
+  </section>
+
+
+  {{ content }}
+  <section class="library inner" aria-labelledby="lib-title">
+    <div class="bookhead"><h2 id="lib-title" data-zh="我们发现了什么？">What we found</h2>
+      <a href="/publications/" data-zh-url="/zh/publications/" data-zh="论文列表">Publications</a>
+    </div>
+    <div id="readings">
+    {% for study in site.data.wildfire.studies %}
+      {% assign paper = site.publications | where: 'summary_slug', study.slug | first %}
+      <article class="studyrow">
+        <div class="study-illustration" aria-hidden="true" data-illustration="{{ study.illustration }}"></div>
+        <div class="study-text">
+          <p class="meta"><a lang="en" href="https://doi.org/{{ paper.doi }}" aria-describedby="paper-title-{{ study.slug }}">{{ study.short }} · {{ study.date }}</a><span role="tooltip" id="paper-title-{{ study.slug }}"><strong lang="en">{{ paper.journal | escape }}</strong><br><span data-zh="{{ study.paperTitleZh | escape }}">{{ paper.title | escape }}</span></span></p>
+          <h3 data-zh="{{ study.title[1] | escape }}">{{ study.title[0] | escape }}</h3>
+          <p class="takeaway" data-zh="{{ study.finding[1] | escape }}">{{ study.finding[0] | escape }}</p>
+        </div>
+      </article>
+    {% endfor %}
+    </div>
+  </section>
+{% if page.view == 'home' %}
+<section class="ongoing inner" id="stay-tuned" aria-labelledby="ongoing-title"><h2 id="ongoing-title" data-zh="敬请期待">Stay tuned</h2>
+<ol>
+  <li><strong data-zh="野火烟雾中的呋喃类化合物">Furanoids in wildfire smoke</strong> — <span data-zh="模型只算到第一步反应会漏掉什么？">What do models miss when they stop at the first reaction?</span></li>
+  <li><strong data-zh="卫星观测">Satellite observations</strong> — <span data-zh="从几场野火中发现的臭氧生成规律在北美有多普遍？">Do the patterns of ozone formation seen in a few smoke plumes hold up across North America?</span></li>
+</ol>
+</section>
+{% endif %}

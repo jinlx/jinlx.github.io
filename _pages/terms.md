@@ -1,4 +1,6 @@
 ---
+layout: field-page
+view: utility
 permalink: /terms/
 title: "Privacy"
 author_profile: false

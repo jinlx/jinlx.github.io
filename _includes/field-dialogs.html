@@ -1,0 +1,178 @@
+<dialog class="journal" id="study" aria-labelledby="question">
+  <div class="leaves">
+    <div class="leaf sketchpage">
+      <div class="bookline">
+        <button type="button" class="close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 5.5 13 13m-13 0 13-13"/></svg></button>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4Q8 3 12 6Q16 3 21 4V19Q16 18 12 21Q8 18 3 19ZM12 6V21"/></svg>
+        <span id="book-title" tabindex="-1"></span><span id="step"></span>
+      </div>
+      <div class="study-art">
+        <div id="sketch" aria-hidden="true"></div>
+        <div id="views" hidden>
+          <div class="switcher" role="group"></div>
+          <div id="display" role="group"></div>
+        </div>
+      </div>
+      <p id="setting"></p>
+    </div>
+    <div class="leaf thoughts">
+      <p class="where" id="station"></p>
+      <div id="takeaway" aria-atomic="true">
+        <p id="verdict" hidden></p>
+        <h2 id="question" tabindex="-1"></h2>
+        <p id="finding" hidden></p>
+      </div>
+      <div id="quiz">
+        <p id="setup"></p>
+        <div id="guesses"></div>
+        <button class="reveal plain" type="button" data-zh="看答案">Show answer</button>
+      </div>
+      <div id="answer" hidden>
+        <p class="citation"><a id="original" lang="en"></a></p>
+        <div class="note-actions">
+          <button id="again" type="button" class="plain" data-zh="再猜一次">Try again</button>
+          <button id="next" type="button"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>      <svg class="fleet-inks" aria-hidden="true" focusable="false" width="0" height="0">
+        <defs>
+          <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#fffcdf"/><stop offset=".46" stop-color="#fffcf2"/><stop offset=".73" stop-color="#c5d4d2"/><stop offset="1" stop-color="#537580"/>
+          </linearGradient>
+          <linearGradient id="turbine" x2=".2" y2="1">
+            <stop stop-color="#c7dedb"/><stop offset="1" stop-color="#375868"/>
+          </linearGradient>
+          <g id="prop" stroke="#182f37" stroke-width="2">
+            <path d="M-23-6h20L4 0-1 6h-22Z" fill="url(#hull)"/>
+            <ellipse cy="0" rx="5" ry="17" fill="#f6f4e5" opacity=".27" stroke="#14383d"/>
+            <path d="M-3-16 3 16M-5 6 5-6" stroke-width="2.7"/>
+            <circle r="3.1" fill="#e39143"/>
+          </g>
+          <g id="jet" stroke="#183341" stroke-width="2">
+            <path d="M-22-1-17-12H-9L-4-2Z" fill="#739bb0"/>
+            <path d="M-32-4-22-7H0V7h-22l-10-4Z" fill="url(#turbine)"/>
+            <path d="M-23-3-3-4" fill="none" stroke="#fff5d8"/>
+            <ellipse rx="5.8" ry="8" fill="#162c39" stroke="#f4d280"/>
+          </g>
+          <symbol id="c130" viewBox="0 0 300 128">
+            <g fill="url(#hull)" stroke="#1a393e" stroke-width="2.8" stroke-linejoin="round">
+              <path d="M74 61 39 15H17l10 45Z" fill="#c85028"/>
+              <path d="M21 29h28l8 9H23" fill="#ffeccc" stroke="none"/>
+              <path d="M125 45 84 15h27l93 31Z" fill="#769ea6"/>
+              <use href="#prop" transform="translate(146 35) scale(.72)"/>
+              <use href="#prop" transform="translate(182 44) scale(.8)"/>
+              <path d="M14 53 104 44h105q28 0 42 15 23 3 27 14c4 11-16 17-39 17H123L58 71 14 65Z"/>
+              <path d="M51 58h160l14 10h44l5 5-161 3L59 66Z" fill="#c34a23" stroke="none"/>
+              <path d="M21 54 1 44h25l48 15-35 5Z"/>
+              <path fill="#163b47" d="M218 51h12l14 10h-23Z"/>
+              <path d="M116 55h94" stroke="#193741" stroke-width="5" stroke-dasharray="4 9"/>
+              <path d="M132 56 76 105h29l87-43Z" fill="url(#turbine)"/>
+              <path d="M106 80 164 59" stroke="#fffae4"/>
+              <path d="M77 104h28l15-8H87Z" fill="#ca4924"/>
+              <use href="#prop" x="136" y="88"/>
+              <use href="#prop" x="176" y="74"/>
+              <path d="M246 85h24m-35 3 24 6" stroke-width="1.8"/>
+              <circle cx="23" cy="14" r="3.5" fill="#ffe782" stroke="#ad451e"/>
+            </g>
+          </symbol>
+          <symbol id="dc8" viewBox="0 0 300 128">
+            <g fill="url(#hull)" stroke="#173749" stroke-width="2.35" stroke-linejoin="round">
+              <path d="M119 53 62 17h18l104 38Z" fill="#80a8bb"/>
+              <use href="#jet" transform="translate(120 40) scale(.76)"/>
+              <use href="#jet" transform="translate(155 52) scale(.85)"/>
+              <path d="M18 57 4 13h17l44 42Z" fill="#1c5382"/>
+              <path d="M12 29h24l6 6H14" fill="#ffc358" stroke="none"/>
+              <path d="M12 55 76 49h168q13 0 24 10c13 2 26 8 26 13q-2 8-35 8H84L11 64Z"/>
+              <path d="M29 58h222l29 7 10 6-210 1-51-9Z" fill="#194c83" stroke="none"/>
+              <path d="M57 66h214" stroke="#ffd45a" stroke-width="3"/>
+              <path d="M68 60h168" stroke="#f2f3e9" stroke-dasharray="3 6" stroke-width="3.5"/>
+              <path d="M246 54h12l10 7h-21Z" fill="#173748"/>
+              <path d="M51 58 5 48h17l46 10-47 15H4Z"/>
+              <path d="M139 67 55 111h21l119-43Z" fill="url(#turbine)"/>
+              <path d="m66 107 88-36" stroke="#ffeaca"/>
+              <use href="#jet" x="133" y="99"/>
+              <use href="#jet" x="177" y="83"/>
+              <path d="M285 76h13" stroke-width="1.8"/>
+              <circle cx="9" cy="13" r="3.4" fill="#ffe477" stroke="#a14324"/>
+            </g>
+          </symbol>
+        </defs>
+      </svg>
+<dialog id="fieldbook" class="journal" aria-labelledby="guide-name" aria-describedby="guide-type">
+  <div class="note">
+    <div class="guide-bar">
+      <button class="close" type="button" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 5.5 13 13m-13 0 13-13"/></svg></button>
+      <p class="where" id="guide-type"></p>
+    </div>
+    <div class="paper">
+      <h2 id="guide-name"></h2>
+      <figure class="overhead">
+        <svg viewBox="0 0 448 137" aria-hidden="true">
+          <defs>
+            <linearGradient id="haze"><stop stop-color="#df6b30" stop-opacity=".85"/><stop offset=".62" stop-color="#eea765" stop-opacity=".61"/><stop offset="1" stop-color="#efbb85" stop-opacity=".08"/></linearGradient>
+            <path id="transects" d="M85 35v65c0 32 57 32 57 0V37c0-33 57-33 57 0v63c0 32 57 32 57 0V37c0-33 57-33 57 0v63c0 32 57 32 57 0V45"/>
+            <pattern id="chem-cells" width="32" height="32" x="1" y="5" patternUnits="userSpaceOnUse">
+              <path d="M0 32V0H32" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.4"/>
+            </pattern>
+            <g id="mso-house" fill="var(--paper)" stroke="currentColor" stroke-linejoin="round" stroke-width="2">
+              <path d="M-10 0v-14l10-9 10 9V0Z"/><path d="M-13-13 0-24l13 11" fill="none"/>
+              <path d="M-2 0v-7h4v7" fill="currentColor"/>
+            </g>
+          </defs>
+          <g class="guide-smoke">
+          <path fill="url(#haze)" d="M36 69C75 49 95 66 138 51S201 44 250 44C289 44 323 16 369 27S410 31 447 20V117C390 100 373 118 340 108S237 109 182 94Q120 82 36 74Z"/>
+          <path fill="url(#haze)" d="M36 72Q71 61 132 63T245 53T349 55Q394 53 441 40L443 99Q397 80 342 91T220 78T111 75Z"/>
+          <path fill="#b9401c" d="M17 75C15 66 24 61 22 53Q28 55 29 64C32 57 36 50 33 43C43 50 46 61 43 67L49 60Q56 79 39 86Q21 90 17 75Z"/>
+          <path fill="#ffcb66" d="M27 79C25 74 33 69 33 61Q40 69 38 74L43 71Q43 85 34 85Q28 85 27 79Z"/>
+          </g>
+          <g class="from-space">
+            <path d="M163 35 95 79Q155 92 255 75Z" fill="var(--brand)" opacity=".11"/>
+            <path d="M95 79 163 35 255 75" stroke="currentColor" fill="none" stroke-width="1.5" stroke-dasharray="3 4" opacity=".55"/>
+            <ellipse cx="175" cy="77" rx="80" ry="7" fill="none" stroke="var(--brand)" stroke-width="1.6" opacity=".6" transform="rotate(-1.4 175 77)"/>
+            <use href="#survey-craft" transform="translate(116 0) scale(.49)"/>
+          </g>
+          <g class="model-grid">
+            <rect width="448" height="137" fill="url(#chem-cells)"/>
+            <path d="M65 37h32v64H65zM129 37h32v64h-32zM193 37h32v64h-32zM257 37h32v64h-32zM321 37h32v64h-32z" fill="currentColor" opacity=".1"/>
+          </g>
+          <g class="crossings">
+          <use href="#transects" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" stroke-dasharray="5 5"/>
+          <g fill="currentColor" transform="translate(370 43) scale(1.45) translate(-12 -12)"><path d="M2 14l8-4V4c0-3 4-3 4 0v6l8 4v2l-8-2v5l2.5 1.7V22L12 21l-4.5 1v-1.3L10 19v-5l-8 2z"/></g>
+          </g>
+          <g class="town-site">
+            <path d="M142 112q67-13 154-2t152-3" fill="none" stroke="currentColor" opacity=".55" stroke-width="2"/>
+            <use href="#mso-house" transform="translate(198 104) scale(.75)"/>
+            <use href="#mso-house" transform="translate(224 105)"/>
+            <use href="#mso-house" transform="translate(252 106) scale(.68)"/>
+            <use href="#mso-house" transform="translate(365 113) scale(.83)"/>
+            <use href="#mso-house" transform="translate(409 111) scale(1.2)"/>
+            <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M284 109l4-19m26 20-4-20m-16-16V54m-6 1h12m8 18V61m-5 1h10"/>
+              <path d="M280 71h38v25h-38z" fill="var(--paper)"/>
+              <path d="M287 78h24m-24 5h24m-24 5h24"/>
+            </g>
+            <circle cx="294" cy="44" r="5" fill="var(--accent)"/>
+            <circle cx="294" cy="44" r="10" stroke="var(--accent)" stroke-opacity=".5" stroke-width="1.6" fill="none"/>
+          </g>
+        </svg>
+        <figcaption id="guide-caption"></figcaption>
+      </figure>
+      <div class="fleet" role="group" hidden>
+        <button type="button" data-craft="c130" aria-pressed="true">
+          <svg aria-hidden="true" viewBox="0 0 300 128"><use href="#c130"/></svg>
+          <strong>WE-CAN</strong><span>C‑130 · 2018</span>
+        </button>
+        <button type="button" data-craft="dc8" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 300 128"><use href="#dc8"/></svg>
+          <strong>FIREX-AQ</strong><span>DC‑8 · 2019</span>
+        </button>
+      </div>
+      <p id="guide-intro" aria-live="polite"></p>
+      <p id="guide-use"></p>
+      <div class="further" id="guide-links"></div>
+      <div class="further" id="guide-studies" hidden></div>
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,43 @@
+---
+---
+{% assign zh = false %}
+{% assign prefix = "" %}
+{% if page.lang == "zh-CN" or page.collection == "publications_zh" %}
+  {% assign zh = true %}
+  {% assign prefix = "/zh" %}
+{% endif %}
+{% assign en_url = page.url | remove_first: "/zh" %}
+{% assign view = page.view | default: 'academic' %}
+{% if page.collection == 'publications' or page.collection == 'publications_zh' %}{% assign view = 'paper' %}{% endif %}
+{% assign rev = site.time | date: "%s" %}
+<!doctype html>
+<html lang="{% if zh %}zh-Hans{% else %}en{% endif %}" data-light="day" data-page="{{ view }}" data-chapter="{{ page.chapter }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{% include seo.html %}
+{% include head/custom.html %}
+{% if view == 'academic' %}
+  <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
+  <link rel="alternate" hreflang="zh-CN" href="{{ en_url | prepend: '/zh' | absolute_url }}">
+{% endif %}
+<link rel="icon" href="/art/crest.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css?v={{ rev }}">
+<script src="/site.js?v={{ rev }}" defer></script>
+{% if page.chapter %}
+  <link rel="stylesheet" href="/scene-{{ page.chapter }}.css?v={{ rev }}">
+  <script src="/scene-{{ page.chapter }}.js?v={{ rev }}" defer></script>
+{% else %}
+  <link rel="stylesheet" href="/academic.css?v={{ rev }}">
+  {% if en_url == '/research/' %}<link rel="stylesheet" href="/research-wildfire.css?v={{ rev }}">{% endif %}
+{% endif %}
+</head>
+{% include field-header.html %}
+<main id="main">
+  {{ content }}
+</main>
+{% include field-footer.html %}
+{% if page.chapter %}{% include field-dialogs.html %}{% endif %}
+</body>
+</html>

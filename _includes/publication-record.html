@@ -4,8 +4,8 @@
 
 <section id="paper-details" class="publication-record" aria-label="{% if is_chinese %}论文信息{% else %}Paper information{% endif %}">
   <p class="publication-record__label">{% if is_chinese %}论文信息{% else %}About the paper{% endif %}</p>
-  <p class="publication-record__title">{{ publication.title }}</p>
-  <p class="publication-record__journal">
+  <p class="publication-record__title"{% if is_chinese %} lang="en"{% endif %}>{{ publication.title }}</p>
+  <p class="publication-record__journal"{% if is_chinese %} lang="en"{% endif %}>
     Jin et al. <span aria-hidden="true">&middot;</span> <em>{{ publication.journal }}</em> ({{ publication.publication_date | date: "%Y" }}) <span aria-hidden="true">&middot;</span> DOI: {{ publication.doi }}
   </p>
 
@@ -21,7 +21,7 @@
     <p class="publication-record__media">
       <strong>{% if is_chinese %}媒体：{% else %}Media:{% endif %}</strong>
       {% for item in publication.media %}
-        <a href="{{ item.url }}"{% if item.lang %} lang="{{ item.lang }}" hreflang="{{ item.lang }}"{% endif %}>{{ item.label }}</a>{% unless forloop.last %}<span aria-hidden="true"> &middot; </span>{% endunless %}
+        <a href="{{ item.url }}"{% if item.lang %} lang="{{ item.lang }}" hreflang="{{ item.lang }}"{% endif %}>{% if is_chinese %}{{ item.label_zh | default: item.label }}{% else %}{{ item.label }}{% endif %}</a>{% unless forloop.last %}<span aria-hidden="true"> &middot; </span>{% endunless %}
       {% endfor %}
     </p>
   {% endif %}

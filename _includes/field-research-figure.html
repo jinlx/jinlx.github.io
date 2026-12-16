@@ -1,0 +1,40 @@
+<figure class="field-plate" id="research-diagram" aria-labelledby="from-plumes-to-people">
+  <svg width="0" height="0" class="method-art" aria-hidden="true" focusable="false">
+    <defs>
+      <image id="method-sheet" href="/art/research-methods.webp" width="1610" height="977" />
+    </defs>
+  </svg>
+  <div class="method-map" role="group" aria-label="{% if page.lang == 'zh-CN' %}研究野火烟雾所用的观测手段和模型{% else %}Observations and models used to study wildfire smoke{% endif %}">
+    <div class="method-node smoke-source">
+      <svg viewBox="14 496 536 455" aria-hidden="true"><use href="#method-sheet"/></svg>
+      <span>{% if page.lang == 'zh-CN' %}野火烟雾{% else %}Wildfire smoke{% endif %}</span>
+    </div>
+    <div class="method-node satellites">
+      <svg viewBox="565 98 501 307" aria-hidden="true"><use href="#method-sheet"/></svg>
+      <span>{% if page.lang == 'zh-CN' %}卫星观测{% else %}Satellites{% endif %}</span>
+    </div>
+    <div class="method-node aircraft-data">
+      <svg viewBox="8 141 549 220" aria-hidden="true"><use href="#method-sheet"/></svg>
+      <span>{% if page.lang == 'zh-CN' %}机载观测{% else %}Aircraft{% endif %}</span>
+    </div>
+    <div class="method-node ground-data">
+      <svg viewBox="1187 51 303 413" aria-hidden="true"><use href="#method-sheet"/></svg>
+      <span>{% if page.lang == 'zh-CN' %}地面观测{% else %}Surface observations{% endif %}</span>
+    </div>
+    <div class="method-node modeling">
+      <svg viewBox="0 0 504 357" aria-hidden="true">
+        <image href="/art/model-computer.webp" width="504" height="357" />
+      </svg>
+      <span>{% if page.lang == 'zh-CN' %}三维化学输送模型<br>与零维箱式模型{% else %}3-D chemical transport<br>and 0-D box models{% endif %}</span>
+    </div>
+  </div>
+  <div class="community-air">
+    <svg viewBox="0 0 554 423" role="img" aria-label="{% if page.lang == 'zh-CN' %}烟雾笼罩着城市。地球戴着防毒面具，身穿深蓝色西装，系着橙色领带。{% else %}Earth wears a gas mask, a navy suit and an orange tie against a smoky skyline.{% endif %}">
+      <image href="/art/earth-gas-mask-suit.webp" width="554" height="423" />
+    </svg>
+    <div>
+      <strong>{% if page.lang == 'zh-CN' %}空气质量与人群暴露{% else %}Air quality and exposure{% endif %}</strong>
+      <span>{% if page.lang == 'zh-CN' %}VOCs、NO<sub>x</sub>、O<sub>3</sub> 和 PM<sub>2.5</sub>{% else %}VOCs, NO<sub>x</sub>, O<sub>3</sub> and PM<sub>2.5</sub>{% endif %}</span>
+    </div>
+  </div>
+</figure>

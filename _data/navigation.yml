@@ -1,16 +1,21 @@
-# main links links
+# Primary navigation
 main:
   - title: "Research"
+    zh: "研究"
     url: /research/
 
   - title: "Publications"
+    zh: "论文"
     url: /publications/
-    
+
   - title: "Talks & Posters"
+    zh: "报告与海报"
     url: /presentations/
-    
+
   - title: "CV"
+    zh: "简历"
     url: /cv/
-    
+
   - title: "Contact"
+    zh: "联系我"
     url: /contact/

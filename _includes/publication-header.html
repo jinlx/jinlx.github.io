@@ -1,22 +1,9 @@
 {% assign publication = include.publication | default: page %}
-{% assign english_path = '/publications/' | append: publication.summary_slug | append: '/' %}
-{% assign chinese_path = '/zh/publications/' | append: publication.summary_slug | append: '/' %}
 {% assign is_chinese = false %}
 {% if page.collection == 'publications_zh' %}{% assign is_chinese = true %}{% endif %}
 
 <nav class="publication-back" aria-label="{% if is_chinese %}论文页面导航{% else %}Publication navigation{% endif %}">
-  <a href="{{ '/publications/' | relative_url }}">&larr; {% if is_chinese %}全部论文{% else %}All publications{% endif %}</a>
-  <span class="publication-language-links" role="group" aria-label="{% if is_chinese %}选择语言{% else %}Choose language{% endif %}">
-    {% if is_chinese %}
-      <a href="{{ english_path | relative_url }}" hreflang="en">English</a>
-      <span aria-hidden="true">&middot;</span>
-      <span class="publication-language-links__current" lang="zh-CN" aria-current="page">中文</span>
-    {% else %}
-      <span class="publication-language-links__current" aria-current="page">English</span>
-      <span aria-hidden="true">&middot;</span>
-      <a id="chinese-summary" href="{{ chinese_path | relative_url }}" lang="zh-CN" hreflang="zh-CN">中文</a>
-    {% endif %}
-  </span>
+  <a href="{% if is_chinese %}{{ '/zh/publications/' | relative_url }}{% else %}{{ '/publications/' | relative_url }}{% endif %}">&larr; {% if is_chinese %}论文列表{% else %}Publications{% endif %}</a>
 </nav>
 
 <div class="publication-intro"{% if is_chinese %} lang="zh-CN"{% endif %}>
@@ -30,7 +17,7 @@
 {% if is_chinese %}{% assign summary_anchor = '#chinese-summary' %}{% endif %}
 {% assign pdf_path = '/files/publications/' | append: publication.summary_slug | append: '/summary-' | append: summary_language | append: '.pdf' %}
 {% assign pdf_cover_path = '/images/publications/' | append: publication.summary_slug | append: '/summary-' | append: summary_language | append: '-cover.png' %}
-<aside class="publication-pdf" aria-label="{% if is_chinese %}完整中文图文解读{% else %}Full illustrated plain-language summary{% endif %}">
+<aside id="summary-pdf" class="publication-pdf" aria-label="{% if is_chinese %}完整中文图文解读{% else %}Full illustrated plain-language summary{% endif %}">
   <a class="publication-pdf__cover" href="{{ pdf_path | relative_url }}" type="application/pdf">
     <img src="{{ pdf_cover_path | relative_url }}" alt="{% if is_chinese %}中文图文解读 PDF 首页预览{% else %}First page of the illustrated English summary{% endif %}" width="408" height="528" />
   </a>

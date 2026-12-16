@@ -1,5 +1,5 @@
 ---
-layout: single
+layout: field-page
 ---
 
 {% assign publication = page %}
@@ -14,6 +14,10 @@ layout: single
   {{ content }}
 </div>
 
+{% if page.quiz_links %}
+  <p class="read-on" id="summary-quiz"><strong>{% if page.collection == 'publications_zh' %}猜一猜：{% elsif page.quiz_links.size == 1 %}Try the quiz:{% else %}Try the quizzes:{% endif %}</strong> <span class="quiz-questions">{% for quiz in page.quiz_links %}<a href="{{ '/explore/wildfire/' | relative_url }}{% if page.collection == 'publications_zh' %}?lang=zh{% endif %}#{{ quiz.id }}">{{ quiz.label | escape_once }}</a>{% endfor %}</span></p>
+{% endif %}
+
 {% include publication-record.html publication=publication %}
 
 {% if page.collection == "publications" %}
@@ -25,5 +29,5 @@ layout: single
 
 <section class="publication-citation" aria-labelledby="recommended-citation">
   <h2 id="recommended-citation">{% if page.collection == "publications_zh" %}论文引用{% else %}Recommended citation{% endif %}</h2>
-  <p>{{ publication.citation }}</p>
+  <p{% if page.collection == 'publications_zh' %} lang="en"{% endif %}>{{ publication.citation }}</p>
 </section>

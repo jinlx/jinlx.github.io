@@ -1,6 +1,19 @@
 {% include base_path %}
 
-{% if page.previous or page.next %}
+{% if page.collection == 'publications' or page.collection == 'publications_zh' %}
+  {% assign related_publications = site[page.collection] | sort: 'publication_date' | reverse %}
+  <nav class="publication-related" aria-label="{% if page.collection == 'publications_zh' %}相关研究{% else %}Related studies{% endif %}">
+    <p class="publication-related__label">{% if page.collection == 'publications_zh' %}继续了解相关研究{% else %}Explore related studies{% endif %}</p>
+    <ul class="publication-related__links">
+      {% for related in related_publications %}
+        {% unless related.url == page.url %}
+          {% assign related_label = related.related_title | default: related.display_title | default: related.title %}
+          <li><a href="{{ related.url | relative_url }}">{{ related_label | strip | escape_once }} <span aria-hidden="true">→</span></a></li>
+        {% endunless %}
+      {% endfor %}
+    </ul>
+  </nav>
+{% elsif page.previous or page.next %}
   <nav class="pagination">
     {% if page.previous %}
       <a href="{{ base_path }}{{ page.previous.url }}" class="pagination--pager" title="{{ page.previous.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a>

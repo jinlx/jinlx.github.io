@@ -1,0 +1,522 @@
+/* Objects in the near bank of the landscape, with stationary touch alternatives. */
+.instrument{position:absolute;bottom:-1%;transform:translateX(-50%);min-height:44px;min-width:44px;display:grid;align-items:end;filter:drop-shadow(0 3px 2px #102b2db0)}
+.instrument:focus-visible{outline:0}
+.equipment{display:block;width:100%;height:auto;transform-origin:50% 100%;transition:transform .25s,filter .25s}
+.instrument:is(:hover,:focus-visible,.lit) .equipment{transform:translateY(-2px) scale(1.06);filter:drop-shadow(0 0 6px #fff2b4)}
+.instrument:focus-visible .equipment{outline:3px solid white;outline-offset:3px;border-radius:.5rem}
+[data-light=night] .equipment{filter:brightness(.82) saturate(.85)}
+[data-light=night] .readout,[data-light=night] .lamp{filter:drop-shadow(0 0 4px #ffdf8b) brightness(1.5)}
+.spinner{transform-box:fill-box;transform-origin:center;animation:twirl 1.65s linear infinite}
+.lamp{animation:station-glow 3s ease-in-out infinite}
+.readout{stroke-dasharray:120;animation:pulse-line 7s ease-in-out infinite}
+@keyframes twirl{0%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.36)}50%{transform:scaleX(-1)}}
+@keyframes station-glow{0%,85%{opacity:1}90%{opacity:.45}}
+@keyframes pulse-line{0%{stroke-dashoffset:120}42%,100%{stroke-dashoffset:0}}
+html:has(.frozen,dialog[open]) .equipment *{animation-play-state:paused}
+
+.aircraft.lit{filter:drop-shadow(0 0 6px #fff1c9)}
+/* Information markers are distinct from the orange quiz pins. */
+#atlas [data-instrument]::after{
+ content:"i";content:"i" / "";position:absolute;display:grid;place-items:center;box-sizing:border-box;
+ width:1.38rem;aspect-ratio:1;right:-.25rem;top:0;border:2px solid #fffaf0;border-radius:50%;
+ background:#12494b;color:#fffaf0;font:700 1rem/1 Georgia,serif;
+ box-shadow:0 1px 4px #06272780,0 0 0 3px #fffaf036;transition:transform .18s,background .18s
+}
+#atlas .aircraft::after{right:7%;top:4%}
+#atlas .orbiter::after{right:-.6rem;top:36%}
+#atlas .field-desk::after{right:8%;top:9%}
+#atlas .field-tower::after{right:10%;top:38%}
+#atlas [data-instrument]:is(:focus-visible,:hover,.lit)::after{transform:scale(1.15);background:#9e3c18}
+.tool-hint{
+ position:absolute;z-index:3;pointer-events:none;width:max-content;max-width:calc(100% - 1rem);
+ color:#fffaf0;background:#103e40;border:1px solid #ffffffad;border-radius:.5rem;
+ box-shadow:0 2px 8px #092a3452;padding:.38rem .7rem;font-size:.9rem;line-height:1.3;font-weight:620
+}
+@media(max-width:680px){
+ #atlas [data-instrument]::after{width:1.09rem;font-size:.84rem;border-width:1.5px}
+ .motion-tools:has(button){display:grid;grid-auto-flow:column;grid-auto-columns:1fr;align-items:center;max-width:34rem;margin:0 auto}
+ .motion-tools button{
+  position:relative;min-height:44px;line-height:1.2;font-size:.9rem;font-weight:610;
+  color:var(--brand);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--brand) 50%,transparent);text-underline-offset:.2em
+ }
+ .motion-tools button+button:before{content:"";position:absolute;left:0;top:30%;height:40%;width:1px;background:var(--line)}
+ .motion-tools button:is(:hover,:focus-visible){color:var(--accent);outline-offset:-3px}
+}
+#fieldbook{width:min(33rem,calc(100% - 1.5rem));font-size:1.055rem;line-height:1.54;scroll-padding-top:5rem;overscroll-behavior:contain}
+.guide-bar{position:sticky;top:0;z-index:2;display:flow-root;background:var(--paper);padding:1.65rem 1.9rem 0;min-height:calc(44px + .85rem)}
+#fieldbook .paper{padding:0 1.9rem 1.7rem}
+#guide-type{margin:0 2rem .5rem 0;font-size:.94rem}
+#guide-name{font-size:clamp(1.6rem,3vw,1.94rem);margin-right:.7rem;text-wrap:balance}
+#guide-intro,#guide-use{margin-top:.8rem;text-wrap:pretty}
+#guide-links{border-top:1px solid var(--line);padding-top:.92rem;margin:1rem 0 0;gap:.5rem 1.5rem;font-size:1rem}
+#guide-studies{margin:.5rem 0 0;gap:.3rem 1rem;color:var(--soft);font-size:.95rem}
+#fieldbook:lang(zh-Hans){line-height:1.72}
+#fieldbook .overhead{margin:.98rem 0 .87rem}
+#fieldbook:not([data-kind=station],[data-kind=satellite]) .town-site,
+#fieldbook:is([data-kind=station],[data-kind=satellite]) .crossings,
+#fieldbook:not([data-kind=model]) .model-grid,
+#fieldbook:not([data-kind=satellite]) .from-space{display:none}
+#fieldbook[data-kind=satellite] .guide-smoke{transform:translateY(44px) scaleY(.52)}
+#fieldbook[data-kind=satellite] .town-site{transform:translate(37px,28px) scale(.85)}
+#fieldbook[data-kind=satellite] #guide-name{margin-right:0}
+#fieldbook[data-kind=model] .crossings use{stroke-width:2.1}
+#fieldbook[data-kind=station] figcaption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+/* Keep the controls in view on widescreen laptops without distorting the painting. */
+@media(min-width:980px) and (min-aspect-ratio:8/5){
+ .headline{padding:clamp(1rem,1.7vw,2.3rem) 0 clamp(.7rem,1vw,1.25rem)}
+ h1{font-size:clamp(3.35rem,5.2vw,6.5rem)}
+ .headline p{margin-top:.64rem;line-height:1.41;max-width:41rem}
+ .flock{top:39%;right:8%}
+}
+
+@media(min-width:980px) and (min-aspect-ratio:17/10){
+ [data-page=home] .headline{padding-block:.65rem 0}
+ [data-page=home] .headline p{margin-top:.4rem}
+ [data-page=home] .spotlight{margin-top:0}
+}
+@media(max-width:680px){
+ .guide-bar{padding:1.29rem 1.2rem 0;min-height:calc(44px + .52rem)}
+ #fieldbook .paper{padding:0 1.2rem 1.29rem}
+ #fieldbook .close{top:.52rem;right:.52rem}
+ #guide-type{margin-right:2.5rem;font-size:.89rem}
+ #guide-name{margin-right:.7rem}
+ #fieldbook{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .equipment,.instrument .equipment *{animation:none!important;transition:none!important}
+}
+/* The same two aircraft appear on the map, in the guide and in the notebook. */
+.fleet-inks{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
+.aircraft svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 2px 1px #193c4d40)}
+.fleet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:1.05rem}
+.fleet button{
+  display:grid;grid-template-columns:45% 1fr;column-gap:.35rem;align-items:center;justify-items:center;
+  line-height:1.35;position:relative;color:var(--ink);padding:.65rem .55rem;border:1px solid var(--line);border-radius:.8rem
+}
+.fleet svg{grid-row:1/3;display:block;width:100%;max-width:7rem}
+.fleet strong{font-size:1rem;align-self:end}
+.fleet span{font-size:.9rem;color:var(--soft);align-self:start}
+.fleet button:hover{border-color:var(--brand)}
+.fleet button[aria-pressed=true]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--paper))}
+#fieldbook[data-kind=flight] #guide-type{margin-bottom:.3rem}
+#fieldbook[data-kind=flight] #guide-use{margin-top:.55rem}
+#fieldbook[data-kind=flight] #guide-links{margin-top:.8rem;padding-top:.65rem}
+@media(max-width:480px){
+ .fleet{gap:.55rem;margin-top:.8rem}
+ .fleet button{grid-template-columns:1fr;padding:.32rem .25rem .5rem}
+ .fleet svg{grid-row:auto;width:6.1rem}
+ .fleet span{font-size:.875rem}
+ #fieldbook[data-kind=flight] #guide-name{margin-right:0}
+}
+.orbiter{display:grid;place-items:center;position:absolute;top:0;left:0;width:clamp(3.5rem,6.7%,7.6rem);min-height:44px;transform:translate(68vw,2.6vw) translate(-50%,-50%);will-change:transform;touch-action:manipulation}
+.spacecraft{display:block;width:100%;height:auto;filter:drop-shadow(0 1px 1.5px #1733394d) drop-shadow(0 0 2px #fffce2af)}
+.orbiter:is(:focus-visible,:hover,.lit){opacity:1!important}
+.orbiter:is(:hover,:focus-visible,.lit) .spacecraft{filter:drop-shadow(0 0 4px #ffffd9) drop-shadow(0 0 8px #f1ad52)}
+.orbiter:focus-visible{outline-offset:-2px}
+@media(max-width:680px){
+ .orbiter{width:clamp(3.32rem,15%,5.6rem);transform:translate(66vw,6.2vw) translate(-50%,-50%)}
+}
+/* Leave the section heading clear while keeping the tooltip over the short journal link. */
+@media(min-width:64rem){
+ .studyrow .meta [role=tooltip]{left:2.25rem;max-width:min(100% - 2.25rem,31rem);padding-block:.4rem;line-height:1.34}
+}
+
+/* A question marker on the landscape opens a two-page field notebook. */
+.scene .pinname{flex-direction:row-reverse;padding:.47rem 1rem .47rem .47rem;gap:.56rem;border-radius:1.4rem;box-shadow:0 2px 10px #17373238}
+.pin:not(.seen) .sign:before{content:"?";position:static;width:auto;height:auto;font:700 1.05rem/1 var(--display);background:transparent}
+.pin:not(.seen) .sign:after{display:none}
+.scene .pin:not(.seen):is(:hover,:focus-visible) .sign{transform:rotate(-10deg) scale(1.11)}
+.scene .pinname:lang(zh-Hans){letter-spacing:.025em}
+#study{
+ --water:#126954;--left:#f6f1df;--shadow:#65411829;--grid:#37635414;
+ width:min(56rem,calc(100% - 2.5rem));max-width:none;max-height:calc(100dvh - 2.5rem);
+ background:var(--paper);border-radius:12px 15px 15px 12px;
+ box-shadow:0 3px 0 #c9ba98,0 6px 0 #f0e4c9,0 8px 0 #ab9b7a,0 10px 0 #13443c,0 20px 55px #0314216b;
+ font-size:1rem;line-height:1.5;overscroll-behavior:contain
+}
+[data-light=night] #study{--water:#8fdbcb;--left:#112f43;--shadow:#010a174d;--grid:#a9d4dd16;box-shadow:0 3px 0 #526268,0 6px 0 #284057,0 9px 0 #0e514b,0 20px 55px #0010268a}
+#study::backdrop{background:#071f29a3;backdrop-filter:blur(2px)}
+#study .close{top:.7rem;right:.7rem;box-shadow:none;z-index:2;background:transparent}
+#study .close:hover{background:var(--line)}
+.leaves{display:grid;grid-template-columns:47% 53%;position:relative}
+.leaf{min-width:0;padding:clamp(1.35rem,2.45vw,2rem)}
+.sketchpage{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;
+ background:linear-gradient(90deg,transparent 89%,var(--shadow)),linear-gradient(var(--grid) 1px,transparent 1px) center/22px 22px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) center/22px 22px,var(--left);
+ border-right:1px solid var(--shadow);gap:.9rem}
+.thoughts{position:relative;background:linear-gradient(90deg,var(--shadow),transparent 7%);align-content:center}
+.thoughts:before{content:"";position:absolute;left:-.55rem;top:9%;height:82%;width:1.1rem;z-index:1;
+ background:repeating-linear-gradient(transparent 0 23px,#866e4b 23px 25px,transparent 25px 50px);opacity:.5;pointer-events:none}
+.bookline,#station{color:var(--accent);display:flex;align-items:center;gap:.62rem;font-weight:700;letter-spacing:.065em;text-transform:uppercase;font-size:.875rem;min-height:1.6rem}
+.bookline>svg{width:1.45rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;transform:rotate(-8deg)}
+#step{margin-left:auto;color:var(--soft);font-weight:520;letter-spacing:.04em}
+#station{margin:0 2rem .45rem 0}
+#question{font-size:clamp(1.58rem,2.2vw,1.8rem);line-height:1.14;letter-spacing:-.026em;text-wrap:pretty;outline:0}
+#setup,#finding{margin-top:.75rem;color:var(--body);text-wrap:pretty;font-size:1rem;line-height:1.48}
+#study:not(.reading) #finding{display:none}
+#study:lang(zh-Hans) :is(#setup,#finding){line-height:1.68}
+#study:lang(zh-Hans) #question{line-height:1.29;letter-spacing:0}
+#sketch svg{display:block;width:100%;max-height:17rem;overflow:visible}
+#setting{text-align:center;text-wrap:balance;color:var(--body);font-weight:570;font-size:.95rem;line-height:1.48}
+#guesses{border-top:1px solid var(--line);counter-reset:letter;margin:.9rem 0 .4rem;gap:0}
+#guesses button{display:flex;align-items:center;gap:.8rem;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:1rem;padding:.49rem .15rem;counter-increment:letter;color:var(--ink)}
+#guesses button:before{content:counter(letter,upper-alpha);display:grid;place-items:center;flex:none;height:1.8rem;width:1.8rem;border:1px solid var(--line);color:var(--brand);border-radius:50%;font-size:.88rem;font-weight:650}
+#guesses button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--brand) 7%,transparent);color:var(--brand)}
+#guesses button:is(:hover,:focus-visible):before{background:var(--brand);color:var(--paper)}
+#study .plain{display:block;font-size:.97rem;font-weight:500}
+/* Field notes: the open notebook pairs one plot with one finding. */
+.reading .sketchpage{justify-content:flex-start;gap:.8rem}
+.reading .bookline{color:var(--soft);font-size:.875rem;letter-spacing:.045em;gap:.5rem}
+.reading #book-title{outline:none}
+#verdict{margin:0 0 .5rem;color:var(--water);font-size:1rem;font-weight:650;line-height:1.36;text-wrap:pretty}
+#study.reading .thoughts{display:flex;flex-direction:column;justify-content:center;padding-top:2.65rem;padding-bottom:1.4rem}
+#study.reading #question{font-size:clamp(1.5rem,2.15vw,1.82rem);line-height:1.16;text-wrap:balance}
+#study.reading:lang(zh-Hans) #question{line-height:1.31;letter-spacing:0}
+#study.reading #finding{line-height:1.52;margin-top:.68rem}
+#study.reading:lang(zh-Hans) #finding{line-height:1.68}
+#study .citation{font-size:.875rem;font-weight:450;line-height:1.4;margin:.73rem 0 1.18rem;color:var(--soft)}
+.citation a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--line);text-underline-offset:.19em}
+.citation a:is(:hover,:focus-visible){color:var(--brand);text-decoration-color:currentColor}
+.note-actions{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap;padding-top:.85rem;border-top:1px solid var(--line)}
+#study #again{color:var(--soft);font-size:.94rem;min-height:44px}
+#study #again:is(:hover,:focus-visible){color:var(--accent)}
+#study #next{min-height:44px;width:auto;min-width:7.65rem;padding:.62rem 1.1rem;border:0;border-radius:.55rem;font-size:1rem;font-weight:620}
+#study #next:is(:hover,:focus-visible){color:var(--paper);background:var(--accent)}
+#views{display:grid;grid-template-rows:auto 1fr;gap:.95rem}
+.switcher{display:flex;gap:.35rem;border-bottom:1px solid var(--line)}
+.switcher button{position:relative;flex:1;min-width:0;padding:.36rem .12rem;min-height:44px;line-height:1.18;font-weight:580;font-size:.95rem;color:var(--soft)}
+.switcher button[aria-pressed=true]{color:var(--ink);font-weight:710}
+.switcher button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--accent);border-radius:3px 3px 0 0}
+.switcher button:not([aria-pressed=true]):hover{color:var(--accent)}
+#display{min-width:0;align-self:center;text-align:center;font-size:1rem;font-weight:580;color:var(--ink)}
+#display svg{display:block}
+#display .axis-label{display:block;color:var(--body);font-weight:560;font-size:.9rem;line-height:1.32;text-wrap:balance}
+#display small{display:block;margin-top:.5rem;line-height:1.32;font-size:.875rem;color:var(--soft);font-weight:460;text-wrap:balance}
+@media(min-width:781px) and (min-height:561px){
+ .reading .study-art{flex:1;display:grid;min-height:16rem}
+ #study.reading .leaves{min-height:23.75rem}
+}
+#display .trace{stroke-dasharray:1;stroke-dashoffset:0;animation:trace .95s ease-out both}
+@keyframes trace{from{stroke-dashoffset:1}}
+html:has(.frozen) #display *{animation:none}
+@media(max-width:1050px){
+ .scene .pinname{font-size:.9rem;gap:.41rem;padding:.43rem .7rem .43rem .4rem}
+ .scene .sign{width:1.35rem;height:1.35rem}
+}
+@media(min-width:681px) and (max-width:805px){
+ .scene .pinname{font-size:.875rem;padding:.42rem .5rem .42rem .32rem;gap:.29rem}
+ .scene .sign{width:1.24rem;height:1.24rem}
+}
+@media(max-width:780px),(max-height:560px){
+ #study{width:min(33rem,calc(100% - 1.65rem));max-height:calc(100dvh - 2rem);border-radius:12px;scroll-padding-top:3.5rem}
+ .leaves{display:flex;flex-direction:column}
+ .leaf{display:contents}
+ .thoughts:before{display:none}
+ #study .close{top:50%;transform:translateY(-50%);right:.4rem}
+ .bookline{position:sticky;top:0;z-index:2;background:var(--paper);font-size:.86rem;padding:.4rem 3.8rem .4rem 1.18rem;min-height:max(44px,3rem)}
+ .bookline>svg{width:1.25rem}
+ #step{margin-left:0}
+ #station{display:none}
+ #question,#quiz,#answer,#finding{margin-inline:1.2rem}
+ #question{order:1;margin-block:.48rem .64rem;font-size:1.43rem}
+ .study-art{order:2;background:linear-gradient(var(--grid) 1px,transparent 1px) center/19px 19px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) center/19px 19px,var(--left);padding:.45rem .9rem}
+ #sketch svg{max-height:clamp(6.1rem,16dvh,8.7rem)}
+ #setting{order:3;font-size:.92rem;background:var(--left);padding:0 1.1rem .5rem}
+ #quiz,#answer{order:4;padding-bottom:.92rem}
+ #guesses{margin:.65rem 0 .3rem}
+ #setup,#finding{font-size:1rem;margin-top:.65rem;line-height:1.45}
+}
+@media(max-width:680px){
+ .scene .pinname{padding:.41rem .7rem .41rem .38rem;font-size:.89rem;gap:.37rem}
+}
+@media(max-width:375px){
+ .scene .pinname{padding:.41rem .48rem .41rem .3rem;font-size:.875rem;gap:.23rem}
+ .scene .sign{width:1.18rem;height:1.18rem}
+}
+@media(max-width:780px),(max-height:560px){
+ /* On phones, read from the illustration down to its takeaway and source. */
+ #study.reading .thoughts{display:contents}
+ #study:not(.reading) #takeaway{display:contents}
+ #study.reading .bookline{background:var(--left);padding-inline:1rem 3.25rem;font-size:.875rem;letter-spacing:.025em;gap:.38rem}
+ #study.reading .study-art{order:1;padding:.1rem 1.12rem .98rem;border-bottom:1px solid var(--line)}
+ #study.reading #takeaway{order:2;margin:1rem 1.2rem 0}
+ #study.reading #question{margin:0;font-size:1.42rem;line-height:1.19}
+ #study.reading #finding{margin:.45rem 0 0;line-height:1.45}
+ #study.reading:lang(zh-Hans) #finding{line-height:1.58}
+ #study.reading #answer{order:3;padding-bottom:.92rem}
+ #study .citation{margin:.55rem 0 .82rem}
+ .note-actions{padding-top:.65rem}
+ #study.reading #views{gap:.8rem}
+ .switcher button{font-size:.94rem}
+}
+@media(max-width:375px){
+ #study.reading .study-art{padding-inline:.85rem}
+ #study.reading #takeaway,#study.reading #answer{margin-inline:1rem}
+ .note-actions{gap:.35rem}
+ #study #next{padding-inline:.82rem;min-width:6.7rem}
+ .switcher button{font-size:.88rem}
+}
+@media(max-width:350px){
+ .bookline>svg{display:none}
+ #study .bookline{padding-left:.9rem;padding-right:3rem}
+ #study.reading .bookline{gap:.28rem;font-size:.82rem}
+ #study #again{font-size:.88rem}
+}
+/* Keep each half of the headline together on narrow screens. */
+#headline{font-size:clamp(1.75rem,4.95vw,4rem)}
+[data-light=day] #headline{color:#000}
+#headline em{color:inherit;font:inherit}
+#headline span:first-child{white-space:nowrap}
+[data-page=home][data-chapter=wildfire] .headline{padding-block:clamp(1rem,1.7vw,1.6rem) clamp(.55rem,1vw,1rem)}
+@media(min-width:540px){
+ [data-page=home][data-chapter=wildfire] .headline .flock{right:0;top:50%;width:5%;transform:translateY(-40%) rotate(-8deg)}
+}
+@media(max-width:539px){
+ #headline:lang(en){font-size:min(9.4vw,2.8rem);line-height:1.08}
+ #headline:lang(zh-Hans){font-size:7.4vw}
+ [data-chapter=wildfire] .headline .flock{width:7%;right:0;top:13%}
+}
+@media(min-width:540px) and (max-width:820px){
+ #headline span:first-child{display:inline}
+ [data-chapter=wildfire] .headline .flock{top:46%;right:0}
+}
+.fire{--x:13.45%;--y:49.2%}
+.plane{--x:51.8%;--y:41.4%}
+.town{--x:82.75%;--y:66.8%;--length:clamp(1.1rem,2.4vw,3.5rem)}
+/* Living illustration. Reading targets stay anchored in the landscape. */
+.weather,.aircraft{position:absolute;display:block;left:0;top:0;pointer-events:none}
+.weather{width:100%;height:100%}
+.ground-haze{position:absolute;right:0;bottom:0;pointer-events:none;mask-image:linear-gradient(transparent,#000 22%,#000 72%,transparent)}
+.scene:not(.animated) .ground-haze{display:none}
+.aircraft{width:12.2%;aspect-ratio:7/3;will-change:transform;pointer-events:auto;cursor:pointer;transform-origin:center}
+.aircraft:before{content:'';position:absolute;inset:-.4rem 0}
+.aircraft:is(:hover,:focus-visible){filter:drop-shadow(0 0 5px #fff1c9c2)}
+.animated .pin:before{display:none}
+.animated .plane{--y:51%;--x:51.8%}
+@media(max-width:680px){
+ .fire{--x:18%;--y:56.6%}
+ .plane{--x:51.8%;--y:31.2%}
+ .town{--x:min(78%,calc(100% - 5.55rem));--y:66%}
+ .animated .plane{--y:26.5%;--x:51%;--length:3.2vw;flex-direction:column-reverse;transform:translate(-50%,calc(-100% + .5rem))}
+ .aircraft{width:21.4%}
+}
+
+@media(max-width:375px){
+ .fire{--x:18.7%}
+ .town{--x:min(76.5%,calc(100% - 5rem))}
+}
+
+@media(max-width:390px){
+ .animated .plane{--y:28%}
+}
+.field-desk{left:29%;width:max(9.7%,4.6rem)}
+.field-tower{left:93.8%;width:max(6.8%,3.25rem)}
+/* The last two stops share the town. Keep the labels fixed as the walker passes. */
+.scene .plane{--x:38.5%}
+.town{--x:62%;--y:61%}
+/* Keep the walker below the haze and its label above it. The button itself
+   must not create a stacking context via transform or filter. */
+.riverside{--x:82.5%;--stride:110%;--reach:14%;top:auto;bottom:1.4%;left:calc(var(--x) - var(--reach)/2);width:var(--reach);transform:none;filter:none;gap:.54rem}
+.scene .pin:not(.riverside),.riverside .pinname{z-index:1}
+.riverside:before{display:none}
+.riverside .pinname{position:relative;width:max-content}
+.riverside .pinname:after{content:"";position:absolute;top:calc(100% - 1px);left:calc(50% - 7px);width:14px;height:7px;background:inherit;clip-path:polygon(0 0,100% 0,50% 100%)}
+.walker{height:clamp(2.6rem,4.8vw,6.8rem);width:auto;overflow:visible;filter:drop-shadow(0 1px 1px #152d37) drop-shadow(0 0 1.5px #fff4bc)}
+.walker .leg{transform-origin:32px 53px;transform:rotate(-25deg)}
+.walker .arm{transform-origin:32px 35px;transform:rotate(26deg)}
+.walker .leg.far{transform:rotate(25deg)}
+.walker .arm.far{transform:rotate(-26deg)}
+.animated .walker{animation:stroll 7.2s linear -1.8s infinite}
+.animated .leg,.animated .arm.far{animation:swing .6s ease-in-out infinite alternate}
+.animated .arm,.animated .leg.far{animation:swing .6s ease-in-out infinite alternate-reverse}
+.animated .striding{animation:bob .6s ease-in-out infinite}
+@keyframes stroll{
+  0%,100%{transform:translateX(calc(-1 * var(--stride)))}
+  48%{transform:translateX(var(--stride))}
+  50%{transform:translateX(var(--stride)) scaleX(-1)}
+  98%{transform:translateX(calc(-1 * var(--stride))) scaleX(-1)}
+}
+@keyframes swing{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes bob{0%,100%{transform:translateY(1.6px)}50%{transform:translateY(-.6px)}}
+html:has(.frozen,dialog[open]) .walker,
+html:has(.frozen,dialog[open]) .walker *,
+.riverside:is(:hover,:focus-visible) .walker,
+.riverside:is(:hover,:focus-visible) .walker *{animation-play-state:paused}
+@media(min-width:681px) and (max-width:1000px){
+ .scene .plane{--x:35%;--length:2.1vw;--y:49%}
+ .fire{--x:11.8%;--length:2.1vw}
+ .town{--x:59%;--y:62%}
+ .riverside{--x:83%;--stride:85%;--reach:13%}
+ .scene .pinname{font-size:.9rem;gap:.38rem;padding:.45rem .44rem .45rem .76rem}
+ .scene .sign{width:1.24rem;height:1.24rem}
+}
+@media(max-width:680px){
+ .field-desk{left:max(27%,5.65rem);width:23%;bottom:-.7%}
+ .field-tower{left:90%;width:14.6%;bottom:-.5%}
+ .scene .plane{--x:51%}
+ .town{--x:72%;--y:55%;--length:3.4vw}
+ .riverside{--x:72%;--stride:66%;bottom:1.8%;gap:.47rem;--reach:20%}
+ .walker{height:12.5vw}
+ .animated .walker{animation-duration:4.8s;animation-delay:-1.2s}
+}
+@media(max-width:400px){
+ .riverside{--x:71%}
+}
+@media(max-width:350px){
+ .riverside{bottom:2.5%}
+}
+/* Compare smoke-related concentration increases against the modeled increase (1×). */
+#display .gas-list{font-weight:590;line-height:1.3;text-wrap:balance}
+.emission-scale{margin:.9rem .25rem .7rem;text-align:left}
+.emission-scale>div{display:grid;grid-template-columns:1fr auto;gap:.28rem .45rem;align-items:center;line-height:1.25;--lo:0%;--hi:14.2857%;--tone:var(--water)}
+.emission-scale>div+div{margin-top:.75rem;--lo:42.8571%;--hi:100%;--tone:var(--accent)}
+.emission-scale b{white-space:nowrap;font:640 1.55rem/1.1 var(--display);color:var(--tone)}
+.emission-scale>div:after{content:"";grid-column:1/-1;height:.7rem;border-radius:.15rem;background:linear-gradient(90deg,transparent var(--lo),var(--tone) var(--lo) var(--hi),transparent var(--hi)),repeating-linear-gradient(90deg,var(--shadow) 0 1px,transparent 1px 14.2857%),var(--grid)}
+.clocks b{font:590 2.1rem/1.24 var(--display);color:var(--water)}
+.clocks div:last-child b{color:var(--accent)}
+.rerun{margin:0 0 .8rem}
+.rerun dt{padding:.52rem 0 0;line-height:1.3;font-size:.96rem;color:var(--body)}
+.rerun dd{margin:.21rem 0 .65rem;line-height:1.18;color:var(--water);font-weight:710;font-size:1.14rem}
+.rerun dd+dt{border-top:1px solid var(--line)}
+.rerun dd:last-child{color:var(--accent);margin-bottom:0}
+.clocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;line-height:1.3}
+.clocks svg{width:100%;max-height:10.5rem;margin-bottom:.28rem}
+.clocks div{display:grid;align-content:start;gap:.22rem;min-width:0}
+.clocks b{font-size:clamp(1.35rem,2vw,1.66rem)}
+#display .rate-key{color:var(--body);font-weight:570;line-height:1.25;text-wrap:balance}
+.spread{display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center;gap:.33rem;margin:.9rem 0;--tone:var(--water);--extent:100%}
+.spread.narrow{--tone:var(--accent);--extent:50%}
+.spread b{font:640 1.55rem/1.1 var(--display);color:var(--tone);white-space:nowrap}
+.spread:after{content:"";grid-column:1/-1;height:.75rem;border-radius:.15rem;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),var(--left) calc(25% - 2px) 25%),linear-gradient(90deg,var(--tone) var(--extent),var(--grid) var(--extent))}
+#study[data-stop="transport"]{--forecast:#33599a}
+[data-light=night] #study[data-stop="transport"]{--forecast:#a9cafa}
+.legend-lines,.endlabels{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:.91rem;gap:.25rem .75rem}
+.legend-lines{justify-content:center;line-height:1.35;margin-top:.55rem;column-gap:.7rem}
+.legend-lines span{white-space:nowrap}
+.legend-lines span:before{content:"";display:inline-block;vertical-align:middle;width:1.18rem;margin-right:.29rem;border-top:3px solid var(--water)}
+.legend-lines span:nth-child(2):before{border-top:3px dashed var(--accent)}
+.legend-lines span:nth-child(3):before{border-top:3px dotted var(--forecast)}
+.ozone,.endlabels{width:min(100%,26rem);margin-inline:auto}
+.ozone{margin-top:.33rem;max-height:8.7rem}
+.endlabels{padding:0 .42rem;margin-bottom:.3rem}
+.sun-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;max-width:25rem;margin:auto}
+.sun-panel{display:grid;gap:.36rem;line-height:1.3;min-width:0}
+.sun-panel svg{width:100%;height:auto;max-height:8.6rem;aspect-ratio:4/3;justify-self:center;border-radius:.6rem}
+.sun-panel span{color:var(--body);font-weight:510}
+@media(max-width:780px){
+ .sun-panel svg{max-height:7rem}
+}
+@media(max-width:380px){
+ .legend-lines{column-gap:.48rem;font-size:.875rem}
+ .legend-lines span:before{width:.95rem;margin-right:.2rem}
+}
+.shares{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:5%;width:min(100%,22rem);margin:.85rem auto 0}
+.shares svg{width:100%}
+.shares dl{display:grid;gap:.8rem;margin:0;text-align:left;line-height:1.2}
+.shares dl div{--tone:var(--water);padding-left:.65rem;border-left:.28rem solid var(--tone)}
+.shares dl div:first-child{--tone:var(--accent)}
+.shares dt{font-size:.98rem;font-weight:580;overflow-wrap:break-word}
+.shares dd{margin:0;color:var(--tone);font:650 1.8rem/1.15 var(--display);font-variant-numeric:tabular-nums}
+@media(max-width:380px){
+ .shares{grid-template-columns:38% 1fr;gap:4%}
+ .shares dl div{padding-left:.45rem}
+ .shares dt{font-size:.9rem}
+}
+@media(min-width:681px) and (max-width:805px){
+ .fire{--x:11.5%}
+ .scene .plane{--x:34.8%}
+ .town{--x:59.3%}
+ .riverside{--x:84%}
+}
+@media(max-width:780px){
+ .clocks svg{max-height:7.65rem}
+ .shares{width:min(100%,19rem);margin-top:.45rem}
+ .shares dl{gap:.5rem}
+ .shares dd{font-size:1.58rem}
+ .ozone{max-height:6rem}
+}
+
+@media(max-width:680px){
+ .fire{--x:max(18%,5.3rem)}
+}
+
+@media(max-width:375px){
+ .fire{--x:4.74rem}
+ .fire .target,.fire .stem{transform:translateX(-1rem)}
+ .riverside{--x:72%}
+}
+
+@media(max-width:350px){
+ .scene .fire{--x:4.52rem}
+ .scene .riverside{--x:73.5%}
+ .riverside{--stride:50%}
+ .scene .fire .target,.scene .fire .stem{transform:translateX(-.72rem)}
+}
+
+/* Use the middle of the square painting in narrow desktop panes. The sky,
+   satellite and aircraft remain positioned relative to the visible scene. */
+@media(min-width:421px) and (max-width:680px){
+ #atlas{width:100%;max-height:clamp(22rem,calc(32rem - 22vw),26.25rem);container-type:inline-size}
+ .panorama img{object-fit:cover;object-position:50% 26%}
+ .sky{top:calc(26% - 10.1cqw);width:10%}
+ .orbiter{width:3.85rem}
+ .aircraft{width:min(21%,6.5rem)}
+ .field-desk{width:clamp(5.8rem,16%,6.5rem);left:30%}
+ .field-tower{width:clamp(3.9rem,11%,4.3rem);left:92%}
+ .walker{height:3rem}
+ .scene .fire{--x:max(18%,5.35rem);--y:calc(26% + 28.5cqw);--length:1rem}
+ .scene .riverside{--x:70%;--stride:45%}
+ .scene.animated .plane{--y:26%;--length:.55rem}
+}
+/* Point across the valley without covering the town on the square artwork. */
+@media(max-width:564px){
+ .scene .town{--x:29%;--y:56.5%;flex-direction:row-reverse;transform:translateY(-50%)}
+ .town .stem{height:2px;width:3vw}
+}
+@media(min-width:421px) and (max-width:564px){
+ .scene .town{--x:51%;--y:calc(26% + 28.5cqw);transform:translate(-50%,-50%)}
+}
+@media(min-width:565px) and (max-width:680px){
+ .field-desk{left:39%;width:14%}
+ .scene .fire{--x:17%;--y:calc(26% + 28cqw)}
+ .scene .fire .pinname{position:relative;left:1.25rem}
+ .scene .town{--x:75%;--y:50%;--length:.9rem}
+}
+@media(min-width:681px) and (max-width:959px){
+ #atlas{width:100%;min-height:18rem}
+ .scene .fire{--x:12.5%}
+ .scene .town{--x:60%;--y:61%}
+ .scene .plane{--x:36%;--y:47%}
+ .scene .riverside{--x:85%}
+}
+#study[data-stop="transport"] #sketch svg{max-height:14rem}
+@media(max-width:780px){
+ #study[data-stop="transport"] #sketch svg{max-height:11rem}
+ #sketch .map-labels text{font-size:19.5px}
+ #sketch .map-north{display:none}
+ .emission-scale{margin:.6rem 0}
+ .spread{margin:.63rem 0}
+}
+/* The prompt supplies all four place names when the map is too small to label. */
+@media(max-width:780px) and (max-height:500px){
+ #study[data-stop="transport"] #sketch svg{max-height:6rem}
+ #sketch .map-labels{display:none}
+}
+/* Keep the full-size text readable in short preview windows. */
+@media(min-width:560px) and (max-width:780px) and (max-height:740px){
+ #study.reading,#study:is([data-stop="age"],[data-stop="transport"],[data-stop="health"]){width:min(39rem,calc(100% - 2rem))}
+ #study:is([data-stop="age"],[data-stop="health"]) #sketch svg{max-height:14dvh}
+ #study.reading #views{gap:.55rem}
+ #display .shares svg{max-height:6.8rem}
+ #display .shares dl{gap:.38rem}
+ #display .sun-panel svg{max-height:5.9rem}
+ #display .ozone{max-height:5.5rem}
+ #display .clocks svg{max-height:5.4rem}
+ #display .spread{margin:.48rem 0}
+}
+/* Animate the two readings together once. Never extrapolate past the first hour. */
+@media(prefers-reduced-motion:no-preference){
+  html:not(:has(.frozen)) #display .clocks .hour-hand{animation:read-dial 1.15s ease-out both;--from:-30deg}
+  html:not(:has(.frozen)) #display .clocks .chemical-hand{animation:read-dial 1.15s ease-out both;--from:-105deg}
+  #display .clocks .trace{animation:none}
+  @keyframes read-dial{from{transform:rotate(var(--from))}to{transform:rotate(0deg)}}
+}

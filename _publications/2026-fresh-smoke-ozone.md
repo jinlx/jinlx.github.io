@@ -1,7 +1,11 @@
 ---
 title: "Ozone photochemistry in fresh biomass burning smoke over the United States"
 display_title: "Wildfire Smoke Chemistry Runs in Fast-Forward"
-summary_intro: "Aircraft observations reveal unusually rapid chemistry during the first two hours after emission."
+summary_intro: "A chemical clock helped explain why ozone formed faster in some smoke plumes than in others."
+related_title: "Rapid chemistry in fresh smoke"
+quiz_links:
+  - id: age
+    label: "Can smoke age in fast-forward?"
 description: "Aircraft observations show unusually rapid oxidation in fresh wildfire smoke and how incomplete VOC representation limits modeled OH, ozone, and organic nitrate chemistry."
 publication_date: "2026-02-06"
 last_modified_at: "2026-09-11"
@@ -64,13 +68,14 @@ media:
   - label: "NBC Montana"
     url: "https://nbcmontana.com/newsletter-daily/um-graduate-publishes-in-science-advances"
   - label: "WeChat feature"
+    label_zh: "微信公众号报道"
     url: "https://mp.weixin.qq.com/s/LuKFe-23Xa6CxjPyr1epcg"
     lang: "zh-CN"
 key_figure: "/images/publications/2026-fresh-smoke-ozone/key-figure.jpg"
 key_figure_width: 729
 key_figure_height: 326
 key_figure_alt: "Plots showing high hydroxyl radical concentrations early in five wildfire plumes and chemical age advancing faster than physical travel time."
-key_figure_caption: "Plume-center OH estimates and chemical age versus physical age across five selected daytime smoke plumes. Figure 1 from Jin et al. (2026), CC BY 4.0."
+key_figure_caption: "Chemistry ran fastest early in these five selected daytime plumes: inferred OH levels peaked in the first 1–2 hours, and chemical age advanced faster than travel time. Figure 1 from Jin et al. (2026), CC BY 4.0."
 license_url: "https://creativecommons.org/licenses/by/4.0/"
 keywords:
   - "fresh wildfire smoke"
@@ -85,17 +90,19 @@ abstract: >-
 citation: "Jin, L., Coggon, M. M., Permar, W., Juncosa Calahorrano, J. F., Palm, B. B., Gkatzelis, G. I., Robinson, M. A., Bourgeois, I., Hall, S. R., Peischl, J., Ullmann, K., Thornton, J. A., Warneke, C., Flocke, F., Fischer, E. V., Yokelson, R. J., and Hu, L. (2026). Ozone photochemistry in fresh biomass burning smoke over the United States. Science Advances, 12(6), eads2157. https://doi.org/10.1126/sciadv.ads2157"
 ---
 
-Wildfire smoke does not carry a clock, but its chemistry does. Its chemical age tracks how much oxidation it has experienced. We used observations and modeling to read that clock. In five selected daytime plumes, the first two hours unfolded in fast-forward. After one hour of travel, the smoke had accumulated about as much oxidation as typical background air would in three to four hours.
+An hour after leaving the fire, some smoke plumes had already produced much more ozone than others. Why?
 
-Research aircraft from three major US campaigns sampled each plume near the fire and again farther downwind, giving us snapshots of how the plume-center chemistry changed during the first five hours after emission.
+We compared five daytime plumes sampled during three U.S. aircraft campaigns. Research planes crossed each plume near the fire and again farther downwind. Those measurements let us follow the chemistry at the center of each plume for up to five hours.
+
+We used the measurements and a model to estimate each plume’s chemical age. This clock tracks how much oxidation the smoke has experienced. It ran fastest in the first two hours. At the center of these plumes, gases could experience as much oxidation in one hour as in three to four hours in ordinary air.
 
 {% include publication-figure.html %}
 
 ## Four findings
 
 <ul class="publication-highlights">
-  <li><strong>The sources driving smoke chemistry changed quickly.</strong> Radicals such as OH drive many of the reactions in smoke. During the first hour, HONO supplied most of the estimated radical production; as the smoke aged, oxygenated organic gases and ozone became more important.</li>
-  <li><strong>Chemical age explained much of the plume-to-plume variability.</strong> It accounted for about two-thirds of the variation in ozone enhancement and roughly 40%–70% of the differences in the loss of volatile organic compounds (VOCs) and the formation of ozone and peroxyacetyl nitrate (PAN).</li>
-  <li><strong>What controlled ozone production could shift within two hours.</strong> In at least two of the five plumes, conditions shifted from VOC-limited or transitional toward NOₓ-limited as the smoke aged. In other words, the limiting ingredients shifted from reactive organic gases toward nitrogen oxides. The formaldehyde-to-nitrogen-dioxide ratio (FNR) is often used to diagnose these conditions in urban air, but the common threshold of 1 missed this early shift in the sampled smoke.</li>
-  <li><strong>Models worked better when they represented more of the wildfire VOC mixture.</strong> Including a fuller VOC mixture improved agreement with measured ozone and organic nitrates and with OH levels inferred from observations. Current simplified mechanisms therefore need better wildfire VOC representation. PAN was still too high in one of four plumes with measurements, suggesting that some NOₓ loss processes remain missing or too weak.</li>
+  <li><strong>The sources driving smoke chemistry changed quickly.</strong> OH radicals are highly reactive molecules that drive many reactions in smoke. HONO releases OH when sunlight breaks it apart. During the first hour, HONO supplied most of the estimated radical production; later, oxygenated organic gases and ozone became more important.</li>
+  <li><strong>Chemical age explained much of the plume-to-plume variability.</strong> It accounted for roughly 40%–70% of the differences in the loss of volatile organic compounds (VOCs) and the buildup of ozone and PAN, another pollutant formed in smoke.</li>
+  <li><strong>What limited ozone production changed as the smoke aged.</strong> In at least two of the five plumes, conditions shifted from VOC-limited or transitional toward NOₓ-limited. In other words, the supply of nitrogen oxides (NOₓ) became more limiting than the supply of reactive organic gases. Researchers often use the ratio of formaldehyde to nitrogen dioxide (FNR) to identify these conditions in urban air. But the common threshold of 1 missed this early shift in the sampled smoke.</li>
+  <li><strong>Models worked better when they represented more of the wildfire VOC mixture.</strong> Including a fuller VOC mixture improved agreement with measured ozone and organic nitrates and with OH levels inferred from observations. Current simplified mechanisms therefore need better wildfire VOC representation. Even the more detailed model overestimated PAN in one of the four plumes with PAN measurements, suggesting that some processes removing NOₓ were still missing or too weak.</li>
 </ul>

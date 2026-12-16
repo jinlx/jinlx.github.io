@@ -1,6 +1,7 @@
 ---
-layout: single
+layout: field-page
 title: "Curriculum Vitae"
+seo_title: "CV | Lixu Jin"
 permalink: /cv/
 author_profile: true
 classes: cv-page
@@ -31,7 +32,5 @@ last_modified_at: "2026-12-01"
 {% for item in cv.skills %}
 - {{ item.category }}: {{ item.items | replace: "|", "&#124;" }}
 {% endfor %}
-
-For my complete academic record, see the [full CV (PDF)]({{ cv.pdf_url }}).
 
 ORCID: [{{ cv.contact.orcid }}](https://orcid.org/{{ cv.contact.orcid }}).

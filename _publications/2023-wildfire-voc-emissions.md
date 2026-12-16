@@ -1,7 +1,11 @@
 ---
 title: "Constraining emissions of volatile organic compounds from western US wildfires with WE-CAN and FIREX-AQ airborne observations"
 display_title: "Aircraft Measurements Reveal Missing Wildfire CO and VOC Emissions"
-summary_intro: "The fires were detected, but their modeled CO and VOC emissions were too low."
+summary_intro: "Three widely used inventories recorded the fires we sampled but underestimated how much gas they released."
+related_title: "Missing wildfire emissions"
+quiz_links:
+  - id: emissions
+    label: "How well did the model predict wildfire pollution?"
 description: "Aircraft and ground observations show that standard fire inventories captured sampled fires but underestimated their CO and VOC emissions and represented only part of the measured VOC mixture."
 publication_date: "2023-05-31"
 last_modified_at: "2026-09-11"
@@ -66,7 +70,7 @@ key_figure: "/images/publications/2023-wildfire-voc-emissions/key-figure.png"
 key_figure_width: 882
 key_figure_height: 691
 key_figure_alt: "Observed and modeled vertical profiles of carbon monoxide during WE-CAN, including a simulation with GFAS fire emissions tripled."
-key_figure_caption: "Aircraft observations showed a much stronger CO signal than the three standard simulations; the tripled-GFAS experiment closed much of the gap. Figure 3 from Jin et al. (2023), CC BY 4.0."
+key_figure_caption: "The aircraft measured more CO than the model predicted with any of the three inventories. Tripling fire emissions in one inventory brought the predictions much closer to the measurements. Figure 3 from Jin et al. (2023), CC BY 4.0."
 license_url: "https://creativecommons.org/licenses/by/4.0/"
 keywords:
   - "wildfire emissions"
@@ -81,15 +85,17 @@ abstract: >-
 citation: "Jin, L., Permar, W., Selimovic, V., Ketcherside, D., Yokelson, R. J., Hornbrook, R. S., Apel, E. C., Ku, I.-T., Collett Jr., J. L., Sullivan, A. P., Jaffe, D. A., Pierce, J. R., Fried, A., Coggon, M. M., Gkatzelis, G. I., Warneke, C., Fischer, E. V., and Hu, L. (2023). Constraining emissions of volatile organic compounds from western US wildfires with WE-CAN and FIREX-AQ airborne observations. Atmospheric Chemistry and Physics, 23, 5969–5991. https://doi.org/10.5194/acp-23-5969-2023"
 ---
 
-Wildfire-smoke modeling often begins with satellite observations. Satellites can show where fires are burning, but a fire-emission inventory must still estimate how much fuel burned and how much of each gas entered the atmosphere, including carbon monoxide (CO) and volatile organic compounds (VOCs). We tested those estimates using measurements from two major aircraft campaigns and a network of ground monitors across the western United States.
+A satellite can spot a wildfire. But how much grass and wood burned? And how much of each gas did the fire release?
+
+Fire emission inventories use satellite observations and other data to estimate how much carbon monoxide (CO) and other gases, including volatile organic compounds (VOCs), a fire releases. We tested three inventories against measurements from two aircraft campaigns and a network of ground monitors across the western United States.
 
 {% include publication-figure.html %}
 
 ## Four findings
 
 <ul class="publication-highlights">
-  <li><strong>Similar VOC totals hid very different chemical mixtures.</strong> For the 14 VOC groups represented in GEOS-Chem, the three inventories differed by only about 30%–40% in total, but estimates for individual compounds differed by as much as fivefold.</li>
-  <li><strong>The inventories included the sampled fires but underestimated their gas emissions.</strong> Fire-related increases in CO, propane, benzene, and toluene were only about one-third to one-seventh as large as the increases measured by aircraft.</li>
-  <li><strong>Tripling fire emissions improved some gases but left others too low.</strong> In the GFAS sensitivity test, directly emitted gases came closer to the observations, but several oxygenated VOCs remained too low. The remaining gaps pointed to missing precursor emissions, incomplete treatment of chemistry that forms oxygenated gases downwind, or both. This diagnostic test does not mean that emissions from every fire should be tripled.</li>
+  <li><strong>Similar VOC totals hid very different chemical mixtures.</strong> For the 14 VOC groups represented in GEOS-Chem, the three inventories differed by only about 30%–40% in total. Yet estimates for the same compound differed by as much as fivefold across inventories.</li>
+  <li><strong>The inventories included the sampled fires but underestimated their gas emissions.</strong> Take carbon monoxide, propane, benzene and toluene as examples. For these four gases, GEOS-Chem predicted only about one-seventh to one-third of the increases we measured by aircraft.</li>
+  <li><strong>Higher emissions closed only part of the gap.</strong> When we tripled fire emissions in one inventory (GFAS), the model came closer to measured levels of gases released directly by fires. It still predicted too little formaldehyde, formic acid and acetic acid. These gases also form as smoke travels. The model may miss some of the gases or reactions that produce them. This test does not mean every fire emits three times as much as estimated.</li>
   <li><strong>Aircraft and ground observations supported the same conclusion.</strong> Both showed that the model underestimated fire-related CO. In the aircraft data, the model’s 14 biomass-burning VOC groups accounted for only about half of the total VOC-to-CO ratio measured across 161 compounds. After accounting for both the weak modeled fire signal and the VOCs missing from the model, we estimated that wildfires supplied about 45% of western U.S. primary VOC emissions during the intense 2018 fire season and about 10% in 2019.</li>
 </ul>

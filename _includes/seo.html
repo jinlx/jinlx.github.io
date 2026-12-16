@@ -11,17 +11,26 @@
 {% elsif page.collection == "publications" or page.collection == "publications_zh" %}
   {% assign seo_title = page.title %}
 {% elsif page.title %}
-  {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
+  {% assign seo_name = site.site_name | default: site.name %}
+  {% assign seo_title = page.title | append: " | " | append: seo_name %}
 {% endif %}
 
 {% if page.seo_title %}
   {% assign seo_title = page.seo_title | strip_html | strip_newlines | escape_once %}
 {% elsif seo_title %}
-  {% assign seo_title = seo_title | markdownify | strip_html | strip_newlines | escape_once %}
+  {% assign seo_title = seo_title | strip_html | strip_newlines | strip | escape_once %}
 {% endif %}
 
 {% assign sharing_title = page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once %}
 {% if page.seo_title %}{% assign sharing_title = seo_title %}{% endif %}
+
+{% assign seo_publication = page %}
+{% if page.collection == 'publications_zh' %}
+  {% assign seo_publication_matches = site.publications | where: 'summary_slug', page.translation_of %}
+  {% assign seo_publication = seo_publication_matches | first %}
+{% endif %}
+{% assign seo_key_figure = page.key_figure | default: seo_publication.key_figure %}
+{% assign seo_key_figure_alt = page.key_figure_alt | default: seo_publication.key_figure_alt %}
 
 {% if site.url %}
   {% assign canonical_url = page.url | replace: "index.html", "" | prepend: site.url %}
@@ -92,15 +101,15 @@
   <meta name="twitter:description" content="{{ seo_description }}">
   <meta name="twitter:url" content="{{ canonical_url }}">
 
-  {% if page.key_figure or page.header.image or page.header.overlay_image or site.og_image %}
+  {% if seo_key_figure or page.header.image or page.header.overlay_image or site.og_image %}
     <meta name="twitter:card" content="summary_large_image">
   {% else %}
     <meta name="twitter:card" content="summary">
   {% endif %}
 
-  {% if page.key_figure %}
-    <meta name="twitter:image" content="{{ page.key_figure | absolute_url }}">
-    {% if page.key_figure_alt %}<meta name="twitter:image:alt" content="{{ page.key_figure_alt | escape_once }}">{% endif %}
+  {% if seo_key_figure %}
+    <meta name="twitter:image" content="{{ seo_key_figure | absolute_url }}">
+    {% if seo_key_figure_alt %}<meta name="twitter:image:alt" content="{{ seo_key_figure_alt | escape_once }}">{% endif %}
   {% elsif page.header.image %}
     <meta name="twitter:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
   {% elsif page.header.overlay_image %}
@@ -125,9 +134,9 @@
   {% endif %}
 {% endif %}
 
-{% if page.key_figure %}
-  <meta property="og:image" content="{{ page.key_figure | absolute_url }}">
-  {% if page.key_figure_alt %}<meta property="og:image:alt" content="{{ page.key_figure_alt | escape_once }}">{% endif %}
+{% if seo_key_figure %}
+  <meta property="og:image" content="{{ seo_key_figure | absolute_url }}">
+  {% if seo_key_figure_alt %}<meta property="og:image:alt" content="{{ seo_key_figure_alt | escape_once }}">{% endif %}
 {% elsif page.header.image %}
   <meta property="og:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
 {% elsif page.header.overlay_image %}
