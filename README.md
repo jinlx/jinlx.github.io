@@ -35,7 +35,9 @@ The web CV is rendered from `_data/cv.yml`. The public PDF at `files/CV_Lixu.pdf
 .\scripts\sync-cv.ps1 -Source "C:\path\to\CV_Lixu.pdf"
 ```
 
-The sync script also runs `scripts/check-cv.ps1`, which checks the structured CV sections, confirms that the web page reads from `_data/cv.yml`, validates the PDF header, and verifies the source/PDF hashes when a local source is supplied. The GitHub Actions site check runs the same public-content checks before the Jekyll build.
+Before syncing, install the content-check dependencies with `python -m pip install -r scripts/cv-check-requirements.txt`. The sync script runs `scripts/check-cv.ps1`, which checks the structured CV sections, web linkage and date, PDF header, and source/PDF hashes when a local source is supplied. It also compares selected shared facts in `_data/cv.yml` against PDF text, including positions, education, contributions, skills, awards and grants. The GitHub Actions site check runs the same checks and regression tests before the Jekyll build.
+
+The PDF keeps its independent Word layout; it is not generated from YAML. See [CV maintenance and check scope](scripts/CV_MAINTENANCE.md) for the update sequence, interpreter options, intentionally excluded fields, and limits of the one-way content check.
 
 ## Automated checks
 

@@ -1,5 +1,6 @@
 param(
-    [string]$SourcePdf = ""
+    [string]$SourcePdf = "",
+    [string]$PythonExecutable = $env:CV_CHECK_PYTHON
 )
 
 $ErrorActionPreference = "Stop"
@@ -8,6 +9,10 @@ $RepositoryRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
 $DataPath = Join-Path $RepositoryRoot "_data\cv.yml"
 $PagePath = Join-Path $RepositoryRoot "_pages\cv.md"
 $PdfPath = Join-Path $RepositoryRoot "files\CV_Lixu.pdf"
+
+if ([string]::IsNullOrWhiteSpace($PythonExecutable)) {
+    $PythonExecutable = "python"
+}
 
 function Fail([string]$Message) {
     Write-Error $Message
@@ -87,4 +92,9 @@ if ($SourcePdf) {
     Write-Host "Source and public PDF SHA256 match: $publicHash"
 }
 
-Write-Host "CV source structure, web linkage, and public PDF checks passed."
+& $PythonExecutable -X utf8 (Join-Path $PSScriptRoot "check_cv_content.py")
+if ($LASTEXITCODE -ne 0) {
+    Fail "The structured CV and public PDF content check failed."
+}
+
+Write-Host "CV source structure, web linkage, shared content, and public PDF checks passed."

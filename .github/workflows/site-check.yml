@@ -24,6 +24,17 @@ jobs:
       - name: Install site dependencies
         run: bundle install
 
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install CV check dependencies
+        run: python -m pip install -r scripts/cv-check-requirements.txt
+
+      - name: Test CV synchronization guard
+        run: python scripts/test_check_cv_content.py
+
       - name: Check CV source and public PDF
         shell: pwsh
         run: ./scripts/check-cv.ps1
@@ -35,3 +46,6 @@ jobs:
 
       - name: Check internal links
         run: python .github/scripts/check_internal_links.py _site
+
+      - name: Check site UI regressions
+        run: python .github/scripts/check_site_ui.py _site
