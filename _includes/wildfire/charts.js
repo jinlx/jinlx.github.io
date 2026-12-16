@@ -113,26 +113,26 @@ const fieldArt=(()=>{
         <dt>${t("Formaldehyde, formic acid and acetic acid","甲醛、甲酸和乙酸")}</dt>
         <dd>${t("Still too low","仍然偏低")}</dd>
       </dl>
-      <small>${t("Model test: we tripled fire emissions in the GFAS inventory.","模拟试验：把 GFAS 清单里的野火排放量调到三倍。")}</small>`;
+      <small>${t("We tripled the wildfire emissions in GFAS and ran the model again.","把 GFAS 清单中的野火排放量调到三倍后重新模拟。")}</small>`;
     return `<div class="gas-list">${t("CO, propane, benzene and toluene","一氧化碳、丙烷、苯和甲苯")}</div>
       <div class="emission-scale">
         <div><span>${t("Modeled concentration increase","模型算出的浓度增幅")}</span><b>1×</b></div>
         <div><span>${t("Increase measured by aircraft","飞机测到的浓度增幅")}</span><b>≈ 3–7×</b></div>
       </div>
-      <small>${t("Four examples · GEOS-Chem with GFAS. Increases are relative to conditions with little or no smoke.","以 GEOS-Chem 使用 GFAS 清单的模拟为例。图中比较的是这四种气体的浓度比少烟或无烟时高出多少。")}</small>`;
+      <small>${t("Four examples · GEOS-Chem with GFAS. Baseline: little or no smoke.","以 GEOS-Chem 和 GFAS 为例，比较这四种气体相对少烟或无烟时的浓度增幅。")}</small>`;
   }
   function age(showRates,t){
-    if(showRates)return `<div class="rate-key">${t("Net ozone formation: fastest ÷ slowest","臭氧净生成速度：最快 ÷ 最慢")}</div>
+    if(showRates)return `<div class="rate-key">${t("Net ozone production rate: fastest ÷ slowest","臭氧净生成速率：最快 ÷ 最慢")}</div>
       <div class="spread"><span>${t("By time in the air","按实际时间比较")}</span><b>≈ 4×</b></div>
       <div class="spread narrow"><span>${t("By chemical age","按化学年龄比较")}</span><b>≈ 2×</b></div>
-      <small>${t("Five plumes · First 5 hours after emission. We used CO to account for smoke dilution.","五股烟 · 离开火场后的头 5 小时。用一氧化碳校正烟雾稀释的影响。")}</small>`;
+      <small>${t("Five plumes · First 5 hours. We used carbon monoxide (CO) to account for smoke dilution.","五股烟 · 离开火场后的头 5 小时。我们用一氧化碳（CO）校正烟雾稀释的影响。")}</small>`;
     const clock=(kind,label,value)=>`<div>
       <svg viewBox="0 0 164 164" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${dial(82,91,66,kind)}</svg>
       <span>${label}</span><b>${value}</b></div>`;
     return `<div class="clocks">
       ${clock("hour",t("Time in the air","实际时间"),t("1 hour","1 小时"))}
       ${clock("chemical",t("Chemical age","化学年龄"),t("≈ 3–4 hours","约 3–4 小时"))}</div>
-      <small>${t("Plume centers · First two hours after emission","烟团中心 · 离开火场后的头两个小时")}</small>`;
+      <small>${t("First two hours · Modeled at plume centers","模型估算 · 烟团中心 · 离开火场后的头两个小时")}</small>`;
   }
   function sunlight(t){
     // Same valley and sun on both sides. Only the smoke and light change.
@@ -156,14 +156,14 @@ const fieldArt=(()=>{
       </svg>
       <span>${thick?t("Less sunlight","阳光更弱"):t("More sunlight","阳光更强")}</span></div>`;
     return `<div class="sun-compare">${valley(false)}${valley(true)}</div>
-      <small>${t("Illustration · Sunlight reaching the ground","示意图 · 照到地面的阳光")}</small>`;
+      <small>${t("Sunlight at ground level · Illustration","示意图 · 到达地面的阳光")}</small>`;
   }
   // A schematic of the three smoothed trends in Jin et al. (2026), Fig. 6B.
   // Horizontal position represents daytime PM2.5, not time. The GEOS-Chem
   // trend stops earlier, as in the paper. No individual days are reconstructed.
   function ozone(showLight,t){
     if(showLight)return sunlight(t);
-    const description=t("Each day is compared by its daytime average particle level. Ozone generally rose with particle levels in light smoke but leveled off or fell in heavy smoke. Both models predicted higher ozone on the smokiest days.","横轴按各天白天的细颗粒物平均浓度从低到高排列。烟较淡的日子里，细颗粒物越多，实测臭氧浓度往往越高。烟很浓时，臭氧浓度持平或下降。两套模型却都预测臭氧浓度会继续升高。");
+    const description=t("Days are ordered from lower to higher daytime PM₂.₅. Measured ozone rose in light smoke but leveled off or fell in heavy smoke. Both models predicted it would keep rising.","横轴按各天白天的细颗粒物平均浓度从低到高排列。烟较淡的日子里，细颗粒物越多，实测臭氧浓度往往越高。烟很浓时，臭氧浓度持平或下降。两套模型却都预测臭氧浓度会继续升高。");
     return `<div class="axis-label">${t("Highest 8-hour average ozone each day","每日最高 8 小时平均臭氧浓度")}</div>
       <div class="legend-lines"><span>${t("Measured","实测")}</span><span>GEOS-Chem</span><span>AIRPACT</span></div>
       <svg viewBox="0 0 330 124" class="ozone" role="img" aria-label="${description}" fill="none" preserveAspectRatio="none">
@@ -184,7 +184,7 @@ const fieldArt=(()=>{
     const gases=100-particles;
     const label=showCancer?t("Extra lifetime cancer risk","烟雾带来的额外终生患癌风险"):t("Chronic noncancer hazard index","慢性非致癌危害指数");
     const note=showCancer
-      ? t("High-end estimate · A smoke season like 2020’s every year for 70 years","风险上限估算 · 假设连续 70 年都遇上 2020 年那样的烟季")
+      ? t("High-end estimate · A smoke season like 2020’s every year for 70 years","风险上限估算 · 假设连续 70 年都经历像 2020 年那样的烟季")
       : t("Based on annual average smoke exposure","按全年平均暴露水平估算");
     return `<div class="axis-label">${label}</div><div class="shares">
       <svg viewBox="0 0 140 140" aria-hidden="true" fill="none" stroke-width="14">
