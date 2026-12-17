@@ -14,4 +14,4 @@ Email me with research questions, ideas for collaboration, speaking invitations 
 
 ## Data and code
 
-Where permissions allow, I share data and code alongside my [publications](/publications/). If you need help finding or citing a dataset, please email me.
+Looking for data or code from one of my [papers](/publications/)? If you can’t find what you need or aren’t sure how to cite it, email me the paper title or DOI and let me know how I can help.

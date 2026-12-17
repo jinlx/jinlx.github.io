@@ -13,20 +13,20 @@ redirect_from:
 <p class="page__updated">Updated December 16, 2026</p>
 
 <h2 id="from-plumes-to-people">From plumes to people</h2>
-<p>My research focuses on the emissions, atmospheric chemistry, and air quality impacts of wildfire smoke. I am particularly interested in how chemical processes within individual smoke plumes influence regional air quality and human exposure to pollution.</p>
-<p>I combine aircraft, ground-based, and satellite observations with chemical box models and three-dimensional atmospheric models to investigate these processes across spatial and temporal scales.</p>
+<p>How well can the chemistry we observe in individual smoke plumes explain regional patterns of air pollution?</p>
+<p>I use aircraft measurements and chemical box models to study reactions within a plume. I then compare three-dimensional atmospheric simulations with satellite and ground observations to test how well we can predict ozone, fine particles, and hazardous gases downwind.</p>
 
 {% include field-research-figure.html %}
 
 <h2 id="emissions">Wildfire emissions</h2>
 
-<p>Wildfires release a complex mixture of gases and particles into the atmosphere. I study the magnitude and chemical diversity of these emissions and their contribution to regional budgets of volatile organic compounds (VOCs). Using observations from the WE-CAN and FIREX-AQ aircraft campaigns, ground-based measurements, and GEOS-Chem simulations, I investigate uncertainties in fire emission inventories and identify sources of organic gases that atmospheric models do not adequately represent.</p>
+<p>What fraction of a region’s volatile organic compound (VOC) emissions comes from wildfires? I compare GEOS-Chem simulations with measurements from the WE-CAN and FIREX-AQ aircraft campaigns and ground stations to identify gases that fire emission inventories miss or underestimate. I also investigate how much of each gas comes directly from fires and how much forms as smoke travels.</p>
 
 <p class="research-citations"><strong>Related publications:</strong> <span class="research-citation"><a href="https://doi.org/10.5194/acp-23-5969-2023" aria-describedby="research-paper-1">Jin et al., 2023, <em>ACP</em></a><span role="tooltip" id="research-paper-1">Constraining emissions of volatile organic compounds from western US wildfires with WE-CAN and FIREX-AQ airborne observations</span></span> <span aria-hidden="true">·</span> <span class="research-citation"><a href="https://doi.org/10.5194/acp-26-11047-2026" aria-describedby="research-paper-2">Jin et al., 2026, <em>ACP</em></a><span role="tooltip" id="research-paper-2">Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city</span></span></p>
 
 <h2 id="smoke-evolution">Atmospheric oxidation and ozone formation</h2>
 
-<p>Smoke plumes of the same physical age can exhibit remarkably different rates of chemical evolution. I investigate what controls this variability and how it affects the formation of ozone and other secondary pollutants. My research examines the sources of atmospheric oxidants, the role of hydroxyl radical (OH) exposure in determining chemical age, and how ozone production responds to changes in VOCs and nitrogen oxides (NOₓ) as smoke ages.</p>
+<p>Two smoke plumes can spend the same amount of time in the air and produce ozone at very different rates. I study how much of that difference can be explained by chemical age, a measure of cumulative exposure to hydroxyl radicals (OH). I also investigate where oxidants in smoke come from and how the sensitivity of ozone production to VOCs and nitrogen oxides (NOₓ) changes as smoke ages.</p>
 
 <p class="research-citations"><strong>Related publications:</strong> <span class="research-citation"><a href="https://doi.org/10.1126/sciadv.ads2157" aria-describedby="research-paper-3">Jin et al., 2026, <em>Sci. Adv.</em></a><span role="tooltip" id="research-paper-3">Ozone photochemistry in fresh biomass burning smoke over the United States</span></span> <span aria-hidden="true">·</span> <span class="research-citation"><a href="https://doi.org/10.5194/acp-26-11047-2026" aria-describedby="research-paper-4">Jin et al., 2026, <em>ACP</em></a><span role="tooltip" id="research-paper-4">Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city</span></span></p>
 
@@ -38,6 +38,6 @@ redirect_from:
 
 <h2 id="exposure-health">Air quality and human exposure</h2>
 
-<p>The composition of wildfire smoke can change substantially before it reaches populated areas. I study how atmospheric transport and chemistry influence the concentrations of fine particles, ozone, and hazardous gases that people breathe. By combining observations, atmospheric modeling, and health risk assessment, I investigate how individual pollutants contribute to estimated cancer and noncancer risks and how uncertainties in atmospheric models affect those estimates.</p>
+<p>How much do health risk estimates change when we use modeled pollutant concentrations instead of measurements? I study how transport and chemistry affect the levels of fine particles, ozone, and hazardous gases that reach communities downwind. I compare the contributions of different pollutants to cancer and noncancer risks and examine which model errors have the greatest effect on those estimates.</p>
 
 <p class="research-citations"><strong>Related publication:</strong> <span class="research-citation"><a href="https://doi.org/10.5194/acp-26-11047-2026" aria-describedby="research-paper-7">Jin et al., 2026, <em>ACP</em></a><span role="tooltip" id="research-paper-7">Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city</span></span></p>

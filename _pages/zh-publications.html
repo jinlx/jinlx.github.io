@@ -22,7 +22,7 @@ first_author_summaries:
   {% for slug in page.first_author_summaries %}
   {% assign paper = site.publications | where: 'summary_slug', slug | first %}
   <li>
-    <strong>Jin, L.*</strong>, <em>et al.</em> ({{ paper.publication_date | date: "%Y" }}). <a lang="en" href="{{ '/zh/publications/' | append: paper.summary_slug | append: '/' | relative_url }}">{{ paper.title | escape }}</a>. <em>{{ paper.journal | escape }}</em>, {{ paper.volume }}, {{ paper.pagination }}. <a href="{{ paper.paper_url }}">原文</a>{% if paper.data_url %} <span aria-hidden="true">·</span> <a href="{{ paper.data_url }}">数据</a>{% endif %}{% if paper.code_url %} <span aria-hidden="true">·</span> <a href="{{ paper.code_url }}">代码</a>{% endif %}{% if paper.code_archive_url %} <span aria-hidden="true">·</span> <a href="{{ paper.code_archive_url }}">代码存档</a>{% endif %}
+    <strong>Jin, L.*</strong>, <em>et al.</em> ({{ paper.publication_date | date: "%Y" }}). <a lang="en" href="{{ paper.paper_url }}">{{ paper.title | escape }}</a>. <em>{{ paper.journal | escape }}</em>, {{ paper.volume }}, {{ paper.pagination }}.{% if paper.data_url %} <a href="{{ paper.data_url }}">数据</a>{% endif %}{% if paper.code_url %}{% if paper.data_url %} <span aria-hidden="true">·</span>{% endif %} <a href="{{ paper.code_url }}">代码</a>{% endif %}{% if paper.code_archive_url %}{% if paper.data_url or paper.code_url %} <span aria-hidden="true">·</span>{% endif %} <a href="{{ paper.code_archive_url }}">代码存档</a>{% endif %}
     <div class="publication-secondary">
       {% include plain-language-summary-links.html slug=paper.summary_slug %}
       {% include publication-media-links.html slug=paper.summary_slug %}
@@ -35,16 +35,16 @@ first_author_summaries:
 
 <ul>
   <li>
-    <p>Cope, E. M., Ketcherside, D. T., <strong>Jin, L.</strong>, <em>et al.</em> (2024). Sources of atmospheric volatile organic compounds during the Salt Lake regional Smoke, Ozone and Aerosol Study (SAMOZA) 2022. <em>Journal of Geophysical Research: Atmospheres</em>, 129, e2024JD041640. <a href="https://doi.org/10.1029/2024JD041640">原文</a></p>
+    <p>Cope, E. M., Ketcherside, D. T., <strong>Jin, L.</strong>, <em>et al.</em> (2024). <a href="https://doi.org/10.1029/2024JD041640" lang="en">Sources of atmospheric volatile organic compounds during the Salt Lake regional Smoke, Ozone and Aerosol Study (SAMOZA) 2022</a>. <em>Journal of Geophysical Research: Atmospheres</em>, 129, e2024JD041640.</p>
   </li>
   <li>
-    <p>Jaffe, D. A., <em>et al.</em> （含 <strong>Jin, L.</strong>） (2024). Key results from the Salt Lake regional Smoke, Ozone and Aerosol Study (SAMOZA). <em>Journal of the Air &amp; Waste Management Association</em>, 74(3), 163–180. <a href="https://doi.org/10.1080/10962247.2024.2301956">原文</a></p>
+    <p>Jaffe, D. A., <em>et al.</em> （含 <strong>Jin, L.</strong>） (2024). <a href="https://doi.org/10.1080/10962247.2024.2301956" lang="en">Key results from the Salt Lake regional Smoke, Ozone and Aerosol Study (SAMOZA)</a>. <em>Journal of the Air &amp; Waste Management Association</em>, 74(3), 163–180.</p>
   </li>
   <li>
-    <p>Permar, W., <strong>Jin, L.</strong>, <em>et al.</em> (2023). Atmospheric OH reactivity in the western United States determined from comprehensive gas-phase measurements during WE-CAN. <em>Environmental Science: Atmospheres</em>, 3, 97–114. <a href="https://doi.org/10.1039/D2EA00063F">原文</a></p>
+    <p>Permar, W., <strong>Jin, L.</strong>, <em>et al.</em> (2023). <a href="https://doi.org/10.1039/D2EA00063F" lang="en">Atmospheric OH reactivity in the western United States determined from comprehensive gas-phase measurements during WE-CAN</a>. <em>Environmental Science: Atmospheres</em>, 3, 97–114.</p>
   </li>
   <li>
-    <p>Permar, W., Wielgasz, C., <strong>Jin, L.</strong>, <em>et al.</em> (2023). Assessing formic and acetic acid emissions and chemistry in western U.S. wildfire smoke: implications for atmospheric modeling. <em>Environmental Science: Atmospheres</em>, 3, 1620–1641. <a href="https://doi.org/10.1039/D3EA00098B">原文</a></p>
+    <p>Permar, W., Wielgasz, C., <strong>Jin, L.</strong>, <em>et al.</em> (2023). <a href="https://doi.org/10.1039/D3EA00098B" lang="en">Assessing formic and acetic acid emissions and chemistry in western U.S. wildfire smoke: implications for atmospheric modeling</a>. <em>Environmental Science: Atmospheres</em>, 3, 1620–1641.</p>
   </li>
 </ul>
 

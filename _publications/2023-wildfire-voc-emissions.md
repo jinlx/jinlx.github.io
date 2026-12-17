@@ -91,11 +91,16 @@ Fire emission inventories use satellite observations and other data to estimate 
 
 {% include publication-figure.html %}
 
-## Four findings
+## What did the inventories miss?
 
 <ul class="publication-highlights">
   <li><strong>Similar VOC totals hid very different chemical mixtures.</strong> For the 14 VOC groups represented in GEOS-Chem, the three inventories differed by only about 30%–40% in total. Yet estimates for the same compound differed by as much as fivefold across inventories.</li>
-  <li><strong>The inventories included the sampled fires but underestimated their gas emissions.</strong> Take carbon monoxide, propane, benzene and toluene as examples. For these four gases, GEOS-Chem predicted only about one-seventh to one-third of the increases we measured by aircraft.</li>
-  <li><strong>Higher emissions closed only part of the gap.</strong> When we tripled fire emissions in one inventory (GFAS), the model came closer to measured levels of gases released directly by fires. It still predicted too little formaldehyde, formic acid and acetic acid. These gases also form as smoke travels. The model may miss some of the gases or reactions that produce them. This test does not mean every fire emits three times as much as estimated.</li>
-  <li><strong>Aircraft and ground observations supported the same conclusion.</strong> Both showed that the model underestimated fire-related CO. In the aircraft data, the model’s 14 biomass-burning VOC groups accounted for only about half of the total VOC-to-CO ratio measured across 161 compounds. After accounting for both the weak modeled fire signal and the VOCs missing from the model, we estimated that wildfires supplied about 45% of western U.S. primary VOC emissions during the intense 2018 fire season and about 10% in 2019.</li>
+  <li><strong>The inventories captured the fires but underestimated their emissions.</strong> We used aircraft measurements to see how much the smoke raised concentrations of CO, propane, benzene and toluene above background levels. Those increases were about 3–7 times what GEOS-Chem predicted using the GFAS inventory. Ground monitors also showed that the model underestimated CO from fires.</li>
+  <li><strong>Higher emissions closed only part of the gap.</strong> When we tripled fire emissions in GFAS, the model came closer to measured levels of gases released directly by fires. It still predicted too little formaldehyde, formic acid and acetic acid. These gases also form as smoke travels. The model may miss some of the gases or reactions that produce them. This test does not mean every fire emits three times as much as estimated.</li>
 </ul>
+
+## What share of VOC emissions came from wildfires?
+
+We estimate that wildfires accounted for about **45%** of the VOCs emitted directly into the air in the western U.S. during the 2018 fire season. In the milder 2019 season, that share fell to about **10%**.
+
+Our estimates account for both the emissions that the inventories underestimated and the gases missing from the model. For the same amount of CO, the 14 VOC groups in GEOS-Chem accounted for only about half of the total VOC emissions we estimated from aircraft measurements of 161 compounds.

@@ -94,14 +94,16 @@ An hour after leaving the fire, some smoke plumes had already produced much more
 
 We compared five daytime plumes sampled during three U.S. aircraft campaigns. Research planes crossed each plume near the fire and again farther downwind. Those measurements let us follow the chemistry at the center of each plume for up to five hours.
 
-We used the measurements and a model to estimate each plume’s chemical age. This clock tracks how much oxidation the smoke has experienced. It ran fastest in the first two hours. At the center of these plumes, gases could experience as much oxidation in one hour as in three to four hours in ordinary air.
+Hydroxyl radicals (OH) react quickly with many gases in smoke. We used aircraft measurements and a chemical model to estimate how much OH the smoke encountered along the way. Its **chemical age** tells us how long it would take to accumulate the same OH exposure in ordinary air.
+
+Our simulations suggest that the chemical clock ran fastest in the first two hours. At the center of the plumes, one hour of OH exposure was equivalent to about three to four hours in ordinary air.
 
 {% include publication-figure.html %}
 
-## Four findings
+## Why did ozone form faster in some plumes?
 
 <ul class="publication-highlights">
-  <li><strong>The sources driving smoke chemistry changed quickly.</strong> OH radicals are highly reactive molecules that drive many reactions in smoke. HONO releases OH when sunlight breaks it apart. During the first hour, HONO supplied most of the estimated radical production; later, oxygenated organic gases and ozone became more important.</li>
+  <li><strong>The sources driving smoke chemistry changed quickly.</strong> HONO releases OH when sunlight breaks it apart. During the first hour, HONO supplied most of the estimated radical production; later, oxygenated organic gases and ozone became more important.</li>
   <li><strong>Chemical age explained much of the plume-to-plume variability.</strong> It accounted for roughly 40%–70% of the differences in the loss of volatile organic compounds (VOCs) and the buildup of ozone and PAN, another pollutant formed in smoke.</li>
   <li><strong>What limited ozone production changed as the smoke aged.</strong> In at least two of the five plumes, conditions shifted from VOC-limited or transitional toward NOₓ-limited. In other words, the supply of nitrogen oxides (NOₓ) became more limiting than the supply of reactive organic gases. Researchers often use the ratio of formaldehyde to nitrogen dioxide (FNR) to identify these conditions in urban air. But the common threshold of 1 missed this early shift in the sampled smoke.</li>
   <li><strong>Models worked better when they represented more of the wildfire VOC mixture.</strong> Including a fuller VOC mixture improved agreement with measured ozone and organic nitrates and with OH levels inferred from observations. Current simplified mechanisms therefore need better wildfire VOC representation. Even the more detailed model overestimated PAN in one of the four plumes with PAN measurements, suggesting that some processes removing NOₓ were still missing or too weak.</li>

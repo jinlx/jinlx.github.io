@@ -48,6 +48,9 @@ html:has(.frozen,dialog[open]) .equipment *{animation-play-state:paused}
 #guide-type{margin:0 2rem .5rem 0;font-size:.94rem}
 #guide-name{font-size:clamp(1.6rem,3vw,1.94rem);margin-right:.7rem;text-wrap:balance}
 #guide-intro,#guide-use{margin-top:.8rem;text-wrap:pretty}
+#fieldbook:not([data-kind=satellite]) #satellite-research{display:none}
+#satellite-research{margin-top:.8rem;font-size:.95rem;text-wrap:balance}
+#satellite-research strong{color:var(--accent)}
 #guide-links{border-top:1px solid var(--line);padding-top:.92rem;margin:1rem 0 0;gap:.5rem 1.5rem;font-size:1rem}
 #guide-studies{margin:.5rem 0 0;gap:.3rem 1rem;color:var(--soft);font-size:.95rem}
 #fieldbook:lang(zh-Hans){line-height:1.72}

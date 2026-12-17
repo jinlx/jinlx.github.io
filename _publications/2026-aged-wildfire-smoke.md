@@ -76,11 +76,16 @@ During the three smoke events, fine particle concentrations (PM₂.₅) averaged
 
 {% include publication-figure.html %}
 
-## Four findings
+## What reached people on the ground?
 
 <ul class="publication-highlights">
   <li><strong>Ground measurements showed how the smoke had changed along the way.</strong> We compared how much each gas rose above its background level. As the smoke aged, we measured less benzene and toluene for the same increase in carbon monoxide (CO). The pattern was less clear for several oxygenated gases. Toluene reacts with hydroxyl radicals (OH), so its decline helped us estimate how much OH the smoke encountered. GEOS-Chem’s estimate of OH exposure was about twice as high.</li>
   <li><strong>More smoke particles did not always mean more ozone.</strong> On days with light smoke, higher particle levels generally went with higher ozone levels. On days with heavy smoke, ozone leveled off or fell. GEOS-Chem and AIRPACT both predicted that ozone would keep rising.</li>
-  <li><strong>Fine particles and hazardous gases contributed to different health risks.</strong> To estimate an upper bound on lifetime cancer risk, we assumed a smoke season like 2020’s every year for 70 years. Fine particles (PM₂.₅) accounted for about 90% of the extra risk. We used average exposure over one year to assess chronic noncancer hazards. Hazardous gases, especially acrolein and formaldehyde, accounted for most of that hazard index. These estimates don’t tell us how many people got sick.</li>
   <li><strong>Getting the smoke timing right was not enough.</strong> GEOS-Chem reproduced the timing of the first two smoke events but underestimated many ground-level pollutants and the resulting screening-level risk estimates.</li>
 </ul>
+
+## Which pollutants contributed most to long-term health risks?
+
+To estimate an upper bound on lifetime cancer risk, we assumed a smoke season like 2020’s every year for 70 years. Fine particles (PM₂.₅) accounted for about **90% of the estimated excess cancer risk**.
+
+For chronic noncancer hazards, we used average exposure over a year. Hazardous gases, especially acrolein and formaldehyde, accounted for **nearly 90% of the hazard index**. These estimates don’t tell us how many people got sick.
