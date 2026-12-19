@@ -335,20 +335,24 @@ html:has(.frozen) #display *{animation:none}
 .walker .arm{transform-origin:32px 35px;transform:rotate(26deg)}
 .walker .leg.far{transform:rotate(25deg)}
 .walker .arm.far{transform:rotate(-26deg)}
+.bear .arm{transform-origin:28px 42px}
+.bear .arm.far{transform-origin:41px 42px}
+.bear .leg{transform-origin:33px 58px}
 .animated .walker{animation:stroll 7.2s linear -1.8s infinite}
 .animated .leg,.animated .arm.far{animation:swing .6s ease-in-out infinite alternate}
 .animated .arm,.animated .leg.far{animation:swing .6s ease-in-out infinite alternate-reverse}
 .animated .striding{animation:bob .6s ease-in-out infinite}
 @keyframes stroll{
   0%,100%{transform:translateX(calc(-1 * var(--stride)))}
-  48%{transform:translateX(var(--stride))}
+  48%{transform:translateX(var(--stride));animation-timing-function:step-end}
   50%{transform:translateX(var(--stride)) scaleX(-1)}
-  98%{transform:translateX(calc(-1 * var(--stride))) scaleX(-1)}
+  98%{transform:translateX(calc(-1 * var(--stride))) scaleX(-1);animation-timing-function:step-end}
 }
 @keyframes swing{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
 @keyframes bob{0%,100%{transform:translateY(1.6px)}50%{transform:translateY(-.6px)}}
 html:has(.frozen,dialog[open]) .walker,
 html:has(.frozen,dialog[open]) .walker *,
+html:has(.frozen,dialog[open]) .walker .far,
 .riverside:is(:hover,:focus-visible) .walker,
 .riverside:is(:hover,:focus-visible) .walker *{animation-play-state:paused}
 @media(min-width:681px) and (max-width:1000px){

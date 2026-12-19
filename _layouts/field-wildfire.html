@@ -21,7 +21,7 @@ layout: field
       </button>
     <div class="scene" id="atlas" role="group" aria-label="Explore four questions from three wildfire smoke studies and the tools behind them">
       <div class="painted-sky">
-      <picture class="panorama day"><source media="(max-width: 680px)" srcset="/art/hills.webp"><img src="/art/valley.webp" alt="A research plane crosses a wildfire plume as a satellite passes overhead. Smoke drifts over the mountains, through town and past a walker and an air monitor by the river." fetchpriority="high"></picture>
+      <picture class="panorama day"><source media="(max-width: 680px)" srcset="/art/hills.webp"><img src="/art/valley.webp" alt="A research plane crosses a wildfire plume as a satellite passes overhead. Smoke drifts over the mountains, through town and past a brown bear in firefighter gear walking by the riverside air monitor." fetchpriority="high"></picture>
       <template id="night-scene"><picture class="panorama night" aria-hidden="true"><source media="(max-width: 680px)" srcset="/art/hills-night.webp"><img src="/art/valley-night.webp" alt=""></picture></template>
       <canvas class="weather" aria-hidden="true"></canvas>
       </div>
@@ -119,19 +119,20 @@ layout: field
       <button class="pin riverside" data-stop="health" type="button" aria-haspopup="dialog" aria-controls="study"><span class="pinname"><span data-zh="我们吸进了什么">What we breathe</span><span class="sign" aria-hidden="true"></span></span>
         <svg class="walker" viewBox="0 0 64 88" aria-hidden="true">
           <ellipse cx="31" cy="84" rx="26" ry="3.4" fill="#142e27" opacity=".62"/>
-          <g stroke="#203438" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
-            <g class="striding"><g id="hiker" stroke="#203438" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
-              <g class="leg far">
+          <defs>
+            <!-- The health quiz still uses the original human figure. -->
+            <g id="hiker" stroke="#203438" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+              <g>
                 <path d="M32 53v14l-3 13" stroke-width="10" fill="none"/>
                 <path d="M25 78h9l6 4v3H25Z" fill="#704731"/>
               </g>
-              <g class="leg">
+              <g>
                 <path d="M33 53v13l-2 14" stroke-width="11" fill="none"/>
                 <path d="M35 55v11l-2 13" stroke="#456379" stroke-width="4.5" fill="none"/>
                 <path d="M27 78h9l6 4v3H27Z" fill="#a6592e"/>
                 <path d="M28 84h13" stroke="#ffe8aa" stroke-width="2"/>
               </g>
-              <g class="arm far">
+              <g>
                 <path d="M34 35l4 12 6 5" fill="none" stroke-width="8"/>
                 <circle cx="45" cy="53" r="4" fill="#f1b376"/>
               </g>
@@ -145,12 +146,62 @@ layout: field
               <path d="M21 17Q20 0 35 2q10 0 12 11l-8 1Z" fill="#f8ae37"/>
               <path d="M20 14 50 10l2 4-31 5Z" fill="#ffdb71"/>
               <path d="M25 24l18 3-2 6-19-4Z" fill="#f8aa34"/>
-              <g class="arm">
+              <g>
                 <path d="M31 35l-2 10 5 9" stroke-width="11" fill="none"/>
                 <path d="M31 35l-2 10 5 9" stroke="#f16c31" stroke-width="7" fill="none"/>
                 <circle cx="35" cy="55" r="4" fill="#ffd098"/>
               </g>
-            </g></g>
+            </g>
+          </defs>
+          <g class="striding bear" stroke="#242b2b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+            <g class="leg far">
+              <path d="M30 56L28 76" fill="none" stroke-width="13"/>
+              <path d="M21 73H34L35 77Q43 77 42 84H21Z" fill="#694432"/>
+              <path d="M22 83H41" fill="none"/>
+            </g>
+            <g class="leg">
+              <path d="M34 57L32 76" fill="none" stroke-width="15"/>
+              <path d="M34 60L33 74" fill="none" stroke="#3b585e" stroke-width="10"/>
+              <path d="M25 73H39L40 77Q48 77 47 85H25Z" fill="#9e542d"/>
+              <path d="M27 82H45" stroke="#ffd68c" stroke-width="2"/>
+            </g>
+            <g class="arm far">
+              <path d="M41 42L49 55" fill="none" stroke-width="13"/>
+              <path d="M41 42L49 55" fill="none" stroke="#bc401e" stroke-width="8"/>
+              <circle cx="50" cy="57" r="5.5" fill="#75432b"/>
+            </g>
+            <path d="M19 61Q16 31 33 31Q50 31 51 60Q42 66 19 61Z" fill="#e95721"/>
+            <path d="M20 55Q34 59 50 55" stroke="#ffe29a" stroke-width="4" fill="none"/>
+            <path d="M39 36Q44 48 43 62" stroke-width="2" fill="none"/>
+            <path d="M24 38Q7 32 6 44L4 59Q11 64 21 60Z" fill="#276856"/>
+            <path d="M7 48L20 50M10 42H15" stroke="#fff2bc" fill="none"/>
+            <path d="M21 36Q31 33 34 47" stroke-width="5" fill="none"/>
+            <g class="arm">
+              <circle cx="27" cy="59" r="6" fill="#905332"/>
+              <path d="M22 54Q18 37 28 37Q36 37 34 55Z" fill="#f47631"/>
+              <path d="M23 50L33 51" stroke="#ffe9a1" stroke-width="3"/>
+            </g>
+            <path d="M19 31Q35 37 48 33L47 41Q30 43 18 37Z" fill="#ffb541"/>
+            <g class="bear-head" stroke="#312326">
+              <circle cx="52" cy="14" r="8" fill="#915130"/>
+              <circle cx="52" cy="14" r="4" fill="#552e23" stroke="none"/>
+              <path d="M15 23Q16 6 36 7Q53 7 55 24Q58 38 36 39Q13 39 15 23Z" fill="#ae6539"/>
+              <path d="M18 18Q14 33 33 37Q18 37 16 29Z" fill="#7a402a" stroke="none"/>
+              <path d="M17 15Q18 1 35 1Q51 1 53 14Z" fill="#f9ac2c"/>
+              <path d="M26 11Q27 6 33 4" stroke="#fff1a7" stroke-width="3" fill="none"/>
+              <path d="M16 14Q37 10 56 12L58 16Q38 15 17 20Z" fill="#ffda5e"/>
+              <circle cx="15" cy="16" r="8.6" fill="#aa633a"/>
+              <circle cx="15" cy="16" r="4.5" fill="#613526" stroke="none"/>
+              <g fill="#1f1c1d" stroke="none">
+                <ellipse cx="30.7" cy="24" rx="2.55" ry="3.1"/>
+                <ellipse cx="49.4" cy="22.7" rx="2.25" ry="2.85"/>
+                <circle cx="31.4" cy="22.8" r=".85" fill="white"/>
+                <circle cx="50" cy="21.5" r=".8" fill="white"/>
+                <ellipse cx="41.5" cy="30.7" rx="11.2" ry="7.4" fill="#ffe3ac"/>
+                <path d="M36.8 26C37 22.8 48.8 22.8 49 26Q48 30.2 43 30.6Q37.6 30 36.8 26Z"/>
+              </g>
+              <path d="M43 29V32Q39 35 36 32M43 32Q46 34 48 31.5" fill="none" stroke-width="1.6"/>
+            </g>
           </g>
         </svg>
       </button>
