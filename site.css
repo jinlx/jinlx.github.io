@@ -25,7 +25,7 @@ img{display:block;max-width:100%;height:auto}
 .wordmark,#nav a{text-decoration:none;color:var(--ink)}
 .wordmark{gap:.65rem;margin-right:auto;white-space:nowrap}
 .wordmark img{width:3rem}
-.wordmark strong{font:600 1.7rem/1 var(--sans);letter-spacing:-.052em}
+.wordmark strong{font:700 1.7rem/1 Cambria,Georgia,serif;letter-spacing:-.01em}
 .wordmark span{font-size:1.05rem;font-weight:550;letter-spacing:.07em;color:var(--soft)}
 #nav{gap:clamp(1rem,2.15vw,2.25rem)}
 #nav a,.tools{font-size:1rem;font-weight:560;white-space:nowrap}
