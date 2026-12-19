@@ -4,7 +4,7 @@ summary_intro: "我们结合飞机观测和模型计算发现，烟刚离开火�
 related_title: "新鲜烟雾中的快速化学反应"
 quiz_links:
   - id: age
-    label: "飘了一小时的烟有多“老”？"
+    label: "野火烟雾中的化学反应有多快？"
 description: "科研飞机在离火场不同距离的地方取样。比较五股野火烟雾经历的氧化，有助于解释为什么有些烟里臭氧增加得快，有些慢。"
 translation_of: "2026-fresh-smoke-ozone"
 publication_date: "2026-02-06"

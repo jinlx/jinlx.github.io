@@ -130,9 +130,9 @@ const fieldArt=(()=>{
       <svg viewBox="0 0 164 164" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${dial(82,91,66,kind)}</svg>
       <span>${label}</span><b>${value}</b></div>`;
     return `<div class="clocks">
-      ${clock("hour",t("Time in the air","实际时间"),t("1 hour","1 小时"))}
+      ${clock("hour",t("Time in the air","实际经过的时间"),t("1 hour","1 小时"))}
       ${clock("chemical",t("Chemical age","化学年龄"),t("≈ 3–4 hours","约 3–4 小时"))}</div>
-      <small>${t("First two hours · Modeled at plume centers","模型估算 · 烟团中心 · 离开火场后的头两个小时")}</small>`;
+      <small>${t("Chemical age is the time it would take to get the same OH exposure in ordinary air.","在普通空气里，接触到同样多的 OH 要花多久？这段时间就是化学年龄。")}</small>`;
   }
   function sunlight(t){
     // Same valley and sun on both sides. Only the smoke and light change.

@@ -5,7 +5,7 @@ summary_intro: "A chemical clock helped explain why ozone formed faster in some 
 related_title: "Rapid chemistry in fresh smoke"
 quiz_links:
   - id: age
-    label: "Can smoke age in fast-forward?"
+    label: "How fast do gases react in wildfire smoke?"
 description: "Aircraft observations show unusually rapid oxidation in fresh wildfire smoke and how incomplete VOC representation limits modeled OH, ozone, and organic nitrate chemistry."
 publication_date: "2026-02-06"
 last_modified_at: "2026-09-11"

@@ -182,31 +182,31 @@
       "study": 1,
       "relatedStudy": 2,
       "quizLink": [
-        "Can smoke age in fast-forward?",
-        "飘了一小时的烟有多“老”？"
+        "How fast do gases react in wildfire smoke?",
+        "野火烟雾中的化学反应有多快？"
       ],
       "setting": [
-        "One clock tracks time in the air. The chemical clock tracks exposure to hydroxyl radicals (OH), which react quickly with many gases in smoke.",
-        "一只钟记录烟雾在空中飘了多久，另一只“化学钟”记录烟里的气体接触了多少羟基自由基（OH）。OH 能和许多气体迅速反应。"
+        "We tracked five fresh smoke plumes by aircraft. Many gases in smoke react with hydroxyl radicals (OH).",
+        "我们用科研飞机追踪了五股刚离开火场的烟。烟雾中的许多气体都能和羟基自由基（OH）发生反应。"
       ],
       "question": [
-        "How old is smoke after one hour?",
-        "飘了一小时的烟有多“老”？"
+        "How fast do gases react in wildfire smoke?",
+        "野火烟雾中的化学反应有多快？"
       ],
       "setup": [
-        "We tracked five smoke plumes by aircraft. One hour after the smoke left the fire, what would the chemical clock read at the center of a plume?",
-        "我们用科研飞机追踪了五股烟。烟雾离开火场一小时后，你猜烟团中心的化学钟走了多久？"
+        "Imagine a gas spending one hour in fresh wildfire smoke. Compared with an hour in ordinary air, how much of it would react with OH?",
+        "同一种气体，在新鲜的野火烟雾和普通空气里各待一小时。你猜，和普通空气相比，烟雾中与 OH 发生反应的比例会怎样？"
       ],
       "choices": [
         [
-          "Less than an hour",
-          "About an hour",
-          "About three to four hours"
+          "Less",
+          "About the same",
+          "More"
         ],
         [
-          "不到一小时",
-          "差不多一小时",
-          "大约三四个小时"
+          "更低",
+          "差不多",
+          "更高"
         ]
       ],
       "right": 2,
@@ -218,11 +218,11 @@
           ],
           "heading": [
             "Smoke chemistry runs in fast-forward",
-            "烟团中心的一小时能抵三四个小时"
+            "烟雾中的化学反应像按下了快进键"
           ],
           "body": [
-            "We used aircraft measurements and a chemical model to estimate OH exposure. In the first two hours, OH levels at the plume center were so high that one hour there matched three to four hours of exposure in typical air.",
-            "根据飞机观测和化学模型的估算，烟雾刚离开火场的头两个小时里，烟团中心的 OH 浓度很高。那里的气体一小时接触到的 OH，就抵得上普通空气里的三四个小时。"
+            "High OH levels speed up the oxidation of many gases in fresh smoke. Our simulations suggest that in the first two hours, one hour of OH exposure at the plume center was equivalent to three to four hours in ordinary air.\n\nTime in the air alone cannot tell us how far oxidation has progressed. Thus, we introduce chemical age to better describe the extent of oxidation in wildfire smoke.",
+            "新鲜烟雾中 OH 浓度高，许多气体氧化得更快。模型估算显示，烟雾离开火场后的头两个小时里，烟羽中心的气体一小时接触到的 OH，就抵得上普通空气里的三四个小时。\n\n仅凭烟雾在空中飘了多久，很难判断它氧化到了什么程度。因此，我们引入“化学年龄”来衡量烟雾的氧化程度。"
           ]
         },
         {

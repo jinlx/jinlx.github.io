@@ -175,6 +175,7 @@ html:has(.frozen,dialog[open]) .equipment *{animation-play-state:paused}
 #study.reading #question{font-size:clamp(1.5rem,2.15vw,1.82rem);line-height:1.16;text-wrap:balance}
 #study.reading:lang(zh-Hans) #question{line-height:1.31;letter-spacing:0}
 #study.reading #finding{line-height:1.52;margin-top:.68rem}
+#study[data-stop="age"] #finding{white-space:pre-line}
 #study.reading:lang(zh-Hans) #finding{line-height:1.68}
 #study .citation{position:relative;font-size:.9rem;font-weight:450;line-height:1.7;margin:.73rem 0 1.18rem;color:var(--soft)}
 .citation a{display:inline-block;color:var(--brand);font-weight:580;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em}
@@ -435,7 +436,7 @@ html:has(.frozen,dialog[open]) .walker *,
  .riverside{--x:84%}
 }
 @media(max-width:780px){
- .clocks svg{max-height:7.65rem}
+ .clocks svg{max-height:6.25rem}
  .shares{width:min(100%,19rem);margin-top:.45rem}
  .shares dl{gap:.5rem}
  .shares dd{font-size:1.58rem}
