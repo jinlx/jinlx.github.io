@@ -63,6 +63,16 @@ html:has(.frozen,dialog[open]) .equipment *{animation-play-state:paused}
 #fieldbook[data-kind=satellite] .town-site{transform:translate(37px,28px) scale(.85)}
 #fieldbook[data-kind=satellite] #guide-name{margin-right:0}
 #fieldbook[data-kind=model] .crossings use{stroke-width:2.1}
+#fieldbook[data-kind=model] #guide-name{margin-right:0}
+#fieldbook[data-kind=model] .further a{white-space:nowrap}
+@media(max-width:500px){
+ #fieldbook[data-kind=model] .further{font-size:.91rem;column-gap:.85rem}
+ #fieldbook[data-kind=model] #guide-studies{column-gap:.7rem}
+}
+@media(max-width:420px){
+ #fieldbook[data-kind=model] #guide-studies{font-size:.89rem;gap:.3rem .55rem}
+ #fieldbook[data-kind=model] #guide-studies span{flex-basis:100%}
+}
 #fieldbook[data-kind=station] figcaption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 /* Keep the controls in view on widescreen laptops without distorting the painting. */
 @media(min-width:980px) and (min-aspect-ratio:8/5){
@@ -287,9 +297,11 @@ html:has(.frozen) #display *{animation:none}
  #headline span:first-child{display:inline}
  [data-chapter=wildfire] .headline .flock{top:46%;right:0}
 }
-.fire{--x:13.45%;--y:49.2%}
-.plane{--x:51.8%;--y:41.4%}
-.town{--x:82.75%;--y:66.8%;--length:clamp(1.1rem,2.4vw,3.5rem)}
+/* Anchor the dots to the fire, the plume and the first buildings in the valley. */
+.fire{--x:12.5%;--y:45%;--length:4vw}
+.plane{--x:35%;--y:34%;--length:7.5vw}
+.town{--x:66.8%;--y:67%;flex-direction:row-reverse;transform:translate(calc(.5rem - 100%),-50%)}
+.town .stem{width:2.2vw;height:2px}
 /* Living illustration. Reading targets stay anchored in the landscape. */
 .weather,.aircraft{position:absolute;display:block;left:0;top:0;pointer-events:none}
 .weather{width:100%;height:100%}
@@ -299,31 +311,21 @@ html:has(.frozen) #display *{animation:none}
 .aircraft:before{content:'';position:absolute;inset:-.4rem 0}
 .aircraft:is(:hover,:focus-visible){filter:drop-shadow(0 0 5px #fff1c9c2)}
 .animated .pin:before{display:none}
-.animated .plane{--y:51%;--x:51.8%}
+/* A passing aircraft stays selectable when it crosses a leader line. */
+.scene .aircraft{z-index:2}
 @media(max-width:680px){
- .fire{--x:18%;--y:56.6%}
- .plane{--x:51.8%;--y:31.2%}
- .town{--x:min(78%,calc(100% - 5.55rem));--y:66%}
- .animated .plane{--y:26.5%;--x:51%;--length:3.2vw;flex-direction:column-reverse;transform:translate(-50%,calc(-100% + .5rem))}
+ .fire{--x:max(18vw,5.3rem);--y:54.5%;--length:12vw}
+ .fire .target,.fire .stem{position:relative;left:calc(13.5vw - var(--x))}
+ .plane{--x:28%;--y:35%;--length:9vw;flex-direction:column-reverse;transform:translate(-50%,calc(-100% + .46rem))}
+ .town{--x:74%;--y:60.5%;transform:translate(calc(.46rem - 100%),-50%)}
+ .town .stem{width:3vw}
  .aircraft{width:21.4%}
 }
-
-@media(max-width:375px){
- .fire{--x:18.7%}
- .town{--x:min(76.5%,calc(100% - 5rem))}
-}
-
-@media(max-width:390px){
- .animated .plane{--y:28%}
-}
 .field-desk{left:29%;width:max(9.7%,4.6rem)}
-.field-tower{left:93.8%;width:max(6.8%,3.25rem)}
-/* The last two stops share the town. Keep the labels fixed as the walker passes. */
-.scene .plane{--x:38.5%}
-.town{--x:62%;--y:61%}
+.field-tower{left:72.5%;bottom:5.7%;width:7.4%;filter:drop-shadow(0 1px 1px #fff3ca) drop-shadow(0 3px 2px #102b2dc9)}
 /* Keep the walker below the haze and its label above it. The button itself
    must not create a stacking context via transform or filter. */
-.riverside{--x:82.5%;--stride:110%;--reach:14%;top:auto;bottom:1.4%;left:calc(var(--x) - var(--reach)/2);width:var(--reach);transform:none;filter:none;gap:.54rem}
+.riverside{--x:86.5%;--stride:110%;--reach:14%;top:auto;bottom:1.4%;left:calc(var(--x) - var(--reach)/2);width:var(--reach);transform:none;filter:none;gap:.54rem}
 .scene .pin:not(.riverside),.riverside .pinname{z-index:1}
 .riverside:before{display:none}
 .riverside .pinname{position:relative;width:max-content}
@@ -350,27 +352,19 @@ html:has(.frozen,dialog[open]) .walker *,
 .riverside:is(:hover,:focus-visible) .walker,
 .riverside:is(:hover,:focus-visible) .walker *{animation-play-state:paused}
 @media(min-width:681px) and (max-width:1000px){
- .scene .plane{--x:35%;--length:2.1vw;--y:49%}
- .fire{--x:11.8%;--length:2.1vw}
- .town{--x:59%;--y:62%}
- .riverside{--x:83%;--stride:85%;--reach:13%}
+ .scene .plane{--x:33.5%;--length:6vw}
+ .fire{--x:11.8%;--length:3.1vw}
+ .town .stem{width:1.7vw}
+ .riverside{--x:87%;--stride:85%;--reach:13%}
  .scene .pinname{font-size:.9rem;gap:.38rem;padding:.45rem .44rem .45rem .76rem}
  .scene .sign{width:1.24rem;height:1.24rem}
 }
 @media(max-width:680px){
  .field-desk{left:max(27%,5.65rem);width:23%;bottom:-.7%}
- .field-tower{left:90%;width:14.6%;bottom:-.5%}
- .scene .plane{--x:51%}
- .town{--x:72%;--y:55%;--length:3.4vw}
- .riverside{--x:72%;--stride:66%;bottom:1.8%;gap:.47rem;--reach:20%}
+ .field-tower{left:min(59%,calc(80% - 5.3rem));width:14%;bottom:1%}
+ .riverside{--x:min(82%,calc(100% - 5.3rem));--stride:66%;bottom:1.8%;gap:calc(6vw + .4rem);--reach:20%}
  .walker{height:12.5vw}
  .animated .walker{animation-duration:4.8s;animation-delay:-1.2s}
-}
-@media(max-width:400px){
- .riverside{--x:71%}
-}
-@media(max-width:350px){
- .riverside{bottom:2.5%}
 }
 /* Compare smoke-related concentration increases against the modeled increase (1×). */
 #display .gas-list{font-weight:590;line-height:1.3;text-wrap:balance}
@@ -429,12 +423,6 @@ html:has(.frozen,dialog[open]) .walker *,
  .shares dl div{padding-left:.45rem}
  .shares dt{font-size:.9rem}
 }
-@media(min-width:681px) and (max-width:805px){
- .fire{--x:11.5%}
- .scene .plane{--x:34.8%}
- .town{--x:59.3%}
- .riverside{--x:84%}
-}
 @media(max-width:780px){
  .clocks svg{max-height:6.25rem}
  .shares{width:min(100%,19rem);margin-top:.45rem}
@@ -443,21 +431,14 @@ html:has(.frozen,dialog[open]) .walker *,
  .ozone{max-height:6rem}
 }
 
-@media(max-width:680px){
- .fire{--x:max(18%,5.3rem)}
-}
-
 @media(max-width:375px){
  .fire{--x:4.74rem}
- .fire .target,.fire .stem{transform:translateX(-1rem)}
- .riverside{--x:72%}
 }
 
 @media(max-width:350px){
  .scene .fire{--x:4.52rem}
- .scene .riverside{--x:73.5%}
- .riverside{--stride:50%}
- .scene .fire .target,.scene .fire .stem{transform:translateX(-.72rem)}
+ .town{--y:59.5%}
+ .riverside{--stride:50%;bottom:2.5%;gap:calc(5vw + .4rem)}
 }
 
 /* Use the middle of the square painting in narrow desktop panes. The sky,
@@ -469,32 +450,42 @@ html:has(.frozen,dialog[open]) .walker *,
  .orbiter{width:3.85rem}
  .aircraft{width:min(21%,6.5rem)}
  .field-desk{width:clamp(5.8rem,16%,6.5rem);left:30%}
- .field-tower{width:clamp(3.9rem,11%,4.3rem);left:92%}
+ .field-tower{width:clamp(3.8rem,11%,4.1rem);left:55%}
  .walker{height:3rem}
- .scene .fire{--x:max(18%,5.35rem);--y:calc(26% + 28.5cqw);--length:1rem}
- .scene .riverside{--x:70%;--stride:45%}
- .scene.animated .plane{--y:26%;--length:.55rem}
+ .scene .fire{--x:max(18cqw,5.35rem);--y:calc(26% + 28.5cqw);--length:10cqw}
+ .scene .riverside{--stride:60%;gap:clamp(1.3rem,calc(30rem - 100cqw),2.7rem)}
+ .scene .plane{--y:calc(26% + 9cqw);--length:9.7cqw}
+ .scene .town{--y:calc(26% + 34cqw)}
 }
-/* Point across the valley without covering the town on the square artwork. */
-@media(max-width:564px){
- .scene .town{--x:29%;--y:56.5%;flex-direction:row-reverse;transform:translateY(-50%)}
- .town .stem{height:2px;width:3vw}
+/* As the square scene gets shorter, keep the label above the town and
+   let its leader follow the roofline rather than covering the monitor. */
+@media(min-width:481px) and (max-width:680px){
+ .scene .town{--x:63.5%;--y:54%;bottom:calc(74% - 36cqw - .46rem);width:1rem;flex-direction:column-reverse;transform:translateX(-50%)}
+ .town .pinname{width:max-content}
+ .town .stem{width:2px;height:auto;flex:1}
+ .scene .fire{--length:1rem}
 }
-@media(min-width:421px) and (max-width:564px){
- .scene .town{--x:51%;--y:calc(26% + 28.5cqw);transform:translate(-50%,-50%)}
+@media(min-width:525px) and (max-width:680px){
+ .field-tower{left:51%;bottom:3%}
 }
 @media(min-width:565px) and (max-width:680px){
- .field-desk{left:39%;width:14%}
- .scene .fire{--x:17%;--y:calc(26% + 28cqw)}
- .scene .fire .pinname{position:relative;left:1.25rem}
- .scene .town{--x:75%;--y:50%;--length:.9rem}
+ .field-desk{left:37%;width:14%}
+ .scene .fire{--x:18.5cqw;--y:calc(26% + 28cqw)}
+ .scene .fire .pinname{font-size:.82rem;gap:.25rem;padding-inline:.3rem .47rem}
 }
 @media(min-width:681px) and (max-width:959px){
  #atlas{width:100%;min-height:18rem}
  .scene .fire{--x:12.5%}
- .scene .town{--x:60%;--y:61%}
- .scene .plane{--x:36%;--y:47%}
- .scene .riverside{--x:85%}
+ .scene .plane{--length:max(3.3rem,6.5vw)}
+ .scene .riverside{--x:87.5%}
+}
+@media(min-width:681px) and (max-width:805px){
+ .scene .pinname{font-size:clamp(.81rem,1.86vw,.9rem);gap:.27rem;padding:.45rem .6rem .45rem .36rem}
+ .field-tower{width:6.8%}
+ .scene .fire{--x:11.4%}
+ .scene .plane{--x:33%}
+ .scene .town{--x:67.5%}
+ .town .stem{width:1.2vw}
 }
 #study[data-stop="transport"] #sketch svg{max-height:14rem}
 @media(max-width:780px){

@@ -70,22 +70,23 @@ function mountTools(ui) {
       studies: ['transport']
     },
     model: {
-      name: ['GEOS-Chem', 'GEOS-Chem'],
-      type: ['Atmospheric chemistry model', '大气化学模型'],
+      name: ['GEOS-Chem and F0AM', 'GEOS-Chem 和 F0AM'],
+      type: ['Atmospheric chemistry models', '大气化学模型'],
       intro: [
-        'GEOS-Chem is an open-source atmospheric chemistry model. It simulates how pollutants enter the air, travel with the wind and react with other chemicals.',
-        'GEOS-Chem 是一个开源大气化学模型。它能模拟污染物如何进入大气、随风飘到哪里，又会发生哪些化学反应。'
+        'I use GEOS-Chem to simulate where smoke travels and how it affects air quality downwind. I check its predictions against aircraft and ground measurements.',
+        '我用 GEOS-Chem 模拟烟雾会飘到哪里，怎样影响下风向的空气质量，再用飞机和地面站的观测数据检验模拟结果。'
       ],
       use: [
-        'I compare model predictions with aircraft measurements at the same time, location and altitude. When the two disagree, I change the emissions or chemistry in the model to test what might explain the difference.',
-        '我沿着科研飞机的航线，对比同一时间、地点和高度的模拟值与实测值。如果两者对不上，我就调整模型中的排放量或化学反应，看看偏差可能出在哪里。'
+        'With F0AM, I zoom in on a single smoke plume. This box model lets me test which chemical reactions make ozone form faster in some plumes than in others.',
+        '为什么有的烟羽里臭氧生成得更快？我用箱式模型 F0AM 模拟烟羽内部的化学反应，找出造成这种差异的原因。'
       ],
-      caption: ['The dashed line follows the aircraft’s path through the model grid.', '方格是模型网格，虚线是飞机穿过网格的航线。'],
+      caption: ['The dashed line shows the flight path through the GEOS-Chem grid.', '方格代表 GEOS-Chem 的网格，虚线是科研飞机的航线。'],
       links: [
-        ['GEOS-Chem project', 'GEOS-Chem 官网', 'https://geoschem.github.io/'],
-        ['Documentation', '模型使用指南', 'https://geos-chem.readthedocs.io/en/stable/']
+        ['GEOS-Chem', 'GEOS-Chem', 'https://geoschem.github.io/'],
+        ['F0AM', 'F0AM', 'https://github.com/AirChem/F0AM'],
+        ['GEOS-Chem guide', 'GEOS-Chem 指南', 'https://geos-chem.readthedocs.io/en/stable/']
       ],
-      studies: ['emissions','transport']
+      studies: ['emissions','age','transport']
     }
   };
   // The short names follow the scene objects; the dialogs retain full details.
@@ -166,7 +167,11 @@ function mountTools(ui) {
       link(related,study.short+' '+study.date,url);
     }
     related.hidden=!related.childElementCount;
-    if(!related.hidden)related.prepend(tr('My research:', '相关研究：'));
+    if(!related.hidden){
+      const label=document.createElement('span');
+      label.textContent=tr('My research:', '相关研究：');
+      related.prepend(label);
+    }
     guide.showModal();
     guide.scrollTop=0;
     close.focus({preventScroll:true});

@@ -6,7 +6,7 @@ function mountScene({$,root,panel,tr}) {
   const ctx = layer.getContext('2d');
   const ground = $('.ground-haze'), mist = ground.getContext('2d');
   const walker = $('.walker'), station = $('.field-tower');
-  let shoreWidth=0,shoreHeight=0,face=0,inlet=0;
+  let shoreWidth=0,shoreHeight=0,face=0,inlet=0,faceU=0,inletU=0;
   const compact = matchMedia('(max-width:680px)'), reduce = matchMedia('(prefers-reduced-motion:reduce)');
   // The same image node moves out of the template when night mode starts.
   const days = [$('.day img'),$('.night img') || $('#night-scene').content.querySelector('img')];
@@ -188,7 +188,7 @@ function mountScene({$,root,panel,tr}) {
     for(let n=0;n<12;n++){
       const u=1.25*((n/12+t/32)%1), phase=2.4*n+t*.43;
       const px=u*shoreWidth, drift=shoreHeight*.09*Math.sin(phase);
-      const level=face+(inlet-face)*step(.63,.93,u)+drift;
+      const level=inlet+(face-inlet)*step(inletU,faceU,u)+drift;
       const opacity=step(.02,.42,u)*(1-step(1.05,1.25,u));
       const width=shoreWidth*(.49+.08*Math.sin(phase*.7));
       wisp(ctx,W-shoreWidth+px,top+face+drift-H*(.08+.08*(1-u)),width,H*.4,
@@ -393,9 +393,13 @@ function mountScene({$,root,panel,tr}) {
     const ratio=Math.min(window.devicePixelRatio||1.25,geo.width/W,2);
     layer.width=Math.round(W*ratio);layer.height=Math.round(H*ratio);
     if(mist){
-      const bottom=scene.getBoundingClientRect().bottom;
+      const {bottom,right}=scene.getBoundingClientRect();
       const person=walker.getBoundingClientRect(), tower=station.getBoundingClientRect();
       shoreWidth=W*(compact.matches ? .62 : .5);
+      // Follow the inlet and the middle of the walking path as the scene resizes.
+      const shoreX=box=>1-(right-box.left-box.width/2)/shoreWidth;
+      inletU=shoreX(tower);
+      faceU=shoreX(walker.parentElement.getBoundingClientRect());
       shoreHeight=Math.max(bottom-person.top+person.height*.3,bottom-tower.top+tower.height*.06);
       const top=bottom-shoreHeight;
       face=person.top+person.height*.25-top;
