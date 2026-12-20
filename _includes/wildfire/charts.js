@@ -105,27 +105,7 @@ const fieldArt=(()=>{
     return `<svg viewBox="0 0 360 224" stroke-linecap="round" stroke-linejoin="round">${scenes[id]}</svg>`;
   }
 
-  // Plots use published ranges and qualitative trends, not interpolated samples.
-  function emissions(other,t){
-    if(other)return `<dl class="rerun">
-        <dt>${t("CO, propane, benzene and toluene","一氧化碳、丙烷、苯和甲苯")}</dt>
-        <dd>${t("Closer to aircraft measurements","更接近飞机实测值")}</dd>
-        <dt>${t("Formaldehyde, formic acid and acetic acid","甲醛、甲酸和乙酸")}</dt>
-        <dd>${t("Still too low","仍然偏低")}</dd>
-      </dl>
-      <small>${t("We tripled the wildfire emissions in GFAS and ran the model again.","把 GFAS 清单中的野火排放量调到三倍后重新模拟。")}</small>`;
-    return `<div class="gas-list">${t("CO, propane, benzene and toluene","一氧化碳、丙烷、苯和甲苯")}</div>
-      <div class="emission-scale">
-        <div><span>${t("Modeled concentration increase","模型算出的浓度增幅")}</span><b>1×</b></div>
-        <div><span>${t("Increase measured by aircraft","飞机测到的浓度增幅")}</span><b>≈ 3–7×</b></div>
-      </div>
-      <small>${t("Four examples · GEOS-Chem with GFAS. Baseline: little or no smoke.","以 GEOS-Chem 和 GFAS 为例，比较这四种气体相对少烟或无烟时的浓度增幅。")}</small>`;
-  }
-  function age(showRates,t){
-    if(showRates)return `<div class="rate-key">${t("Net ozone production rate: fastest ÷ slowest","臭氧净生成速率：最快 ÷ 最慢")}</div>
-      <div class="spread"><span>${t("By time in the air","按实际时间比较")}</span><b>≈ 4×</b></div>
-      <div class="spread narrow"><span>${t("By chemical age","按化学年龄比较")}</span><b>≈ 2×</b></div>
-      <small>${t("Five plumes · First 5 hours. We used carbon monoxide (CO) to account for smoke dilution.","五股烟 · 离开火场后的头 5 小时。我们用一氧化碳（CO）校正烟雾稀释的影响。")}</small>`;
+  function age(_,t){
     const clock=(kind,label,value)=>`<div>
       <svg viewBox="0 0 164 164" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${dial(82,91,66,kind)}</svg>
       <span>${label}</span><b>${value}</b></div>`;
@@ -178,13 +158,14 @@ const fieldArt=(()=>{
       <div class="endlabels"><span>${t("Lighter smoke","烟较淡")}</span><span>${t("Heavier smoke","烟较浓")}</span></div>
       <small>${t("Daytime average PM₂.₅ · Simplified trend across days in September 2020","白天 PM₂.₅ 平均浓度 · 2020 年 9 月各日数据的趋势示意图")}</small>`;
   }
-  function health(showCancer,t){
+  function health(metric,t){
     // Jin et al. (2026), Fig. 7A and B: shares of two separate screening measures.
+    const showCancer=metric==="cancer";
     const particles=showCancer?90:12;
     const gases=100-particles;
     const label=showCancer?t("Extra lifetime cancer risk","烟雾带来的额外终生患癌风险"):t("Chronic noncancer hazard index","慢性非致癌危害指数");
     const note=showCancer
-      ? t("High-end estimate · A smoke season like 2020’s every year for 70 years","风险上限估算 · 假设连续 70 年都经历像 2020 年那样的烟季")
+      ? t("High-end estimate: a smoke season like 2020’s every year for 70 years. Assuming one-tenth the cancer risk from the same particle exposure gave a nearly even split.","按上限估算，假设连续 70 年都遇上和 2020 年一样的烟季。如果把同等颗粒物暴露带来的患癌风险调低到原来的十分之一，两类污染物就各占一半左右。")
       : t("Based on annual average smoke exposure","按全年平均暴露水平估算");
     return `<div class="axis-label">${label}</div><div class="shares">
       <svg viewBox="0 0 140 140" aria-hidden="true" fill="none" stroke-width="14">
@@ -198,7 +179,7 @@ const fieldArt=(()=>{
       </dl></div>
       <small>${note}</small>`;
   }
-  const charts={emissions,age,transport:ozone,health};
+  const charts={age,transport:ozone,health};
   function spotlight(id){
     return id==="age"?`<svg viewBox="0 0 162 96" stroke-linecap="round" stroke-linejoin="round">
       ${dial(42,54,38,"hour")}${dial(119,54,38,"chemical")}</svg>`:"";

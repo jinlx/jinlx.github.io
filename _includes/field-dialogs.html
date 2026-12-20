@@ -4,7 +4,8 @@
       <div class="bookline">
         <button type="button" class="close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 5.5 13 13m-13 0 13-13"/></svg></button>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4Q8 3 12 6Q16 3 21 4V19Q16 18 12 21Q8 18 3 19ZM12 6V21"/></svg>
-        <span id="book-title" tabindex="-1"></span><span id="step"></span>
+        <span id="book-title"></span><span id="step"></span>
+        <div id="verdict" role="group" tabindex="-1" hidden></div>
       </div>
       <div class="study-art">
         <div id="sketch" aria-hidden="true"></div>
@@ -18,7 +19,6 @@
     <div class="leaf thoughts">
       <p class="where" id="station"></p>
       <div id="takeaway" aria-atomic="true">
-        <p id="verdict" hidden></p>
         <h2 id="question" tabindex="-1"></h2>
         <p id="finding" hidden></p>
       </div>

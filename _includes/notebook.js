@@ -98,6 +98,75 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
     }
   }
   function pinLabel(i){return pins[i].querySelector(".pinname").textContent;}
+  function offerGuesses(stop){
+    const guesses=$("#guesses"), check=$(".reveal"), choices=stop.choices[language];
+    guesses.replaceChildren();
+    const paired=Boolean(stop.views[0].prompt);
+    guesses.classList.toggle("paired",paired);
+    check.disabled=paired;
+    if(!paired){
+      check.textContent=tr("Show answer","看答案");
+      check.onclick=()=>reveal(null);
+      choices.forEach((label,n)=>{
+        const guess=add(guesses,"button",label);
+        guess.type="button";
+        guess.onclick=()=>reveal(n);
+      });
+      return;
+    }
+    // A choice in either row can be revised without revealing the other answer.
+    const picks=stop.views.map(()=>null);
+    stop.views.forEach((view,i)=>{
+      const group=add(guesses,"fieldset");
+      const legend=add(group,"legend");
+      add(legend,"span",String(i+1));
+      legend.append(" "+view.prompt[language]);
+      const row=add(group,"div",null,"options");
+      choices.forEach((choice,n)=>{
+        const label=add(row,"label");
+        const radio=add(label,"input");
+        radio.type="radio";
+        radio.name=stop.id+"-"+i;
+        radio.value=String(n);
+        radio.onchange=()=>{
+          picks[i]=n;
+          check.disabled=picks.includes(null);
+        };
+        add(label,"span",choice);
+      });
+    });
+    check.textContent=tr("Check answers","看答案");
+    check.onclick=()=>reveal(picks);
+  }
+  function showFeedback(stop,selection){
+    const verdict=$("#verdict"), choices=stop.choices[language];
+    const paired=Boolean(stop.views[0].prompt);
+    const items=paired?stop.views:[stop];
+    verdict.replaceChildren();
+    verdict.hidden=false;
+    verdict.classList.toggle("split",paired);
+    items.forEach((item,i)=>{
+      // Skipping or reopening a quiz is not an incorrect guess.
+      const graded=selection!==null;
+      const correct=graded && (paired?selection[i]:selection)===item.right;
+      const row=add(verdict,"div",null,"result");
+      row.id="result-"+i;
+      row.dataset.state=graded?(correct?"right":"wrong"):"review";
+      if(graded)add(row,"span",null,"result-mark").setAttribute("aria-hidden","true");
+      const copy=add(row,"div",null,"result-copy");
+      const title=add(copy,"div",null,"result-title");
+      if(graded){
+        add(title,"strong",correct?tr("Bingo!","答对了！"):tr("Not quite!","猜错啦！"));
+      }else if(!paired){
+        add(title,"strong",tr("Answer","答案"));
+      }
+      if(paired)add(title,"span",item.label[language],"result-topic");
+      const answer=add(copy,"div",null,"result-answer");
+      if(graded && (paired || !correct))add(answer,"span",tr("Answer: ","答案："));
+      add(answer,"strong",choices[item.right]);
+    });
+    verdict.setAttribute("aria-labelledby",items.map((_,i)=>"result-"+i).join(" "));
+  }
   function showStudy(i,retry=false,direct=false){
     const s=stops[i];
     active=i;
@@ -110,7 +179,6 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
     if(direct || (visited.has(i) && !retry))return reveal(null,direct);
     panel.classList.remove("reading");
     $("#takeaway").removeAttribute("aria-live");
-    $("#book-title").removeAttribute("aria-describedby");
     $("#station").hidden=$("#setting").hidden=false;
     $("#verdict").hidden=$("#finding").hidden=true;
     $("#question").textContent=s.question[language];
@@ -130,12 +198,7 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
     }
     $("#sketch").hidden=false;
     $("#views").hidden=true;
-    $("#guesses").replaceChildren();
-    s.choices[language].forEach((label,n)=>{
-      const guess=add($("#guesses"),"button",label);
-      guess.type="button";
-      guess.onclick=()=>reveal(n);
-    });
+    offerGuesses(s);
     $("#answer").hidden=true;
     $("#quiz").hidden=false;
     focusHeading();
@@ -146,14 +209,16 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
   }
   function compare(index){
     const s=stops[active], view=s.views[index];
-    // The answer belongs to the first chart, not the follow-up comparison.
-    const verdict=$("#verdict");
-    verdict.hidden=index!==0 || !verdict.textContent;
-    $("#book-title").setAttribute("aria-describedby",verdict.hidden?"step question":"step verdict question");
     all(".switcher button").forEach((b,k)=>b.setAttribute("aria-pressed",String(k===index)));
     const plot=$("#display");
-    plot.setAttribute("aria-label", view.label[language]);
-    plot.innerHTML=fieldArt.plot(s.id,index,tr);
+    plot.hidden=Boolean(view.textOnly);
+    if(plot.hidden){
+      plot.replaceChildren();
+      plot.removeAttribute("aria-label");
+    }else{
+      plot.setAttribute("aria-label",view.label[language]);
+      plot.innerHTML=fieldArt.plot(s.id,view.metric ?? index,tr);
+    }
     $("#question").textContent=view.heading[language];
     $("#finding").textContent=view.body[language];
   }
@@ -174,23 +239,22 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
     if(!direct) visited.add(active);
     progress();
     panel.classList.add("reading");
-    $("#book-title").textContent=tr("Field notes","研究笔记");
     $("#quiz").hidden=$("#sketch").hidden=$("#setting").hidden=$("#station").hidden=true;
     $("#answer").hidden=$("#views").hidden=$("#finding").hidden=false;
     $("#again").textContent=direct?tr("Try the quiz","试试这道题"):
       selection===null?tr("Back to question","返回题目"):tr("Try again","再猜一次");
 
-    const verdict=$("#verdict");
-    const prefix=selection===s.right?tr("Correct! ","答对了！"):tr("Answer: ","答案：");
-    verdict.textContent=direct?"":prefix+s.choices[language][s.right];
+    showFeedback(s,selection);
     const controls=$(".switcher");
-    controls.setAttribute("aria-label",tr("Choose a chart","切换图表"));
+    const singleColumn=s.views.some(view=>view.textOnly);
+    panel.classList.toggle("single-column",singleColumn);
+    controls.setAttribute("aria-label",singleColumn?tr("Choose a topic","切换主题"):tr("Choose a chart","切换图表"));
     controls.replaceChildren();
     controls.hidden=s.views.length<2;
     s.views.forEach((view,index)=>{
       const b=add(controls,"button",view.label[language]);
       b.type="button";
-      b.setAttribute("aria-controls","display takeaway");
+      b.setAttribute("aria-controls",view.textOnly?"takeaway":"display takeaway");
       b.onclick=()=>compare(index);
     });
     compare(0);
@@ -211,10 +275,9 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
     $("#next").classList.toggle("has-next",todo!==undefined);
     $("#next").onclick=()=>todo===undefined?panel.close():showStudy(todo);
     panel.scrollTop=0;
-    $("#book-title").focus({preventScroll:true});
+    $("#verdict").focus({preventScroll:true});
   }
   $("#again").onclick=()=>showStudy(active,true);
-  $(".reveal").onclick=()=>reveal(null);
   panel.querySelector(".close").onclick=()=>panel.close();
   panel.addEventListener("click",e=>{if(e.target===panel)panel.close()});
   pins.forEach((pin,i)=>{pin.onclick=()=>showStudy(i);});
