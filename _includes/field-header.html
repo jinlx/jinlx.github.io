@@ -11,7 +11,7 @@
       </span>
     </a>
     <nav id="nav" aria-label="{% if zh %}主导航{% else %}Main{% endif %}">
-      <a href="/{% if zh %}?lang=zh{% endif %}#about" data-zh-url="/?lang=zh#about" data-zh="关于我">{% if zh %}关于我{% else %}About{% endif %}</a>
+      <a {% if view == 'home' %}href="#about"{% else %}href="/{% if zh %}?lang=zh{% endif %}#about" data-zh-url="/?lang=zh#about"{% endif %} data-zh="关于我">{% if zh %}关于我{% else %}About{% endif %}</a>
       {% for item in site.data.navigation.main %}
         <a href="{{ prefix }}{{ item.url }}" data-zh-url="/zh{{ item.url }}" data-zh="{{ item.zh }}"{% if en_url contains item.url %} aria-current="page"{% endif %}>{% if zh %}{{ item.zh }}{% else %}{{ item.title | escape }}{% endif %}</a>
       {% endfor %}

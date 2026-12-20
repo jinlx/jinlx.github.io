@@ -58,10 +58,11 @@
       window.addEventListener('hashchange',syncSection);
     }
     if(toggle && root.dataset.page==='paper'){
-      // Match reading sections, not pixel offsets: the two stories differ in length.
+      // A topic can be a heading in one language and a list item in the other.
+      // The Chinese post-figure bookmark (#four-findings) maps to its topic in English.
       const story=$('.publication-story');
       const sections=[...document.querySelectorAll(
-        '#summary-pdf,.publication-story,#summary-figure,#four-findings,#summary-quiz,#paper-details,#recommended-citation'
+        '#summary-pdf,.publication-story,#summary-figure,#four-findings,.publication-story [id^="topic-"],#summary-quiz,#paper-details,#recommended-citation'
       )];
       const paired=id=>id===story.id ? (lang()?'english-summary':'chinese-summary') : id;
       function syncPaperLink(){

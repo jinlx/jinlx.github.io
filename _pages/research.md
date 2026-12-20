@@ -20,7 +20,7 @@ redirect_from:
 
 <h2 id="emissions">Wildfire emissions</h2>
 
-<p>How much do wildfires contribute to regional emissions of volatile organic compounds (VOCs)? I combine aircraft and ground observations with GEOS-Chem to identify where fire emission inventories fall short. I also investigate whether measurements hundreds of kilometers downwind can help reconstruct the original composition of wildfire emissions.</p>
+<p>How much do wildfires contribute to regional emissions of volatile organic compounds (VOCs)? I combine aircraft and ground observations with GEOS-Chem to identify where fire emission inventories fall short. I also investigate whether measurements hundreds of kilometers downwind can help us estimate emission ratios at the fire.</p>
 
 <p class="research-citations"><strong>Related publications:</strong> <span class="research-citation"><a href="https://doi.org/10.5194/acp-23-5969-2023" aria-describedby="research-paper-1">Jin et al., 2023, <em>ACP</em></a><span role="tooltip" id="research-paper-1">Constraining emissions of volatile organic compounds from western US wildfires with WE-CAN and FIREX-AQ airborne observations</span></span> <span aria-hidden="true">·</span> <span class="research-citation"><a href="https://doi.org/10.5194/acp-26-11047-2026" aria-describedby="research-paper-2">Jin et al., 2026, <em>ACP</em></a><span role="tooltip" id="research-paper-2">Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city</span></span></p>
 
@@ -32,7 +32,7 @@ redirect_from:
 
 <h2 id="furanoid-chemistry">Chemical mechanism development</h2>
 
-<p>How much chemical detail do air quality models need? My research shows that which VOCs a model includes can matter more than how explicitly it describes their reactions. I investigate how missing VOCs and their oxidation products affect atmospheric oxidation, ozone formation and fine particle production. My current work focuses on furanoids, a highly reactive class of compounds emitted by wildfires.</p>
+<p>How much chemical detail do air quality models need? In our simulations, including the right mix of VOCs mattered more than describing their reactions in greater detail. I study how omitting VOCs and their oxidation products affects model predictions of atmospheric oxidation, ozone formation and fine particle production. My current work focuses on furanoids, a highly reactive class of compounds emitted by wildfires.</p>
 
 <p class="research-citations"><strong>Related publications:</strong> <span class="research-citation"><a href="https://doi.org/10.1126/sciadv.ads2157" aria-describedby="research-paper-5">Jin et al., 2026, <em>Sci. Adv.</em></a><span role="tooltip" id="research-paper-5">Ozone photochemistry in fresh biomass burning smoke over the United States</span></span> <span aria-hidden="true">·</span> <span class="research-citation"><a href="https://doi.org/10.1039/D2EA00063F" aria-describedby="research-paper-6">Permar et al., 2023, <em>Environ. Sci.: Atmos.</em></a><span role="tooltip" id="research-paper-6">Atmospheric OH reactivity in the western United States determined from comprehensive gas-phase measurements during WE-CAN</span></span></p>
 

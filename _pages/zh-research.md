@@ -18,7 +18,7 @@ last_modified_at: "2026-12-19"
 {% include field-research-figure.html %}
 
 <h2 id="emissions">野火排放</h2>
-<p>一个地区排放的挥发性有机物（VOCs）中，有多少来自野火？我把飞机和地面站的观测数据与 GEOS-Chem 的模拟结果作比较，找出野火排放清单漏掉了哪些气体，又低估了哪些气体的排放量。我还想知道，能否根据几百公里外的观测，反推出烟雾刚离开火场时不同气体的比例。</p>
+<p>一个地区排放的挥发性有机物（VOCs）中，有多少来自野火？我把飞机和地面站的观测数据与 GEOS-Chem 的模拟结果作比较，检验野火排放清单对各类有机气体排放量的估算是否准确。我还研究能否利用几百公里外的观测，反推出不同气体在火场的排放比。</p>
 
 <p class="research-citations"><strong>相关论文：</strong> <span class="research-citation" lang="en"><a href="https://doi.org/10.5194/acp-23-5969-2023" aria-describedby="research-paper-1">Jin et al., 2023, <em>ACP</em></a><span role="tooltip" id="research-paper-1">Constraining emissions of volatile organic compounds from western US wildfires with WE-CAN and FIREX-AQ airborne observations</span></span> <span aria-hidden="true">·</span> <span class="research-citation" lang="en"><a href="https://doi.org/10.5194/acp-26-11047-2026" aria-describedby="research-paper-2">Jin et al., 2026, <em>ACP</em></a><span role="tooltip" id="research-paper-2">Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city</span></span></p>
 
@@ -28,7 +28,7 @@ last_modified_at: "2026-12-19"
 <p class="research-citations"><strong>相关论文：</strong> <span class="research-citation" lang="en"><a href="https://doi.org/10.1126/sciadv.ads2157" aria-describedby="research-paper-3">Jin et al., 2026, <em>Sci. Adv.</em></a><span role="tooltip" id="research-paper-3">Ozone photochemistry in fresh biomass burning smoke over the United States</span></span> <span aria-hidden="true">·</span> <span class="research-citation" lang="en"><a href="https://doi.org/10.5194/acp-26-11047-2026" aria-describedby="research-paper-4">Jin et al., 2026, <em>ACP</em></a><span role="tooltip" id="research-paper-4">Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city</span></span></p>
 
 <h2 id="furanoid-chemistry">大气化学机制开发</h2>
-<p>空气质量模型需要把化学反应描述得多细？我的研究发现，有时更重要的是模型里包含了哪些 VOCs。我研究模型漏掉的有机气体及其氧化产物如何改变大气的氧化能力，又怎样影响臭氧和细颗粒物的生成。目前，我尤其关注野火排放的一类反应活性很高的有机物——呋喃类化合物。</p>
+<p>空气质量模型中的化学反应可以简化到什么程度？我们发现，模型里包含哪些有机气体，有时比把化学反应描述得多细更重要。如果漏掉某些气体及其氧化产物，模型还能准确预测大气的氧化能力和臭氧、细颗粒物的生成量吗？目前，我尤其关注野火排放的一类反应活性很高的有机物——呋喃类化合物。</p>
 
 <p class="research-citations"><strong>相关论文：</strong> <span class="research-citation" lang="en"><a href="https://doi.org/10.1126/sciadv.ads2157" aria-describedby="research-paper-5">Jin et al., 2026, <em>Sci. Adv.</em></a><span role="tooltip" id="research-paper-5">Ozone photochemistry in fresh biomass burning smoke over the United States</span></span> <span aria-hidden="true">·</span> <span class="research-citation" lang="en"><a href="https://doi.org/10.1039/D2EA00063F" aria-describedby="research-paper-6">Permar et al., 2023, <em>Environ. Sci.: Atmos.</em></a><span role="tooltip" id="research-paper-6">Atmospheric OH reactivity in the western United States determined from comprehensive gas-phase measurements during WE-CAN</span></span></p>
 

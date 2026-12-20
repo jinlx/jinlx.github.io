@@ -169,7 +169,7 @@ function mountTools(ui) {
     related.hidden=!related.childElementCount;
     if(!related.hidden){
       const label=document.createElement('span');
-      label.textContent=tr('My research:', '相关研究：');
+      label.textContent=tr('Study summaries:', '论文解读：');
       related.prepend(label);
     }
     guide.showModal();

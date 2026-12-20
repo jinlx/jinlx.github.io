@@ -24,9 +24,9 @@
   <div class="publication-pdf__body">
     <p class="publication-pdf__title">{% if is_chinese %}5 页图文解读{% else %}Five-page illustrated summary{% endif %}</p>
     <div class="publication-pdf__actions">
-      <a class="publication-pdf__button" href="{{ pdf_path | relative_url }}" type="application/pdf">{% if is_chinese %}打开 PDF{% else %}Open PDF{% endif %}</a>
+      <a class="publication-pdf__button" href="{{ pdf_path | relative_url }}" type="application/pdf">{% if is_chinese %}打开图解 PDF{% else %}Open illustrated PDF{% endif %}</a>
+      <a class="publication-pdf__online" href="{{ publication.paper_url }}">{% if is_chinese %}阅读论文原文{% else %}Read the paper{% endif %}&nbsp;<span aria-hidden="true">↗</span></a>
       <a class="publication-pdf__online" href="{{ summary_anchor }}">{% if is_chinese %}继续阅读网页版 &darr;{% else %}Read the web summary &darr;{% endif %}</a>
-      <a class="publication-pdf__online" href="#paper-details">{% if is_chinese %}论文与资源{% else %}Paper &amp; resources{% endif %}</a>
     </div>
   </div>
 </aside>

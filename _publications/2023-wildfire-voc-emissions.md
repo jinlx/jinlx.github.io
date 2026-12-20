@@ -1,8 +1,8 @@
 ---
 title: "Constraining emissions of volatile organic compounds from western US wildfires with WE-CAN and FIREX-AQ airborne observations"
-display_title: "Aircraft Measurements Reveal Missing Wildfire CO and VOC Emissions"
-summary_intro: "Three widely used inventories included the fires we sampled. All three underestimated how much gas the fires released."
-related_title: "Missing wildfire emissions"
+display_title: "Wildfires Released More Gas Than Inventories Estimated"
+summary_intro: "All three inventories included the large fires we sampled. All three underestimated emissions of carbon monoxide and many organic gases."
+related_title: "Underestimated wildfire emissions"
 quiz_links:
   - id: emissions
     label: "How well did the model predict wildfire pollution?"
@@ -91,16 +91,16 @@ In 2018, the WE-CAN research aircraft sampled 27 smoke plumes across the western
 
 {% include publication-figure.html %}
 
-## What did the inventories miss?
+<h2 id="four-findings"><span id="what-did-the-inventories-miss">What did the inventories miss?</span></h2>
 
 <ul class="publication-highlights">
   <li><strong>Similar VOC totals hid very different chemical mixtures.</strong> For the 14 VOC groups represented in GEOS-Chem, the three inventories differed by only about 30%–40% in total. Yet estimates for the same compound differed by as much as fivefold across inventories.</li>
   <li><strong>The model predicted too little CO and too little of most organic gases.</strong> Four gases illustrate the gap. For CO, propane, benzene and toluene, the increases above background measured by aircraft were about 3–7 times what GEOS-Chem predicted with the GFAS inventory.</li>
   <li><strong>The same problem showed up on the ground and in a second fire season.</strong> With GFAS, the model underestimated CO at seven of nine ground stations. In 2019, FIREX-AQ aircraft sampled different fires and again found more of several gases than the model predicted. The inventories likely underestimated how much vegetation burned.</li>
-  <li><strong>Some gases also form as smoke travels.</strong> When we tripled fire emissions in GFAS as a test, the model came much closer to the measured concentrations of CO and most gases emitted directly by fires. It still predicted too little formaldehyde, formic acid and acetic acid. The model likely underestimated how much of each formed in the smoke, possibly because it left out some of the gases or reactions that produce them.</li>
+  <li id="topic-secondary-gases"><strong>Some gases also form as smoke travels.</strong> When we tripled fire emissions in GFAS as a test, the model came much closer to the measured concentrations of CO and most gases emitted directly by fires. It still predicted too little formaldehyde, formic acid and acetic acid. The model likely underestimated how much of each formed in the smoke, possibly because it left out some of the gases or reactions that produce them.</li>
 </ul>
 
-## What share of VOC emissions came from wildfires?
+<h2 id="topic-voc-share"><span id="what-share-of-voc-emissions-came-from-wildfires">What share of VOC emissions came from wildfires?</span></h2>
 
 We estimate that wildfires accounted for about **45%** of the VOCs emitted directly into the air in the western U.S. during the 2018 fire season. In the milder 2019 season, that share fell to about **10%**.
 

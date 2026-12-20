@@ -76,22 +76,24 @@ During the three smoke events, fine particle concentrations (PM₂.₅) averaged
 
 {% include publication-figure.html %}
 
-## What reached people on the ground?
+<h2 id="topic-emission-ratios"><span id="what-reached-people-on-the-ground">What reached people on the ground?</span></h2>
 
 <ul class="publication-highlights">
   <li><strong>Two gases gave us a chemical clock.</strong> Toluene reacts with hydroxyl radicals (OH) faster than benzene does. We used the drop in the ratio of toluene to benzene to estimate how much OH the smoke had encountered.</li>
   <li><strong>The smoke still told us what the fires emitted.</strong> For the main smoke event, we estimated how much benzene and toluene the fires had released per unit of carbon monoxide (CO). Both emission ratios agreed within about 20% with earlier measurements from aircraft near fires. The clock assumes a starting ratio of toluene to benzene, so the comparison is not entirely independent. The method was less reliable for gases that react quickly or form as smoke travels.</li>
-  <li><strong>Ozone stopped rising as smoke thickened.</strong> In light smoke, ozone generally rose as fine particle levels increased. In heavier smoke, ozone leveled off or fell. Both GEOS-Chem and AIRPACT missed that shift.</li>
+  <li id="topic-ozone"><strong>Ozone stopped rising as smoke thickened.</strong> In light smoke, ozone generally rose as fine particle levels increased. In heavier smoke, ozone leveled off or fell. Both GEOS-Chem and AIRPACT missed that shift.</li>
 </ul>
 
-## Why did the model predict too little of some gases?
+<h2 id="four-findings"><span id="why-did-the-model-predict-too-little-of-some-gases">Why did the model predict too little of some gases?</span></h2>
 
 GEOS-Chem got the timing of the first two events right. But it underestimated how much of many gases the fires released and removed some of them too quickly. The model estimated about **twice the OH exposure** we inferred from ground measurements.
 
-When we tripled fire emissions in a test, the model’s estimate was still high, but only by about 30%. The model likely left out some gases that consume OH, including compounds called furanoids. The model also underestimated several pollutants that people breathed on the ground, including formaldehyde. Using the model instead of measurements led to lower estimates of health risks.
+When we tripled fire emissions in a test, the model’s estimate of OH exposure was still high, but only by about 30%. The model likely left out some gases that consume OH, including compounds called furanoids. Even with higher emissions, it still predicted too little formaldehyde at ground level.
 
-## Which pollutants contributed most to long-term health risks?
+<h2 id="topic-health"><span id="which-pollutants-contributed-most-to-long-term-health-risks">Which pollutants contributed most to long-term health risks?</span></h2>
 
 To estimate an upper bound on lifetime cancer risk, we assumed a smoke season like 2020’s every year for 70 years. Fine particles (PM₂.₅) accounted for about **90% of the estimated excess cancer risk**.
 
-For chronic noncancer hazards, we used average exposure over a year. Hazardous gases, especially acrolein and formaldehyde, accounted for **nearly 90% of the hazard index**. These estimates don’t tell us how many people got sick.
+For chronic noncancer hazards, we used average exposure over a year. Hazardous gases, especially acrolein and formaldehyde, accounted for **nearly 90% of the hazard index**.
+
+We repeated the calculation using pollutant concentrations from the baseline GEOS-Chem simulation instead of ground measurements. The estimated excess lifetime cancer risk was about 40% lower. The chronic noncancer hazard index was only about one-tenth as high. These estimates don’t tell us how many people got sick.

@@ -100,15 +100,15 @@ Our simulations suggest that the chemical clock ran fastest in the first two hou
 
 {% include publication-figure.html %}
 
-## Why did ozone form faster in some plumes?
+<h2 id="topic-chemical-age"><span id="why-did-ozone-form-faster-in-some-plumes">Why did ozone form faster in some plumes?</span></h2>
 
 <ul class="publication-highlights">
   <li><strong>Sunlight gave the chemistry an early boost.</strong> When sunlight breaks down HONO, it releases OH. We estimated that this reaction produced most of the new radicals in the first hour. Later, oxygenated organic gases and ozone became more important sources.</li>
-  <li><strong>The chemical clock helped explain the difference.</strong> Over the first five hours, the fastest net ozone production rate was about four times the slowest. Comparing the plumes by chemical age narrowed that difference to about twofold. Chemical age also helped explain how quickly volatile organic compounds (VOCs) disappeared and how much peroxyacetyl nitrate (PAN) formed.</li>
-  <li><strong>What limited ozone production changed as the smoke aged.</strong> In at least two of the five plumes, conditions shifted from VOC-limited or transitional toward NOₓ-limited. In other words, the supply of nitrogen oxides (NOₓ) became more limiting than the supply of reactive organic gases. Researchers often use the ratio of formaldehyde to nitrogen dioxide (FNR) to identify these conditions in urban air. But the common threshold of 1 missed this early shift in the sampled smoke.</li>
+  <li id="four-findings"><strong>The chemical clock helped explain the difference.</strong> Over the first five hours, the fastest net ozone production rate was about four times the slowest. Comparing the plumes by chemical age narrowed that difference to about twofold. Chemical age also helped explain how quickly volatile organic compounds (VOCs) disappeared and how much peroxyacetyl nitrate (PAN) formed.</li>
+  <li id="topic-ozone-sensitivity"><strong>What limited ozone production changed as the smoke aged.</strong> In at least two of the five plumes, conditions shifted from VOC-limited or transitional toward NOₓ-limited. In other words, the supply of nitrogen oxides (NOₓ) became more limiting than the supply of reactive organic gases. Researchers often use the ratio of formaldehyde to nitrogen dioxide (FNR) to identify these conditions in urban air. But the common threshold of 1 missed this early shift in the sampled smoke.</li>
 </ul>
 
-## Which gases belong in a smoke model?
+<h2 id="topic-model-gases"><span id="which-gases-belong-in-a-smoke-model">Which gases belong in a smoke model?</span></h2>
 
 We tested two ways to improve our simulations. One was to describe the chemical reactions in more detail. The other was to include more of the organic gases that fires emit. **Which gases we included made the bigger difference.**
 
