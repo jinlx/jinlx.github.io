@@ -1,14 +1,14 @@
 ---
 title: "Constraining emissions of volatile organic compounds from western US wildfires with WE-CAN and FIREX-AQ airborne observations"
 display_title: "Aircraft Measurements Reveal Missing Wildfire CO and VOC Emissions"
-summary_intro: "Three widely used inventories recorded the fires we sampled but underestimated how much gas they released."
+summary_intro: "Three widely used inventories included the fires we sampled. All three underestimated how much gas the fires released."
 related_title: "Missing wildfire emissions"
 quiz_links:
   - id: emissions
     label: "How well did the model predict wildfire pollution?"
 description: "Aircraft and ground observations show that standard fire inventories captured sampled fires but underestimated their CO and VOC emissions and represented only part of the measured VOC mixture."
 publication_date: "2023-05-31"
-last_modified_at: "2026-09-11"
+last_modified_at: "2026-12-19"
 authors:
   - name: "Lixu Jin"
     citation_name: "Jin, Lixu"
@@ -85,9 +85,9 @@ abstract: >-
 citation: "Jin, L., Permar, W., Selimovic, V., Ketcherside, D., Yokelson, R. J., Hornbrook, R. S., Apel, E. C., Ku, I.-T., Collett Jr., J. L., Sullivan, A. P., Jaffe, D. A., Pierce, J. R., Fried, A., Coggon, M. M., Gkatzelis, G. I., Warneke, C., Fischer, E. V., and Hu, L. (2023). Constraining emissions of volatile organic compounds from western US wildfires with WE-CAN and FIREX-AQ airborne observations. Atmospheric Chemistry and Physics, 23, 5969–5991. https://doi.org/10.5194/acp-23-5969-2023"
 ---
 
-A satellite can spot a wildfire. But how much grass and wood burned? And how much of each gas did the fire release?
+Satellites can spot a wildfire. Estimating how much vegetation burned and which gases it released is harder.
 
-Fire emission inventories use satellite observations and other data to estimate how much carbon monoxide (CO) and other gases, including volatile organic compounds (VOCs), a fire releases. We tested three inventories against measurements from two aircraft campaigns and a network of ground monitors across the western United States.
+In 2018, the WE-CAN research aircraft sampled 27 smoke plumes across the western U.S. All three fire emission inventories we tested included the fires that produced those plumes. We ran the same atmospheric model, GEOS-Chem, with each inventory and compared its predictions along the flight paths with measurements of carbon monoxide (CO) and volatile organic compounds (VOCs).
 
 {% include publication-figure.html %}
 
@@ -95,8 +95,9 @@ Fire emission inventories use satellite observations and other data to estimate 
 
 <ul class="publication-highlights">
   <li><strong>Similar VOC totals hid very different chemical mixtures.</strong> For the 14 VOC groups represented in GEOS-Chem, the three inventories differed by only about 30%–40% in total. Yet estimates for the same compound differed by as much as fivefold across inventories.</li>
-  <li><strong>The inventories captured the fires but underestimated their emissions.</strong> We used aircraft measurements to see how much the smoke raised concentrations of CO, propane, benzene and toluene above background levels. Those increases were about 3–7 times what GEOS-Chem predicted using the GFAS inventory. Ground monitors also showed that the model underestimated CO from fires.</li>
-  <li><strong>Higher emissions closed only part of the gap.</strong> When we tripled fire emissions in GFAS, the model came closer to measured levels of gases released directly by fires. It still predicted too little formaldehyde, formic acid and acetic acid. These gases also form as smoke travels. The model may miss some of the gases or reactions that produce them. This test does not mean every fire emits three times as much as estimated.</li>
+  <li><strong>The model predicted too little CO and too little of most organic gases.</strong> Four gases illustrate the gap. For CO, propane, benzene and toluene, the increases above background measured by aircraft were about 3–7 times what GEOS-Chem predicted with the GFAS inventory.</li>
+  <li><strong>The same problem showed up on the ground and in a second fire season.</strong> With GFAS, the model underestimated CO at seven of nine ground stations. In 2019, FIREX-AQ aircraft sampled different fires and again found more of several gases than the model predicted. The inventories likely underestimated how much vegetation burned.</li>
+  <li><strong>Some gases also form as smoke travels.</strong> When we tripled fire emissions in GFAS as a test, the model came much closer to the measured concentrations of CO and most gases emitted directly by fires. It still predicted too little formaldehyde, formic acid and acetic acid. The model likely underestimated how much of each formed in the smoke, possibly because it left out some of the gases or reactions that produce them.</li>
 </ul>
 
 ## What share of VOC emissions came from wildfires?

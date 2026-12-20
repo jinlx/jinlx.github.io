@@ -8,7 +8,7 @@ quiz_links:
     label: "How fast do gases react in wildfire smoke?"
 description: "Aircraft observations show unusually rapid oxidation in fresh wildfire smoke and how incomplete VOC representation limits modeled OH, ozone, and organic nitrate chemistry."
 publication_date: "2026-02-06"
-last_modified_at: "2026-09-11"
+last_modified_at: "2026-12-19"
 authors:
   - name: "Lixu Jin"
     citation_name: "Jin, Lixu"
@@ -103,8 +103,15 @@ Our simulations suggest that the chemical clock ran fastest in the first two hou
 ## Why did ozone form faster in some plumes?
 
 <ul class="publication-highlights">
-  <li><strong>The sources driving smoke chemistry changed quickly.</strong> HONO releases OH when sunlight breaks it apart. During the first hour, HONO supplied most of the estimated radical production; later, oxygenated organic gases and ozone became more important.</li>
-  <li><strong>Chemical age explained much of the plume-to-plume variability.</strong> It accounted for roughly 40%–70% of the differences in the loss of volatile organic compounds (VOCs) and the buildup of ozone and PAN, another pollutant formed in smoke.</li>
+  <li><strong>Sunlight gave the chemistry an early boost.</strong> When sunlight breaks down HONO, it releases OH. We estimated that this reaction produced most of the new radicals in the first hour. Later, oxygenated organic gases and ozone became more important sources.</li>
+  <li><strong>The chemical clock helped explain the difference.</strong> Over the first five hours, the fastest net ozone production rate was about four times the slowest. Comparing the plumes by chemical age narrowed that difference to about twofold. Chemical age also helped explain how quickly volatile organic compounds (VOCs) disappeared and how much peroxyacetyl nitrate (PAN) formed.</li>
   <li><strong>What limited ozone production changed as the smoke aged.</strong> In at least two of the five plumes, conditions shifted from VOC-limited or transitional toward NOₓ-limited. In other words, the supply of nitrogen oxides (NOₓ) became more limiting than the supply of reactive organic gases. Researchers often use the ratio of formaldehyde to nitrogen dioxide (FNR) to identify these conditions in urban air. But the common threshold of 1 missed this early shift in the sampled smoke.</li>
-  <li><strong>Models worked better when they represented more of the wildfire VOC mixture.</strong> Including a fuller VOC mixture improved agreement with measured ozone and organic nitrates and with OH levels inferred from observations. Current simplified mechanisms therefore need better wildfire VOC representation. Even the more detailed model overestimated PAN in one of the four plumes with PAN measurements, suggesting that some processes removing NOₓ were still missing or too weak.</li>
 </ul>
+
+## Which gases belong in a smoke model?
+
+We tested two ways to improve our simulations. One was to describe the chemical reactions in more detail. The other was to include more of the organic gases that fires emit. **Which gases we included made the bigger difference.**
+
+Some of those gases, including acrolein and several furanoids, react quickly with OH. Their reactions also help produce ozone and organic nitrates. With fewer than 40 VOCs, the models predicted OH concentrations up to about **50% higher** than we inferred from aircraft measurements. In two plumes where the supply of VOCs limited ozone formation, the models predicted **20%–30% too little ozone**.
+
+With about 90 VOCs, predictions of OH, ozone and most organic nitrates came closer to the aircraft data. The model still predicted about 60% too much PAN in one of the four plumes where we measured it. It may have missed some reactions that remove nitrogen oxides.

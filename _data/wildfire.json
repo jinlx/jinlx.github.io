@@ -50,12 +50,12 @@
       "paperTitleZh": "利用 WE-CAN 和 FIREX-AQ 机载观测约束美国西部野火的挥发性有机物排放量",
       "citeAs": "Jin et al.",
       "title": [
-        "Wildfire emissions were substantially underestimated",
-        "野火排放量被严重低估"
+        "Wildfires released more gas than inventories estimated",
+        "野火排出的气体比清单估算的多"
       ],
       "finding": [
-        "All three emission inventories captured the large wildfires we sampled in 2018 but underestimated their emissions. For carbon monoxide and several organic gases, the increases above background levels measured by aircraft were about 3–7 times those predicted by GEOS-Chem using GFAS. Even tripling fire emissions could not fully explain the observed concentrations of formaldehyde and organic acids, suggesting that the model also underestimated their formation in smoke.",
-        "2018 年我们观测到的大型野火，三套排放清单都没有漏掉，却都低估了实际排放量。以其中的 GFAS 清单为例，扣除背景浓度后，飞机测得的一氧化碳和几种有机气体的浓度增幅约为 GEOS-Chem 模拟值的 3 至 7 倍。即使把模型中的野火排放量调到原来的三倍，甲醛、甲酸和乙酸的模拟浓度仍然偏低。模型可能还低估了这些物质在烟雾中的生成量。"
+        "All three inventories included the large fires we sampled in 2018 but underestimated their emissions. For carbon monoxide and several organic gases, the increases above background measured by aircraft were about 3–7 times what GEOS-Chem predicted with the GFAS inventory. Even after we tripled emissions, the model still predicted too little formaldehyde and organic acids, suggesting it underestimated how much of each formed in the smoke.",
+        "2018 年我们观测到的大型野火，三套排放清单都没有漏掉，却都低估了排放量。拿 GFAS 清单来说，扣除背景浓度后，飞机测到的一氧化碳和几种有机气体的浓度增幅约为 GEOS-Chem 模拟值的 3 至 7 倍。即使把野火排放量调到三倍，模型算出的甲醛和有机酸浓度仍然偏低。这些物质在烟雾中也会生成，模型很可能少算了这一部分。"
       ],
       "doi": "10.5194/acp-23-5969-2023",
       "journal": "Atmospheric Chemistry and Physics",
@@ -68,12 +68,16 @@
       "paperTitleZh": "美国上空新鲜生物质燃烧烟羽中的臭氧光化学",
       "citeAs": "Jin et al.",
       "title": [
-        "Chemical age helps explain why ozone forms faster in some plumes",
-        "化学年龄有助于解释臭氧生成快慢的差异"
+        "Why ozone forms faster in some smoke plumes",
+        "为什么有的烟羽里臭氧生成得更快？"
       ],
       "finding": [
-        "Across five smoke plumes tracked by aircraft, net ozone production rates varied fourfold during the first five hours. Accounting for differences in chemical age, a measure of exposure to hydroxyl radicals (OH), reduced this variation to about twofold. Our simulations suggest that during the first two hours, smoke at the plume center experienced three to four times the OH exposure of typical ambient air over the same period.",
-        "我们用科研飞机追踪了五股烟羽。离开火场后的头五个小时里，臭氧净生成速率最快的约为最慢的四倍。如果用烟羽沿途累积的羟基自由基（OH）暴露量来衡量化学年龄，这一差距就缩小到约两倍。模型估算表明，在最初两小时内，烟羽中心一小时累积的 OH 暴露量，相当于普通空气中的三到四小时。"
+        "Across five plumes we tracked by aircraft, net ozone production rates varied fourfold in the first five hours. Comparing plumes by chemical age narrowed that gap to about twofold. This clock tracks exposure to hydroxyl radicals (OH). In our simulations, it ran three to four times faster at the plume center than in ordinary air during the first two hours.",
+        "我们用科研飞机追踪了五股烟羽。离开火场后的头五个小时里，臭氧净生成速率最快的约为最慢的四倍。按化学年龄来比较，最快的约为最慢的两倍。这只“化学钟”记录的是烟雾一路上接触了多少羟基自由基（OH）。据模型估算，在头两个小时里，烟羽中心的化学钟走得特别快，一小时就抵得上普通空气中的三四个小时。"
+      ],
+      "additionalFinding": [
+        "In our tests, which volatile organic compounds (VOCs) we included mattered more than how detailed the chemistry was. Missing wildfire VOCs remain a major limitation of smoke models. Leaving out these gases led to too much OH and, in some plumes, too little ozone.",
+        "我们发现，模型里包含哪些挥发性有机物（VOCs），比化学反应描述得多细更重要。目前模拟野火烟雾的一大局限是，模型往往会漏掉一些关键的 VOCs。漏掉这些气体后，模型算出的 OH 浓度偏高，有些烟羽里的臭氧浓度却偏低。"
       ],
       "doi": "10.1126/sciadv.ads2157",
       "journal": "Science Advances",
@@ -86,16 +90,16 @@
       "paperTitleZh": "美国西部一座城市观测到的老化野火烟雾：排放特征、化学过程与健康影响",
       "citeAs": "Jin et al.",
       "title": [
-        "Air quality models missed the ozone response to heavy smoke",
-        "空气质量模型未能捕捉浓烟中的臭氧变化"
+        "What wildfire smoke reveals days after leaving the fire",
+        "飘了几天的烟能告诉我们什么？"
       ],
       "finding": [
-        "In a western U.S. city affected by days-old wildfire smoke, ozone increased with fine particle concentrations under light smoke but leveled off or declined under heavier smoke. Both GEOS-Chem and AIRPACT missed this pattern.",
-        "野火烟雾抵达美国西部一座城市时，部分烟雾已飘了好几天。烟较淡时，细颗粒物浓度越高，臭氧浓度往往也越高。烟更浓时，臭氧浓度却趋于平稳，甚至有所下降。GEOS-Chem 和 AIRPACT 都没能模拟出这一变化。"
+        "The smoke had traveled for days before it reached a town in the western U.S. Using ground measurements and a chemical clock, we could still estimate how much benzene and toluene the fires had emitted relative to carbon monoxide. As smoke thickened, ozone first rose and then leveled off or fell. Both GEOS-Chem and AIRPACT missed that shift.",
+        "烟飘了几天才到达美国西部的一座小城。借助地面观测和“化学钟”，我们仍能估算出野火每排放一定量的一氧化碳，会同时排出多少苯和甲苯。随着烟雾变浓，臭氧浓度先是升高，随后趋于平稳，甚至下降。GEOS-Chem 和 AIRPACT 都没能模拟出这个转折。"
       ],
       "additionalFinding": [
-        "In our upper-bound assessment assuming similar smoke seasons over 70 years, fine particles accounted for about 90% of the estimated excess lifetime cancer risk. Hazardous gases accounted for nearly 90% of the chronic noncancer hazard index based on annual average exposure.",
-        "假设连续 70 年都经历类似的烟季，按我们的上限估算，细颗粒物贡献了约九成的额外终生患癌风险。按全年平均暴露水平计算，有害气体占慢性非致癌危害指数的近九成。"
+        "In our upper-bound assessment, we assumed a similar smoke season every year for 70 years. Fine particles accounted for about 90% of the estimated excess cancer risk. Hazardous gases accounted for nearly 90% of the chronic noncancer hazard index based on annual average exposure.",
+        "假设连续 70 年都遇上类似的烟季，按上限估算，烟雾带来的额外终生患癌风险约有九成来自细颗粒物。按全年平均暴露水平估算，有害气体占慢性非致癌危害指数的近九成。"
       ],
       "doi": "10.5194/acp-26-11047-2026",
       "journal": "Atmospheric Chemistry and Physics",

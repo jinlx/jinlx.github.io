@@ -6,10 +6,10 @@ lang: zh-CN
 permalink: /zh/research/
 classes: research-page
 excerpt: "金理旭研究野火排放、烟雾化学及下风向居民接触到的空气污染物。"
-last_modified_at: "2026-12-16"
+last_modified_at: "2026-12-19"
 ---
 
-<p class="page__updated">更新于 2026 年 12 月 16 日</p>
+<p class="page__updated">更新于 2026 年 12 月 19 日</p>
 
 <h2 id="from-plumes-to-people">从火场到下风向的城镇</h2>
 <p>我们在不同烟羽中观察到的化学变化，能在多大程度上解释区域性的臭氧和细颗粒物污染？</p>
@@ -18,7 +18,7 @@ last_modified_at: "2026-12-16"
 {% include field-research-figure.html %}
 
 <h2 id="emissions">野火排放</h2>
-<p>一个地区排放的挥发性有机物（VOCs）中，有多少来自野火？我把 GEOS-Chem 的模拟结果与 WE-CAN 和 FIREX-AQ 的机载观测数据及地面监测数据作比较，找出排放清单遗漏或低估的气体。我还研究这些气体有多少是野火直接排放的，又有多少是在烟雾输送途中生成的。</p>
+<p>能从几百公里外的地面观测反推野火排放吗？我用“化学钟”估算烟雾沿途的氧化程度，进而推算几种有机气体相对于一氧化碳的排放比，再与 WE-CAN 和 FIREX-AQ 科研飞机在火场附近的观测结果对照。我还用 GEOS-Chem 检验排放清单漏掉或低估了哪些挥发性有机物（VOCs），并估算野火在区域 VOCs 排放中所占的比重。</p>
 
 <p class="research-citations"><strong>相关论文：</strong> <span class="research-citation" lang="en"><a href="https://doi.org/10.5194/acp-23-5969-2023" aria-describedby="research-paper-1">Jin et al., 2023, <em>ACP</em></a><span role="tooltip" id="research-paper-1">Constraining emissions of volatile organic compounds from western US wildfires with WE-CAN and FIREX-AQ airborne observations</span></span> <span aria-hidden="true">·</span> <span class="research-citation" lang="en"><a href="https://doi.org/10.5194/acp-26-11047-2026" aria-describedby="research-paper-2">Jin et al., 2026, <em>ACP</em></a><span role="tooltip" id="research-paper-2">Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city</span></span></p>
 
@@ -28,7 +28,7 @@ last_modified_at: "2026-12-16"
 <p class="research-citations"><strong>相关论文：</strong> <span class="research-citation" lang="en"><a href="https://doi.org/10.1126/sciadv.ads2157" aria-describedby="research-paper-3">Jin et al., 2026, <em>Sci. Adv.</em></a><span role="tooltip" id="research-paper-3">Ozone photochemistry in fresh biomass burning smoke over the United States</span></span> <span aria-hidden="true">·</span> <span class="research-citation" lang="en"><a href="https://doi.org/10.5194/acp-26-11047-2026" aria-describedby="research-paper-4">Jin et al., 2026, <em>ACP</em></a><span role="tooltip" id="research-paper-4">Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city</span></span></p>
 
 <h2 id="furanoid-chemistry">大气化学机制开发</h2>
-<p>为了降低大规模模拟的计算成本，大气模型通常会简化数千种有机物的化学反应。我研究哪些简化对大气氧化能力、臭氧和细颗粒物的模拟结果影响最大。目前，我重点研究野火排放的呋喃类化合物。这类有机物反应活性高，氧化产物还能继续参与反应。我想弄清楚，这一系列氧化反应对乙二醛和二次有机气溶胶的生成有多大贡献。</p>
+<p>要模拟烟雾中的化学反应，哪些气体不能省略？有些有机气体很容易和 OH 反应。模型漏掉了它们，算出的 OH 浓度就可能偏高，其他气体也会消耗得过快。我研究这类偏差会怎样影响臭氧和细颗粒物的模拟结果。目前，我尤其关注野火排放的呋喃类化合物，研究它们经过一连串氧化反应后，会生成多少乙二醛和二次有机气溶胶。</p>
 
 <p class="research-citations"><strong>相关论文：</strong> <span class="research-citation" lang="en"><a href="https://doi.org/10.1126/sciadv.ads2157" aria-describedby="research-paper-5">Jin et al., 2026, <em>Sci. Adv.</em></a><span role="tooltip" id="research-paper-5">Ozone photochemistry in fresh biomass burning smoke over the United States</span></span> <span aria-hidden="true">·</span> <span class="research-citation" lang="en"><a href="https://doi.org/10.1039/D2EA00063F" aria-describedby="research-paper-6">Permar et al., 2023, <em>Environ. Sci.: Atmos.</em></a><span role="tooltip" id="research-paper-6">Atmospheric OH reactivity in the western United States determined from comprehensive gas-phase measurements during WE-CAN</span></span></p>
 

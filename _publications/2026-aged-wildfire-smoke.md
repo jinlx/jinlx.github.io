@@ -10,7 +10,7 @@ quiz_links:
     label: "How do the health risks from particles and gases differ?"
 description: "Hourly ground measurements in Missoula show how multi-day wildfire smoke changed chemically, how ozone varied during the event, and where GEOS-Chem underestimated pollutants and screening-level risk estimates."
 publication_date: "2026-08-07"
-last_modified_at: "2026-09-11"
+last_modified_at: "2026-12-19"
 authors:
   - name: "Lixu Jin"
     citation_name: "Jin, Lixu"
@@ -68,7 +68,7 @@ abstract: >-
 citation: "Jin, L., Tan, L., Ketcherside, D. T., Selimovic, V., Nauman, K., Yokelson, R. J., and Hu, L. (2026). Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city. Atmospheric Chemistry and Physics, 26, 11047–11066. https://doi.org/10.5194/acp-26-11047-2026"
 ---
 
-Wildfire smoke drifted into Missoula, Montana, three times in September 2020. Much of it had traveled for days, though nearby fires may also have contributed. What was still in the smoke by the time people breathed it?
+In September 2020, smoke from California and the Pacific Northwest reached Missoula, Montana, in three waves. Much of it had traveled for days. Nearby fires may also have contributed. Could measurements in the city still tell us what the distant fires had emitted?
 
 Large field campaigns have given us detailed measurements near fires and from research aircraft. We have fewer measurements of that kind at ground level days later. In Missoula, we compared hourly averages for 75 organic gases with local measurements of fine particles and other pollutants.
 
@@ -79,10 +79,16 @@ During the three smoke events, fine particle concentrations (PM₂.₅) averaged
 ## What reached people on the ground?
 
 <ul class="publication-highlights">
-  <li><strong>Ground measurements showed how the smoke had changed along the way.</strong> We compared how much each gas rose above its background level. As the smoke aged, we measured less benzene and toluene for the same increase in carbon monoxide (CO). The pattern was less clear for several oxygenated gases. Toluene reacts with hydroxyl radicals (OH), so its decline helped us estimate how much OH the smoke encountered. GEOS-Chem’s estimate of OH exposure was about twice as high.</li>
-  <li><strong>More smoke particles did not always mean more ozone.</strong> On days with light smoke, higher particle levels generally went with higher ozone levels. On days with heavy smoke, ozone leveled off or fell. GEOS-Chem and AIRPACT both predicted that ozone would keep rising.</li>
-  <li><strong>Getting the smoke timing right was not enough.</strong> GEOS-Chem reproduced the timing of the first two smoke events but underestimated many ground-level pollutants and the resulting screening-level risk estimates.</li>
+  <li><strong>Two gases gave us a chemical clock.</strong> Toluene reacts with hydroxyl radicals (OH) faster than benzene does. We used the drop in the ratio of toluene to benzene to estimate how much OH the smoke had encountered.</li>
+  <li><strong>The smoke still told us what the fires emitted.</strong> For the main smoke event, we estimated how much benzene and toluene the fires had released per unit of carbon monoxide (CO). Both emission ratios agreed within about 20% with earlier measurements from aircraft near fires. The clock assumes a starting ratio of toluene to benzene, so the comparison is not entirely independent. The method was less reliable for gases that react quickly or form as smoke travels.</li>
+  <li><strong>Ozone stopped rising as smoke thickened.</strong> In light smoke, ozone generally rose as fine particle levels increased. In heavier smoke, ozone leveled off or fell. Both GEOS-Chem and AIRPACT missed that shift.</li>
 </ul>
+
+## Why did the model predict too little of some gases?
+
+GEOS-Chem got the timing of the first two events right. But it underestimated how much of many gases the fires released and removed some of them too quickly. The model estimated about **twice the OH exposure** we inferred from ground measurements.
+
+When we tripled fire emissions in a test, the model’s estimate was still high, but only by about 30%. The model likely left out some gases that consume OH, including compounds called furanoids. The model also underestimated several pollutants that people breathed on the ground, including formaldehyde. Using the model instead of measurements led to lower estimates of health risks.
 
 ## Which pollutants contributed most to long-term health risks?
 
