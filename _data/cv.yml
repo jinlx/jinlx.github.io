@@ -1,6 +1,6 @@
 name: "Lixu Jin"
-updated: "2026-12-01"
-updated_display: "December 1, 2026"
+updated: "2026-12-21"
+updated_display: "December 21, 2026"
 pdf_url: "/files/CV_Lixu.pdf"
 
 contact:
@@ -179,6 +179,10 @@ grants:
     collaborator: "Xiaomeng Jin (PI)"
 
 professional_activity:
+  - label: "Associate Editor"
+    details: "Air Quality, Atmosphere & Health"
+    start_year: 2027
+    url: "https://link.springer.com/journal/11869/editorial-board"
   - label: "Convener"
     details: "Impacts of Wildfires on Atmospheric Chemistry: From Surface to Stratosphere, 29th Conference on Atmospheric Chemistry, 107th AMS Annual Meeting, Denver, CO, January 2027."
   - label: "Ad hoc reviewer"
