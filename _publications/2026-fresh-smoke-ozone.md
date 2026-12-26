@@ -1,14 +1,14 @@
 ---
 title: "Ozone photochemistry in fresh biomass burning smoke over the United States"
 display_title: "Wildfire Smoke Chemistry Runs in Fast-Forward"
-summary_intro: "A chemical clock helped explain why ozone formed faster in some smoke plumes than in others."
+summary_intro: "Two clouds of smoke have been in the air for an hour. Are they the same age? A chemist might say no."
 related_title: "Rapid chemistry in fresh smoke"
 quiz_links:
   - id: age
     label: "How fast do gases react in wildfire smoke?"
-description: "Aircraft observations show unusually rapid oxidation in fresh wildfire smoke and how incomplete VOC representation limits modeled OH, ozone, and organic nitrate chemistry."
+description: "A chemical clock helped explain why some plumes produced ozone faster than others. Including more of the gases that fires release improved the model’s predictions."
 publication_date: "2026-02-06"
-last_modified_at: "2026-12-19"
+last_modified_at: "2026-12-25"
 authors:
   - name: "Lixu Jin"
     citation_name: "Jin, Lixu"
@@ -74,8 +74,8 @@ media:
 key_figure: "/images/publications/2026-fresh-smoke-ozone/key-figure.jpg"
 key_figure_width: 729
 key_figure_height: 326
-key_figure_alt: "Plots showing high hydroxyl radical concentrations early in five wildfire plumes and chemical age advancing faster than physical travel time."
-key_figure_caption: "Chemistry ran fastest early in these five selected daytime plumes: inferred OH levels peaked in the first 1–2 hours, and chemical age advanced faster than travel time. Figure 1 from Jin et al. (2026), CC BY 4.0."
+key_figure_alt: "In five smoke plumes, estimated OH concentrations peak early. In the first two hours, the modeled chemical age advances faster than the time since the smoke left the fire."
+key_figure_caption: "The dashed line on the right shows where the two clocks would agree. Points above it mean that the smoke encountered more OH than it would have in ordinary air over the same time. The left panel shows how high OH levels rose early on. Figure 1 from Jin et al. (2026), CC BY 4.0."
 license_url: "https://creativecommons.org/licenses/by/4.0/"
 keywords:
   - "fresh wildfire smoke"
@@ -90,28 +90,37 @@ abstract: >-
 citation: "Jin, L., Coggon, M. M., Permar, W., Juncosa Calahorrano, J. F., Palm, B. B., Gkatzelis, G. I., Robinson, M. A., Bourgeois, I., Hall, S. R., Peischl, J., Ullmann, K., Thornton, J. A., Warneke, C., Flocke, F., Fischer, E. V., Yokelson, R. J., and Hu, L. (2026). Ozone photochemistry in fresh biomass burning smoke over the United States. Science Advances, 12(6), eads2157. https://doi.org/10.1126/sciadv.ads2157"
 ---
 
-An hour after leaving the fire, some smoke plumes had already produced much more ozone than others. Why?
+A research plane crosses a ribbon of smoke near a fire, turns downwind and crosses it again. Each time, the crew samples smoke that has had a little longer to react in the sun.
 
-We compared five daytime plumes sampled during three U.S. aircraft campaigns. Research planes crossed each plume near the fire and again farther downwind. Those measurements let us follow the chemistry at the center of each plume for up to five hours.
+We used flights like these from three U.S. field campaigns to follow five plumes in daylight for up to five hours. As gases in the smoke reacted, they produced ozone. **Ozone formed about four times as fast in one plume as in another.** Why such a big difference?
 
-Hydroxyl radicals (OH) react quickly with many gases in smoke. We used aircraft measurements and a chemical model to estimate how much OH the smoke encountered along the way. Its **chemical age** tells us how long it would take to accumulate the same OH exposure in ordinary air.
 
-Our simulations suggest that the chemical clock ran fastest in the first two hours. At the center of the plumes, one hour of OH exposure was equivalent to about three to four hours in ordinary air.
+<h2 id="topic-chemical-age"><span id="why-did-ozone-form-faster-in-some-plumes">What does a chemical clock measure?</span></h2>
+
+Many gases in smoke react with a short-lived molecule called the hydroxyl radical, or OH. The more OH a plume encounters, the more its gases can change in a single hour.
+
+We used aircraft measurements and a model to estimate how much OH the smoke encountered along the way. Then we asked: how long would it take to encounter that much OH in ordinary air? That’s the smoke’s **chemical age**.
+
+Our model showed that the clock ran fastest in the first two hours. At the center of these plumes, **one hour could count as three or four** on the chemical clock.
 
 {% include publication-figure.html %}
 
-<h2 id="topic-chemical-age"><span id="why-did-ozone-form-faster-in-some-plumes">Why did ozone form faster in some plumes?</span></h2>
+<p id="four-findings">We compared the five plumes again, this time asking how much ozone formed per hour on the chemical clock. The fastest rate was now <strong>about twice the slowest</strong>. Chemical age also helped explain how quickly organic gases were used up and how much of another pollutant, called PAN, formed.</p>
 
-<ul class="publication-highlights">
-  <li><strong>Sunlight gave the chemistry an early boost.</strong> When sunlight breaks down HONO, it releases OH. We estimated that this reaction produced most of the new radicals in the first hour. Later, oxygenated organic gases and ozone became more important sources.</li>
-  <li id="four-findings"><strong>The chemical clock helped explain the difference.</strong> Over the first five hours, the fastest net ozone production rate was about four times the slowest. Comparing the plumes by chemical age narrowed that difference to about twofold. Chemical age also helped explain how quickly volatile organic compounds (VOCs) disappeared and how much peroxyacetyl nitrate (PAN) formed.</li>
-  <li id="topic-ozone-sensitivity"><strong>What limited ozone production changed as the smoke aged.</strong> In at least two of the five plumes, conditions shifted from VOC-limited or transitional toward NOₓ-limited. In other words, the supply of nitrogen oxides (NOₓ) became more limiting than the supply of reactive organic gases. Researchers often use the ratio of formaldehyde to nitrogen dioxide (FNR) to identify these conditions in urban air. But the common threshold of 1 missed this early shift in the sampled smoke.</li>
-</ul>
+<h2 id="topic-ozone-sensitivity">What does smoke need to make more ozone?</h2>
+
+Sunlight breaks apart a gas called HONO and releases OH. That can set off a chain of reactions that produces ozone. We estimate that in the first hour, HONO supplied most of the new radicals, the molecules that get these reactions going.
+
+Two ingredients matter for ozone formation: organic gases and nitrogen oxides. In at least two plumes, more reactive organic gases could have boosted ozone production near the fire. Within two hours, nitrogen oxides had become the main ingredient in short supply.
+
+In cities, researchers often compare formaldehyde and nitrogen dioxide levels to tell which ingredient limits ozone formation. Applying the usual urban cutoff to our smoke would have missed the switch.
 
 <h2 id="topic-model-gases"><span id="which-gases-belong-in-a-smoke-model">Which gases belong in a smoke model?</span></h2>
 
-We tested two ways to improve our simulations. One was to describe the chemical reactions in more detail. The other was to include more of the organic gases that fires emit. **Which gases we included made the bigger difference.**
+We tried two ways to improve the models: describe the reactions in more detail or include more of the organic gases that fires release. **Which gases we included mattered more.**
 
-Some of those gases, including acrolein and several furanoids, react quickly with OH. Their reactions also help produce ozone and organic nitrates. With fewer than 40 VOCs, the models predicted OH concentrations up to about **50% higher** than we inferred from aircraft measurements. In two plumes where the supply of VOCs limited ozone formation, the models predicted **20%–30% too little ozone**.
+Some gases, such as acrolein and a family called furanoids, react quickly with OH. Leave them out and the model can have too much OH left over while producing too little ozone.
 
-With about 90 VOCs, predictions of OH, ozone and most organic nitrates came closer to the aircraft data. The model still predicted about 60% too much PAN in one of the four plumes where we measured it. It may have missed some reactions that remove nitrogen oxides.
+Models with fewer than 40 volatile organic compounds (VOCs) predicted up to 50% more OH than we inferred from the aircraft data. In two plumes where organic gases were in short supply, they predicted 20% to 30% less ozone than the aircraft measured.
+
+With about 90 VOCs, the model did better for OH, ozone and most organic nitrates. It still predicted about 60% too much PAN in one of the four plumes where we could check it.

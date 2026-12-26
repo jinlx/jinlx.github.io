@@ -11,7 +11,7 @@ layout: field
     {% if page.last_modified_at %}<meta itemprop="dateModified" content="{{ page.last_modified_at | date: '%F' }}">{% endif %}
     <div class="page__inner-wrap">
       <header>
-        <h1 class="page__title" itemprop="headline">{{ heading | escape_once | replace: '野火烟雾飘了几天后', '野火烟雾飘了几天后<wbr>' | replace: '新鲜野火烟雾按下了', '新鲜野火烟雾按下了<wbr>' | replace: '野火排出的气体', '野火排出的气体<wbr>' }}</h1>
+        <h1 class="page__title" itemprop="headline">{{ heading | escape_once | replace: '几百公里外的野火', '几百公里外的野火<wbr>' | replace: '野火烟雾里的', '野火烟雾里的<wbr>' | replace: '为什么我们低估了', '为什么我们低估了<wbr>' }}</h1>
         {% if page.collection == 'publications' %}
         <p class="page__date"><strong>Published:</strong> <time datetime="{{ page.publication_date | date: '%F' }}">{{ page.publication_date | date: '%B %-d, %Y' }}</time></p>
         {% endif %}

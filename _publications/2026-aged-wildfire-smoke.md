@@ -1,16 +1,16 @@
 ---
 title: "Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city"
-display_title: "What Happens to Wildfire Smoke After Days in the Air?"
-summary_intro: "By the time the smoke reached Missoula, its chemistry had changed but pollution levels were still high."
-related_title: "What aged smoke brings to a city"
+display_title: "What Are We Breathing Hundreds of Miles From a Wildfire?"
+summary_intro: "By the time wildfire smoke reached a town in Montana, much of it had traveled for days. Along the way, chemical reactions had used up some gases and produced others."
+related_title: "What reaches people far from a fire"
 quiz_links:
   - id: transport
     label: "Did smokier days always mean more ozone?"
   - id: health
     label: "How do the health risks from particles and gases differ?"
-description: "Hourly ground measurements in Missoula show how multi-day wildfire smoke changed chemically, how ozone varied during the event, and where GEOS-Chem underestimated pollutants and screening-level risk estimates."
+description: "Ground measurements in Montana showed what remained in wildfire smoke after days in the air and why a model could get the timing right but miss how much pollution people breathed."
 publication_date: "2026-08-07"
-last_modified_at: "2026-12-19"
+last_modified_at: "2026-12-25"
 authors:
   - name: "Lixu Jin"
     citation_name: "Jin, Lixu"
@@ -52,8 +52,8 @@ summary_slug: "2026-aged-wildfire-smoke"
 key_figure: "/images/publications/2026-aged-wildfire-smoke/key-figure.png"
 key_figure_width: 600
 key_figure_height: 518
-key_figure_alt: "Conceptual summary showing multi-day wildfire smoke reaching people, particle- and gas-related screening risks, and the GEOS-Chem model comparison."
-key_figure_caption: "Multi-day-old smoke brought both particles and hazardous gases to Missoula, and the model underestimated many of them. This overview connects the ground observations, screening-level risk estimates, and GEOS-Chem comparison. Jin et al. (2026), CC BY 4.0."
+key_figure_alt: "Smoke reaching a community. Fine particles accounted for most of the estimated excess cancer risk. Gases accounted for most of the hazard index for other long-term effects."
+key_figure_caption: "Orange shows the share from particles and blue the share from gases. The estimate of 100 extra cancer cases per million people assumes repeated smoke seasons. A hazard index (HI) of 3 does not mean anyone was three times as likely to get sick. Jin et al. (2026), CC BY 4.0."
 license_url: "https://creativecommons.org/licenses/by/4.0/"
 keywords:
   - "aged wildfire smoke"
@@ -68,32 +68,40 @@ abstract: >-
 citation: "Jin, L., Tan, L., Ketcherside, D. T., Selimovic, V., Nauman, K., Yokelson, R. J., and Hu, L. (2026). Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city. Atmospheric Chemistry and Physics, 26, 11047–11066. https://doi.org/10.5194/acp-26-11047-2026"
 ---
 
-In September 2020, smoke from California and the Pacific Northwest reached Missoula, Montana, in three waves. Much of it had traveled for days. Nearby fires may also have contributed. Could measurements in the city still tell us what the distant fires had emitted?
+On September 8, 2020, winds swept smoke from Oregon and California west over the Pacific. Then the wind turned. The smoke drifted back inland, mixing with smoke from other fires. By September 11, satellites could see a long ribbon of smoke stretching into western Montana.
 
-Large field campaigns have given us detailed measurements near fires and from research aircraft. We have fewer measurements of that kind at ground level days later. In Missoula, we compared hourly averages for 75 organic gases with local measurements of fine particles and other pollutants.
+That was the heaviest of three waves of smoke to reach Missoula that month. Nearby fires may have added to the mix. During smoky hours, fine particles (PM₂.₅) averaged 43&nbsp;ug/m3, **about seven times the usual local level**. The highest hourly reading was 120&nbsp;ug/m3.
 
-During the three smoke events, fine particle concentrations (PM₂.₅) averaged 43&nbsp;ug/m3, about seven times the local background. The highest hourly average was 120&nbsp;ug/m3.
+What else were people breathing? We examined hourly measurements of 75 organic gases in the city.
+
+<h2 id="topic-emission-ratios"><span id="what-reached-people-on-the-ground">Could we still tell what the fires had released?</span></h2>
+
+As smoke spreads out, gas concentrations fall. But gases can also disappear in chemical reactions. How could we tell the difference?
+
+We tracked two gases that fires release together: benzene and toluene. Both react with a molecule called OH, but toluene reacts faster. As smoke encounters more OH, less toluene remains relative to benzene. We used that changing ratio as a **chemical clock**.
+
+For the heaviest wave of smoke, we worked backward to estimate how much benzene and toluene the fires had released for every unit of carbon monoxide. Both estimates came within about 20% of earlier aircraft measurements near fires.
+
+There’s a catch. To set the clock, we had to assume a starting ratio of toluene to benzene. So this wasn’t a fully independent check. The method also works less well for gases that react quickly or keep forming as smoke travels.
+
+<h2 id="topic-ozone">Did thicker smoke mean more ozone?</h2>
+
+In light smoke, ground-level ozone generally rose as fine particle levels increased. In heavier smoke, **ozone leveled off or fell**, as earlier studies have also found. Two air quality models, GEOS-Chem and AIRPACT, both predicted that ozone would keep rising.
+
+<h2 id="topic-model-test"><span id="why-did-the-model-predict-too-little-of-some-gases">Could we improve the model by changing the emissions?</span></h2>
+
+GEOS-Chem got the timing of the first two waves right but predicted too little pollution. It underestimated the amount of gas coming from the fires and removed some gases too quickly. In the model, the smoke encountered about twice as much OH as we inferred from ground measurements.
+
+We tried tripling the fire emissions in GEOS-Chem. The predictions for several gases improved, and the model’s estimate of OH exposure was now about 30% too high. It still underestimated formaldehyde and several other gases.
+
+Fine particle predictions went the other way, from **30% too low to 80% too high**. Increasing emissions alone couldn’t get both the gases and the particles right.
+
+<h2 id="topic-health"><span id="which-pollutants-contributed-most-to-long-term-health-risks">What would we miss if we only tracked particles?</span></h2>
+
+Imagine living through a smoke season like this one every year for 70 years. We used that scenario to estimate an upper limit on the extra lifetime cancer risk from smoke. Fine particles accounted for **about 90% of that estimate**.
+
+For long-term effects other than cancer, we compared annual average exposure with health benchmarks. Hazardous gases, especially acrolein and formaldehyde, accounted for **nearly 90% of the resulting hazard index**.
 
 {% include publication-figure.html %}
 
-<h2 id="topic-emission-ratios"><span id="what-reached-people-on-the-ground">What reached people on the ground?</span></h2>
-
-<ul class="publication-highlights">
-  <li><strong>Two gases gave us a chemical clock.</strong> Toluene reacts with hydroxyl radicals (OH) faster than benzene does. We used the drop in the ratio of toluene to benzene to estimate how much OH the smoke had encountered.</li>
-  <li><strong>The smoke still told us what the fires emitted.</strong> For the main smoke event, we estimated how much benzene and toluene the fires had released per unit of carbon monoxide (CO). Both emission ratios agreed within about 20% with earlier measurements from aircraft near fires. The clock assumes a starting ratio of toluene to benzene, so the comparison is not entirely independent. The method was less reliable for gases that react quickly or form as smoke travels.</li>
-  <li id="topic-ozone"><strong>Ozone stopped rising as smoke thickened.</strong> In light smoke, ozone generally rose as fine particle levels increased. In heavier smoke, ozone leveled off or fell. Both GEOS-Chem and AIRPACT missed that shift.</li>
-</ul>
-
-<h2 id="four-findings"><span id="why-did-the-model-predict-too-little-of-some-gases">Why did the model predict too little of some gases?</span></h2>
-
-GEOS-Chem got the timing of the first two events right. But it underestimated how much of many gases the fires released and removed some of them too quickly. The model estimated about **twice the OH exposure** we inferred from ground measurements.
-
-When we tripled fire emissions in a test, the model’s estimate of OH exposure was still high, but only by about 30%. The model likely left out some gases that consume OH, including compounds called furanoids. Even with higher emissions, it still predicted too little formaldehyde at ground level.
-
-<h2 id="topic-health"><span id="which-pollutants-contributed-most-to-long-term-health-risks">Which pollutants contributed most to long-term health risks?</span></h2>
-
-To estimate an upper bound on lifetime cancer risk, we assumed a smoke season like 2020’s every year for 70 years. Fine particles (PM₂.₅) accounted for about **90% of the estimated excess cancer risk**.
-
-For chronic noncancer hazards, we used average exposure over a year. Hazardous gases, especially acrolein and formaldehyde, accounted for **nearly 90% of the hazard index**.
-
-We repeated the calculation using pollutant concentrations from the baseline GEOS-Chem simulation instead of ground measurements. The estimated excess lifetime cancer risk was about 40% lower. The chronic noncancer hazard index was only about one-tenth as high. These estimates don’t tell us how many people got sick.
+<p id="four-findings">What if we had relied on the original model instead of ground measurements? The estimated extra cancer risk would have been about 40% lower, and the hazard index only one-tenth as high. These estimates draw on one season in one city. They don’t tell us how many people got sick.</p>
