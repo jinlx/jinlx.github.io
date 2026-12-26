@@ -8,7 +8,7 @@ quiz_links:
     label: "How fast do gases react in wildfire smoke?"
 description: "A chemical clock helped explain why some plumes produced ozone faster than others. Including more of the gases that fires release improved the model’s predictions."
 publication_date: "2026-02-06"
-last_modified_at: "2026-12-25"
+last_modified_at: "2026-12-26"
 authors:
   - name: "Lixu Jin"
     citation_name: "Jin, Lixu"
@@ -90,9 +90,11 @@ abstract: >-
 citation: "Jin, L., Coggon, M. M., Permar, W., Juncosa Calahorrano, J. F., Palm, B. B., Gkatzelis, G. I., Robinson, M. A., Bourgeois, I., Hall, S. R., Peischl, J., Ullmann, K., Thornton, J. A., Warneke, C., Flocke, F., Fischer, E. V., Yokelson, R. J., and Hu, L. (2026). Ozone photochemistry in fresh biomass burning smoke over the United States. Science Advances, 12(6), eads2157. https://doi.org/10.1126/sciadv.ads2157"
 ---
 
-A research plane crosses a ribbon of smoke near a fire, turns downwind and crosses it again. Each time, the crew samples smoke that has had a little longer to react in the sun.
+Flying through the same smoke plume several times doesn’t guarantee that we’re sampling the same air. To see how the smoke changes, the crew flies farther downwind with each pass, trying to sample the same air as it drifts away from the fire.
 
-We used flights like these from three U.S. field campaigns to follow five plumes in daylight for up to five hours. As gases in the smoke reacted, they produced ozone. **Ozone formed about four times as fast in one plume as in another.** Why such a big difference?
+Observations like these are rare. Across three U.S. aircraft campaigns, we identified five plumes that we could follow this way in daylight for up to five hours.
+
+As gases in the smoke reacted in sunlight, they produced ozone. **Ozone formed about four times as fast in one plume as in another.** Why such a big difference?
 
 
 <h2 id="topic-chemical-age"><span id="why-did-ozone-form-faster-in-some-plumes">What does a chemical clock measure?</span></h2>
