@@ -62,8 +62,9 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 : research_theme.jpg # Open Graph/Twitter default site image
-og_image_alt             : "From plumes to people: observations and atmospheric models connecting wildfire emissions with community exposure."
+og_image                 : wildfire-landscape.jpg # Open Graph/Twitter default site image
+og_image_alt             : "A research plane flies through wildfire smoke drifting across the mountains toward a riverside town. A satellite passes overhead."
+og_image_alt_zh          : "野火烟雾越过群山，飘向河边的小镇。科研飞机穿过烟羽，卫星从上空飞过。"
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:

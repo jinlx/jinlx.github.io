@@ -31,6 +31,10 @@
 {% endif %}
 {% assign seo_key_figure = page.key_figure | default: seo_publication.key_figure %}
 {% assign seo_key_figure_alt = page.key_figure_alt | default: seo_publication.key_figure_alt %}
+{% assign seo_default_image_alt = site.og_image_alt %}
+{% if page.lang == "zh-CN" or page.collection == "publications_zh" %}
+  {% assign seo_default_image_alt = site.og_image_alt_zh | default: site.og_image_alt %}
+{% endif %}
 
 {% if site.url %}
   {% assign canonical_url = page.url | replace: "index.html", "" | prepend: site.url %}
@@ -116,7 +120,7 @@
     <meta name="twitter:image" content="{% if page.header.overlay_image contains "://" %}{{ page.header.overlay_image }}{% else %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
   {% elsif site.og_image %}
     <meta name="twitter:image" content="{% if site.og_image contains "://" %}{{ site.og_image }}{% else %}{{ site.og_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
-    {% if site.og_image_alt %}<meta name="twitter:image:alt" content="{{ site.og_image_alt | escape_once }}">{% endif %}
+    {% if seo_default_image_alt %}<meta name="twitter:image:alt" content="{{ seo_default_image_alt | escape_once }}">{% endif %}
   {% endif %}
 
   {% if seo_author_twitter %}
@@ -143,7 +147,7 @@
   <meta property="og:image" content="{% if page.header.overlay_image contains "://" %}{{ page.header.overlay_image }}{% else %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
 {% elsif site.og_image %}
   <meta property="og:image" content="{% if site.og_image contains "://" %}{{ site.og_image }}{% else %}{{ site.og_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
-  {% if site.og_image_alt %}<meta property="og:image:alt" content="{{ site.og_image_alt | escape_once }}">{% endif %}
+  {% if seo_default_image_alt %}<meta property="og:image:alt" content="{{ seo_default_image_alt | escape_once }}">{% endif %}
 {% endif %}
 
 {% if page.date or page.collection == "publications" or page.collection == "publications_zh" %}
