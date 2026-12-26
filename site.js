@@ -27,14 +27,20 @@
   document.addEventListener("keydown",e=>{
     if(e.key!=="Escape")return;
     if($(".mast").classList.contains("open")){menu(false); $(".menu").focus();}
-    for(const item of document.querySelectorAll(".social a:is(:hover,:focus-visible),:is(.studyrow .meta,.research-citation):is(:hover,:focus-within)")){
+    for(const item of document.querySelectorAll(".social a:is(:hover,:focus-visible),:is(.studyrow .meta,.study-heading,.research-citation):is(:hover,:focus-within)")){
       item.classList.add("dismissed");
     }
   });
-  for(const item of document.querySelectorAll(".social a,.studyrow .meta,.research-citation")){
+  let activeFindingTip;
+  for(const item of document.querySelectorAll(".social a,.studyrow .meta,.study-heading,.research-citation")){
     const tip=item.querySelector('[role="tooltip"]');
     const link=tip?item.querySelector("a"):item;
     const prepare=()=>{
+      // The pointer can move to a headline while a journal link still has keyboard focus.
+      if(item.closest(".studyrow")){
+        activeFindingTip?.classList.add("dismissed");
+        activeFindingTip=item;
+      }
       item.classList.remove("dismissed");
       if(!tip)return;
       const rect=link.getBoundingClientRect();
