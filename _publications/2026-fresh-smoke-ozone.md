@@ -101,7 +101,9 @@ The smoke spread out as it traveled, so ozone concentrations alone couldn’t te
 
 Many gases in smoke react with a short-lived molecule called the hydroxyl radical, or OH. The more OH a plume encounters, the more its gases can change in a single hour.
 
-Some gases react with OH much faster than carbon monoxide does. On each pass through the smoke, we checked how much of each of these gases remained relative to carbon monoxide. The change from one pass to the next told us how much OH was present, on average, between passes. That’s how we tracked the rise and fall of OH at the plume center.
+Certain gases in smoke react with OH much faster than carbon monoxide does. On each pass, we checked how much of those gases remained relative to carbon monoxide. Comparing two consecutive passes let us estimate the average OH level between them.
+
+A single average for the whole flight would have hidden an important pattern. At the center of the plumes, OH levels were generally highest in the first hour or two. They then fell at different rates from one plume to another.
 
 We used a model to estimate how much OH the smoke encountered along the way. How long would it take to encounter that much OH in ordinary air? That’s the smoke’s **chemical age**.
 
@@ -109,11 +111,11 @@ Our model showed that the clock ran fastest in the first two hours. At the cente
 
 {% include publication-figure.html %}
 
-<p id="four-findings">How much ozone formed per hour on the chemical clock? This time the fastest rate was <strong>about twice the slowest</strong>. Chemical age also helped explain differences in how quickly organic gases were consumed and how fast another pollutant, PAN, formed.</p>
+<p id="four-findings">How much ozone formed per hour on the chemical clock? This time the fastest rate was <strong>about twice the slowest</strong>. After accounting for smoke dilution, chemical age explained about two-thirds of the variation in how much ozone formed. It also helped explain differences in how quickly organic gases were consumed and how fast another pollutant, PAN, formed.</p>
 
 <h2 id="topic-ozone-sensitivity">What does smoke need to make more ozone?</h2>
 
-Sunlight breaks apart a gas called HONO and releases OH. That can set off a chain of reactions that produces ozone. We estimate that in the first hour, HONO supplied most of the new radicals, the molecules that get these reactions going.
+Sunlight breaks apart a gas called HONO and releases OH. That can set off a chain of reactions that produces ozone. We estimate that in the first hour, HONO supplied most of the new radicals, the molecules that get these reactions going. Two to five hours after the smoke left the fire, about half the new radicals came from sunlight breaking down organic gases that contain oxygen.
 
 Two ingredients matter for making ozone: organic gases and nitrogen oxides. In at least two plumes, more reactive organic gases could have boosted ozone production near the fire. As the smoke drifted downwind, nitrogen oxides became the ingredient in short supply. That switch could happen in about two hours.
 
@@ -121,10 +123,12 @@ One way to spot the switch is to compare the concentrations of formaldehyde and 
 
 <h2 id="topic-model-gases"><span id="which-gases-belong-in-a-smoke-model">Which gases belong in a smoke model?</span></h2>
 
-We tried two ways to improve the models: describe the reactions in more detail or include more of the organic gases that fires release. **Which gases we included mattered more.**
+We tried two ways to improve the models: describe the reactions in more detail or include more of the gases that fires release. **For OH and ozone in these plumes, the choice of gases mattered more.**
 
-Take acrolein, 1,3-butadiene and a family of gases called furanoids. They react quickly with OH. Those reactions use up OH and help produce ozone.
+Some of the gases that fires release are especially reactive. These volatile organic compounds (VOCs) use up OH in reactions that can also help make ozone. When we used a shorter list of gases, the models underestimated the ability of VOCs to remove OH by nearly half. Acrolein, 1,3-butadiene and a family of gases called furanoids accounted for about three-quarters of that gap.
 
-What happened when models left out these and other volatile organic compounds (VOCs)? They predicted up to 50% more OH than we inferred from aircraft data. Yet in two plumes, the rise in ozone relative to carbon monoxide was 20% to 30% smaller than we measured.
+With these gases missing, the models predicted up to 50% more OH than we inferred from the aircraft data. Yet in the two plumes where ozone formation was most sensitive to VOCs, the rise in ozone relative to carbon monoxide was 20% to 30% smaller than we measured.
 
-With about 90 VOCs, the model did better for OH, ozone and most organic nitrates. It still predicted about 60% too much PAN in one of the four plumes where we could check it.
+When we included about 90 VOCs, the detailed model generally came closer to our estimates of OH and to the ozone increase we measured. In three plumes, it also came closer to the total amount of organic nitrates. But smaller molecules made up a larger share of that total in the model than in our measurements.
+
+PAN can carry reactive nitrogen far from a fire. In one of the four plumes with PAN measurements, even the detailed model overestimated the rise in PAN relative to carbon monoxide by about 50% to 60%.

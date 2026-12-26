@@ -33,11 +33,13 @@
 .publications-page li,.presentations-page li{font-size:1rem;line-height:1.55}
 .academic .publication-list li>a:first-of-type{font-weight:655}
 .academic .publication-list li>a:not(:first-of-type),.publication-media-inline a,.publication-record__media a,.publication-summary-inline__label{white-space:nowrap}
-.publication-secondary{font-size:.95rem;margin-top:.42rem;line-height:1.55;display:flex;flex-wrap:wrap;gap:.1rem 1.4rem}
+.publication-secondary{font-size:.95rem;margin-top:.42rem;line-height:1.55;display:flex;flex-wrap:wrap;gap:.1rem 1.4rem;overflow:clip;overflow-clip-margin:.35rem}
 .publication-summary-inline__label,.publication-media-inline__label{font-weight:690;color:var(--ink)}
 .publication-summary-inline__links{display:inline-flex;gap:.58rem}
-.publication-media-inline{position:relative}
-.publication-media-inline:before{content:"";position:absolute;left:-.72rem;top:.3em;height:1em;border-left:1px solid var(--soft);opacity:.62}
+.publication-materials{white-space:nowrap}
+.publication-secondary>span+span{position:relative}
+/* A divider sits in the gap. At the start of a wrapped row it falls outside the clip. */
+.publication-secondary>span+span:before{content:"";position:absolute;left:-.7rem;top:.3em;height:1em;border-left:1px solid var(--soft);opacity:.62}
 .research-jump-links,.publication-resources,.publication-back,.publication-pdf__actions{display:flex;flex-wrap:wrap;gap:.45rem .72rem;align-items:baseline}
 .research-jump-links,.publication-back{font-size:.98rem;margin:.9rem 0}
 .research-jump-links span{color:var(--accent)}
@@ -97,7 +99,7 @@
 :lang(zh-Hans) .academic .publication-summary-inline__links{gap:.7rem}
 @media(max-width:56rem){
  .publication-secondary{display:grid;grid-template-columns:minmax(0,1fr);gap:.22rem}
- .publication-media-inline:before{display:none}
+ .publication-secondary>span+span:before{display:none}
 }
 @media(max-width:680px){
  .academic,.academic:has(.publications-page,.presentations-page){width:89%;padding:1.64rem 0 2.4rem;font-size:1rem}

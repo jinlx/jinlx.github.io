@@ -15,24 +15,27 @@ last_modified_at: "2026-09-11"
 
 <ul class="publication-list">
   <li>
-    <strong>Jin, L.*</strong>, <em>et al.</em> (2026). <a href="https://doi.org/10.5194/acp-26-11047-2026">Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city</a>. <em>Atmospheric Chemistry and Physics</em>, 26, 11047–11066. <a href="https://doi.org/10.5281/zenodo.18209324">Data</a> <span aria-hidden="true">·</span> <a href="https://github.com/jinlx/Aged-wildfire-smoke-emission-chemistry-health">Code</a> <span aria-hidden="true">·</span> <a href="https://doi.org/10.5281/zenodo.21703742">Code archive</a>
+    <strong>Jin, L.*</strong>, <em>et al.</em> (2026). <a href="https://doi.org/10.5194/acp-26-11047-2026">Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city</a>. <em>Atmospheric Chemistry and Physics</em>, 26, 11047–11066.
     <div class="publication-secondary">
       {% include plain-language-summary-links.html slug="2026-aged-wildfire-smoke" title="the 2026 ACP aged-smoke paper" %}
       {% include publication-media-links.html slug="2026-aged-wildfire-smoke" %}
+      {% include publication-materials.html slug="2026-aged-wildfire-smoke" %}
     </div>
   </li>
   <li>
-    <strong>Jin, L.*</strong>, <em>et al.</em> (2026). <a href="https://doi.org/10.1126/sciadv.ads2157">Ozone photochemistry in fresh biomass burning smoke over the United States</a>. <em>Science Advances</em>, 12, eads2157. <a href="https://doi.org/10.5281/zenodo.18226363">Data</a> <span aria-hidden="true">·</span> <a href="https://github.com/jinlx/Fresh-smoke-chemistry-packages">Code</a>
+    <strong>Jin, L.*</strong>, <em>et al.</em> (2026). <a href="https://doi.org/10.1126/sciadv.ads2157">Ozone photochemistry in fresh biomass burning smoke over the United States</a>. <em>Science Advances</em>, 12, eads2157.
     <div class="publication-secondary">
       {% include plain-language-summary-links.html slug="2026-fresh-smoke-ozone" title="the 2026 Science Advances fresh-smoke paper" %}
       {% include publication-media-links.html slug="2026-fresh-smoke-ozone" %}
+      {% include publication-materials.html slug="2026-fresh-smoke-ozone" %}
     </div>
   </li>
   <li>
-    <strong>Jin, L.*</strong>, <em>et al.</em> (2023). <a href="https://doi.org/10.5194/acp-23-5969-2023">Constraining emissions of volatile organic compounds from western US wildfires with WE-CAN and FIREX-AQ airborne observations</a>. <em>Atmospheric Chemistry and Physics</em>, 23, 5969–5991. <a href="https://doi.org/10.5281/zenodo.15021583">Data</a> <span aria-hidden="true">·</span> <a href="https://github.com/jinlx/Wildfire-pollutants-emission-packages">Code</a>
+    <strong>Jin, L.*</strong>, <em>et al.</em> (2023). <a href="https://doi.org/10.5194/acp-23-5969-2023">Constraining emissions of volatile organic compounds from western US wildfires with WE-CAN and FIREX-AQ airborne observations</a>. <em>Atmospheric Chemistry and Physics</em>, 23, 5969–5991.
     <div class="publication-secondary">
       {% include plain-language-summary-links.html slug="2023-wildfire-voc-emissions" title="the 2023 ACP wildfire-emissions paper" %}
       {% include publication-media-links.html slug="2023-wildfire-voc-emissions" %}
+      {% include publication-materials.html slug="2023-wildfire-voc-emissions" %}
     </div>
   </li>
 </ul>

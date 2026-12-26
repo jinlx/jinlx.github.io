@@ -22,10 +22,11 @@ first_author_summaries:
   {% for slug in page.first_author_summaries %}
   {% assign paper = site.publications | where: 'summary_slug', slug | first %}
   <li>
-    <strong>Jin, L.*</strong>, <em>et al.</em> ({{ paper.publication_date | date: "%Y" }}). <a lang="en" href="{{ paper.paper_url }}">{{ paper.title | escape }}</a>. <em>{{ paper.journal | escape }}</em>, {{ paper.volume }}, {{ paper.pagination }}.{% if paper.data_url %} <a href="{{ paper.data_url }}">数据</a>{% endif %}{% if paper.code_url %}{% if paper.data_url %} <span aria-hidden="true">·</span>{% endif %} <a href="{{ paper.code_url }}">代码</a>{% endif %}{% if paper.code_archive_url %}{% if paper.data_url or paper.code_url %} <span aria-hidden="true">·</span>{% endif %} <a href="{{ paper.code_archive_url }}">代码存档</a>{% endif %}
+    <strong>Jin, L.*</strong>, <em>et al.</em> ({{ paper.publication_date | date: "%Y" }}). <a lang="en" href="{{ paper.paper_url }}">{{ paper.title | escape }}</a>. <em>{{ paper.journal | escape }}</em>, {{ paper.volume }}, {{ paper.pagination }}.
     <div class="publication-secondary">
       {% include plain-language-summary-links.html slug=paper.summary_slug %}
       {% include publication-media-links.html slug=paper.summary_slug %}
+      {% include publication-materials.html slug=paper.summary_slug %}
     </div>
   </li>
   {% endfor %}
