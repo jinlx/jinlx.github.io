@@ -332,28 +332,16 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .study-illustration svg{width:100%;display:block}
 .studyrow .meta{position:relative;font-size:.9rem;font-weight:550;margin-bottom:.3rem}
 .studyrow .meta a{display:inline-block}
-.study-heading{position:relative}
-:is(.studyrow .meta,.study-heading,.research-citation) [role=tooltip]{position:absolute;bottom:100%;left:0;z-index:2;visibility:hidden;width:max-content;max-width:min(100%,31rem);background:var(--ink);color:var(--paper);font-size:.91rem;font-weight:500;line-height:1.45;text-wrap:pretty;overflow-wrap:anywhere;padding:.5rem .75rem;border-radius:.45rem;box-shadow:0 3px 12px #0002}
+:is(.studyrow .meta,.research-citation) [role=tooltip]{position:absolute;bottom:100%;left:0;z-index:2;visibility:hidden;width:max-content;max-width:min(100%,31rem);background:var(--ink);color:var(--paper);font-size:.91rem;font-weight:500;line-height:1.45;text-wrap:pretty;overflow-wrap:anywhere;padding:.5rem .75rem;border-radius:.45rem;box-shadow:0 3px 12px #0002}
 @media(min-width:64rem){
  .studyrow [role=tooltip]{left:4.5rem;max-width:min(100% - 4.5rem,31rem)}
 }
-:is(.studyrow .meta,.study-heading,.research-citation) [role=tooltip].below{top:100%;bottom:auto}
+:is(.studyrow .meta,.research-citation) [role=tooltip].below{top:100%;bottom:auto}
 :is(.studyrow .meta,.research-citation):not(.dismissed) a:focus-visible + [role=tooltip]{visibility:visible}
 @media(hover:hover){
  :is(.studyrow .meta,.research-citation):not(.dismissed) a:hover + [role=tooltip],:is(.studyrow .meta,.research-citation):not(.dismissed) [role=tooltip]:hover{visibility:visible}
 }
-/* Keep the shortcut to the paper visible beside the headline hint. */
-.studyrow .study-heading [role=tooltip]{left:clamp(0px,100% - 18rem,8rem);max-width:100%;padding:.34rem .65rem}
-.study-heading:not(.dismissed):has(a:focus-visible) [role=tooltip]{visibility:visible}
-@media(hover:hover){
- .study-heading:not(.dismissed):has(a:hover) [role=tooltip],.study-heading:not(.dismissed) [role=tooltip]:hover{visibility:visible}
-}
-@media(max-width:680px),(hover:none){
- .study-heading a::after{content:"\00a0→" / "";font:600 .85em var(--sans);color:var(--brand)}
-}
 .studyrow h3{font-size:clamp(1.27rem,1.85vw,1.5rem);font-weight:555}
-.studyrow h3 a{font-weight:inherit;text-underline-offset:.14em}
-.studyrow h3 a:not(:hover,:focus-visible){color:inherit;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 .studyrow h3:lang(zh){text-wrap:balance}
 .takeaway{margin:.34rem 0 .48rem;line-height:1.48;text-wrap:pretty;max-width:75ch;font-size:1rem}
 .readlinks{column-gap:1.3rem}
