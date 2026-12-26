@@ -8,7 +8,7 @@ quiz_links:
     label: "How well did the model predict wildfire pollution?"
 description: "Aircraft and ground measurements showed why knowing where a wildfire burned wasn’t enough to predict how much gas it released into the air."
 publication_date: "2023-05-31"
-last_modified_at: "2026-12-25"
+last_modified_at: "2026-12-26"
 authors:
   - name: "Lixu Jin"
     citation_name: "Jin, Lixu"
@@ -97,9 +97,11 @@ Take one inventory, called GFAS. We used air with little or no smoke as a baseli
 
 A plane can fly straight through a narrow band of smoke. A model averages the air over a much wider area. That could explain part of the gap. So we checked what happened on the ground.
 
-At seven of nine ground stations, the model using GFAS also predicted too little carbon monoxide. The following year, aircraft in the FIREX-AQ campaign found a similar pattern for several gases at other fires.
+At seven of nine ground stations, GEOS-Chem also predicted too little carbon monoxide when we used GFAS. The following year, the FIREX-AQ aircraft found a similar pattern for several gases at other fires.
 
-Our best explanation was that the inventories **underestimated how much vegetation burned**. They also disagreed on the mix of gases released. For the 14 groups of organic gases in the model, the totals varied by 30% to 40%. For a single group, xylenes, the highest estimate was five times the lowest.
+We also tried five ways of estimating how high the smoke rose. None explained the gap. For several gases, GEOS-Chem came close to the measured ratios of each gas to carbon monoxide. Yet it underestimated the concentrations of both the gases and carbon monoxide. The most likely explanation was that the inventories **underestimated how much vegetation burned**.
+
+The inventories also disagreed on the mix of gases. Estimates for 14 types of organic gases combined differed by 30% to 40%. For xylenes alone, the highest estimate was five times the lowest.
 
 <h2 id="topic-secondary-gases">Would raising the emissions fix the problem?</h2>
 
@@ -109,6 +111,6 @@ Why those three? Fires release them, but they also form as other gases react in 
 
 <h2 id="topic-voc-share"><span id="what-share-of-voc-emissions-came-from-wildfires">What share of organic gas emissions came from wildfires?</span></h2>
 
-The aircraft detected 161 volatile organic compounds (VOCs). We compared the amounts of these gases released for the same amount of carbon monoxide. The model’s 14 groups accounted for only about half the total we estimated from the aircraft data.
+The aircraft measured 161 volatile organic compounds (VOCs). We added up how much the fires released for every unit of carbon monoxide. The 14 types of VOCs in the model accounted for only **about half** of that total.
 
-Accounting for both the missing gases and the low emission estimates, we estimate that wildfires supplied **about 45%** of all VOCs released directly into the air across the western U.S. during the 2018 fire season. In the milder 2019 season, that share fell to **about 10%**.
+Taking the missing gases and the extra fuel into account, we estimate that wildfires supplied **about 45%** of the VOCs emitted directly across the western U.S. during the 2018 fire season. In the milder 2019 season, that share fell to **about 10%**.

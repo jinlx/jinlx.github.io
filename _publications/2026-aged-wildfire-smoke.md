@@ -10,7 +10,7 @@ quiz_links:
     label: "How do the health risks from particles and gases differ?"
 description: "Ground measurements in Montana showed what remained in wildfire smoke after days in the air and why a model could get the timing right but miss how much pollution people breathed."
 publication_date: "2026-08-07"
-last_modified_at: "2026-12-25"
+last_modified_at: "2026-12-26"
 authors:
   - name: "Lixu Jin"
     citation_name: "Jin, Lixu"
@@ -72,7 +72,9 @@ On September 8, 2020, winds swept smoke from Oregon and California west over the
 
 That was the heaviest of three waves of smoke to reach Missoula that month. Nearby fires may have added to the mix. During smoky hours, fine particles (PM₂.₅) averaged 43&nbsp;ug/m3, **about seven times the usual local level**. The highest hourly reading was 120&nbsp;ug/m3.
 
-What else were people breathing? We examined hourly measurements of 75 organic gases in the city.
+On September 20, rain washed many of the particles out of the air. Carbon monoxide and furan, two gases released by fires, were still elevated.
+
+That’s why we used several clues to tell when smoke reached the ground. We compared satellite maps of smoke overhead with ground measurements of particles and gases. In all, we tracked 75 organic gases hour by hour.
 
 <h2 id="topic-emission-ratios"><span id="what-reached-people-on-the-ground">Could we still tell what the fires had released?</span></h2>
 
@@ -82,7 +84,7 @@ We tracked two gases that fires release together: benzene and toluene. Both reac
 
 For the heaviest wave of smoke, we worked backward to estimate how much benzene and toluene the fires had released for every unit of carbon monoxide. Both estimates came within about 20% of earlier aircraft measurements near fires.
 
-There’s a catch. To set the clock, we had to assume a starting ratio of toluene to benzene. So this wasn’t a fully independent check. The method also works less well for gases that react quickly or keep forming as smoke travels.
+There’s a catch. We had to assume a starting ratio of toluene to benzene, so this wasn’t a fully independent check. And the clock works less well for gases that react quickly or keep forming as smoke travels. Methanol and formaldehyde, for example, declined more slowly than expected relative to carbon monoxide. Chemical reactions along the way may have replaced some of what was lost.
 
 <h2 id="topic-ozone">Did thicker smoke mean more ozone?</h2>
 
@@ -90,11 +92,11 @@ In light smoke, ground-level ozone generally rose as fine particle levels increa
 
 <h2 id="topic-model-test"><span id="why-did-the-model-predict-too-little-of-some-gases">Could we improve the model by changing the emissions?</span></h2>
 
-GEOS-Chem got the timing of the first two waves right but predicted too little pollution. It underestimated the amount of gas coming from the fires and removed some gases too quickly. In the model, the smoke encountered about twice as much OH as we inferred from ground measurements.
+GEOS-Chem got the timing of the first two waves right but predicted too little of many gases. The fires likely released more gas than the model assumed, and the model used up some gases too quickly. In the simulation, the smoke encountered about twice as much OH as we inferred from ground measurements.
 
-We tried tripling the fire emissions in GEOS-Chem. The predictions for several gases improved, and the model’s estimate of OH exposure was now about 30% too high. It still underestimated formaldehyde and several other gases.
+We tripled the model’s wildfire emissions of carbon monoxide and volatile organic compounds (VOCs). Predictions for several gases improved. The model now overestimated OH exposure by about 30%, but it still predicted too little formaldehyde and several other gases.
 
-Fine particle predictions went the other way, from **30% too low to 80% too high**. Increasing emissions alone couldn’t get both the gases and the particles right.
+The model’s fine particle estimates went from **30% too low to 80% too high**. Why would changing gas emissions affect particles? In this version of GEOS-Chem, the more carbon monoxide a fire releases, the more material the model assumes is available to form organic particles. Raising emissions alone couldn’t get both the gases and the particles right.
 
 <h2 id="topic-health"><span id="which-pollutants-contributed-most-to-long-term-health-risks">What would we miss if we only tracked particles?</span></h2>
 
@@ -104,4 +106,6 @@ For long-term effects other than cancer, we compared annual average exposure wit
 
 {% include publication-figure.html %}
 
-<p id="four-findings">What if we had relied on the original model instead of ground measurements? The estimated extra cancer risk would have been about 40% lower, and the hazard index only one-tenth as high. These estimates draw on one season in one city. They don’t tell us how many people got sick.</p>
+<p id="four-findings">The version of GEOS-Chem we tested left out acrolein. That one gas accounted for <strong>more than half of the chronic noncancer hazard index</strong> we estimated from ground measurements.</p>
+
+Using the original model predictions instead of measured concentrations gave us a hazard index only one-tenth as high. The estimated extra lifetime cancer risk was about 40% lower. These estimates reflect one season in one city. They don’t tell us how many people got sick.
