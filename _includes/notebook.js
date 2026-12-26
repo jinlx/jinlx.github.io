@@ -3,6 +3,7 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
   const $ = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
   const root = document.documentElement;
+  const home = root.dataset.page==="home";
   const pins = stops.map(stop => $('.pin[data-stop="'+stop.id+'"]'));
   pins.forEach((pin,i)=>pin.querySelector(".sign").dataset.number=i+1);
   const panel = $("#study");
@@ -27,9 +28,10 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
   // Update the shareable link without scrolling or adding a history entry per quiz.
   function shareView(stop){
     const url=new URL(location.href);
-    url.searchParams.set("lang",tr("en","zh"));
+    if(!home)url.searchParams.set("lang",tr("en","zh"));
     if(stop)url.hash=stop;
     if(url.href!==location.href)history.replaceState(history.state,"",url);
+    if(home)$(".lang").hash=url.hash;
   }
   function add(parent,tag,content,className){
     const el=document.createElement(tag);
@@ -69,11 +71,10 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
   };
   function paint(){
     root.lang=tr("en","zh-Hans");
-    document.title=tr(title,"金理旭 Lixu Jin · "+(root.dataset.page==="home"?"大气化学":chapter.title[1]));
+    if(!home)document.title=tr(title,"金理旭 Lixu Jin · "+chapter.title[1]);
     for (const [el,en,zh] of translations) el.textContent=tr(en,zh);
     $(".lang").textContent=tr("中文","EN");
     $(".lang").lang=tr("zh-Hans","en");
-    for (const bio of all(".bio-en,.bio-zh"))bio.hidden=bio.lang!==root.lang;
     $(".lang").setAttribute("aria-label",tr("切换到中文","Switch to English"));
     $(".menu").setAttribute("aria-label",tr("Menu","菜单"));
     $("#nav").setAttribute("aria-label",tr("Main","主导航"));
@@ -85,7 +86,7 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
     readingList();
     progress();
   }
-  $(".lang").onclick=()=>{language=1-language;paint();shareView();};
+  if(!home)$(".lang").onclick=()=>{language=1-language;paint();shareView();};
   function progress(){
     pins.forEach((b,i)=>{
       b.classList.toggle("seen",visited.has(i));

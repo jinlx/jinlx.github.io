@@ -1,4 +1,4 @@
-// Static pages have paired URLs. The interactive landscape switches in place.
+// The standalone interactive landscape switches in place; homepages have paired URLs.
 (() => {
   const $=s=>document.querySelector(s);
   const root=document.documentElement;
@@ -7,7 +7,21 @@
   const stored=key=>{try{return sessionStorage.getItem("notebook-"+key)}catch{return null}};
   const save=(key,val)=>{try{sessionStorage.setItem("notebook-"+key,val)}catch{}};
   root.dataset.light=(query.get('light')||stored('light'))==='night'?'night':'day';
-  if(scene)root.lang=(query.get('lang')||stored('language'))==='zh'?'zh-Hans':'en';
+  if(root.dataset.page==='home'){
+    // Keep bookmarks from before the two homepages had separate URLs.
+    if(['zh','en'].includes(query.get('lang'))){
+      const dest=new URL(location.href);
+      dest.pathname=query.get('lang')==='zh'?'/zh/':'/';
+      dest.searchParams.delete('lang');
+      if(dest.pathname!==location.pathname){
+        location.replace(dest);
+        return;
+      }
+      history.replaceState(history.state,'',dest);
+    }
+  }else if(scene){
+    root.lang=(query.get('lang')||stored('language'))==='zh'?'zh-Hans':'en';
+  }
   const lang=()=>root.lang.startsWith('zh');
   const light=$('.light');
   function sync(){
@@ -49,9 +63,9 @@
   }
   $(".mast").addEventListener("focusout",e=>{if(!$(".mast").contains(e.relatedTarget))menu(false);});
 
-  if(!scene){
+  if(root.dataset.page==='home' || !scene){
     const toggle=$('a.lang');
-    if(toggle && root.dataset.page==='academic'){
+    if(toggle && ['academic','home'].includes(root.dataset.page)){
       // The same heading IDs exist in both editions of each academic page.
       const syncSection=()=>{toggle.hash=location.hash;};
       syncSection();
@@ -61,6 +75,16 @@
       // A topic can be a heading in one language and a list item in the other.
       // The Chinese post-figure bookmark (#four-findings) maps to its topic in English.
       const story=$('.publication-story');
+      // Old bilingual articles used a fragment to select the language.
+      function restoreBookmark(){
+        if(story.id!=='english-summary' || location.hash!=='#chinese-summary')return;
+        const dest=new URL(toggle.href);
+        dest.search=location.search;
+        dest.hash=location.hash;
+        location.replace(dest);
+      }
+      restoreBookmark();
+      window.addEventListener('hashchange',restoreBookmark);
       const sections=[...document.querySelectorAll(
         '#summary-pdf,.publication-story,#summary-figure,#four-findings,.publication-story [id^="topic-"],#summary-quiz,#paper-details,#recommended-citation'
       )];
@@ -79,7 +103,7 @@
       window.addEventListener('hashchange',syncPaperLink);
     }
     $('.menu').setAttribute('aria-label',lang()?'菜单':'Menu');
-    light.onclick=()=>{root.dataset.light=root.dataset.light==='night'?'day':'night'};
+    if(!scene)light.onclick=()=>{root.dataset.light=root.dataset.light==='night'?'day':'night'};
   }
   sync();
   new MutationObserver(changes=>{

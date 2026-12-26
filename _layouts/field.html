@@ -18,9 +18,10 @@
 <meta name="color-scheme" content="light dark">
 {% include seo.html %}
 {% include head/custom.html %}
-{% if view == 'academic' %}
+{% if view == 'academic' or view == 'home' %}
   <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
   <link rel="alternate" hreflang="zh-CN" href="{{ en_url | prepend: '/zh' | absolute_url }}">
+  {% if view == 'home' %}<link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">{% endif %}
 {% endif %}
 <link rel="icon" href="/art/crest.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css?v={{ rev }}">

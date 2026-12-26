@@ -2,7 +2,7 @@
 <a class="skip" href="#main" data-zh="跳到正文">{% if zh %}跳到正文{% else %}Skip to content{% endif %}</a>
 <header class="mast">
   <div class="inner headrow">
-    <a href="/{% if zh %}?lang=zh{% endif %}"{% if page.chapter %} data-zh-url="/?lang=zh"{% endif %} class="wordmark" aria-label="Lixu Jin 金理旭">
+    <a href="{{ prefix }}/"{% if page.chapter %} data-zh-url="/zh/"{% endif %} class="wordmark" aria-label="Lixu Jin 金理旭">
       {% unless en_url == '/research/' %}<span class="headshot"><img src="/art/lixu.jpg" width="1574" height="1280" alt=""></span>{% endunless %}
       <span class="signature"><strong>Lixu Jin</strong> <span lang="zh-Hans">金理旭</span>
         <small class="long-role" data-zh="罗格斯大学 · 大气化学">{% if zh %}罗格斯大学 · 大气化学{% else %}Atmospheric chemist · Rutgers University{% endif %}</small>
@@ -11,13 +11,13 @@
       </span>
     </a>
     <nav id="nav" aria-label="{% if zh %}主导航{% else %}Main{% endif %}">
-      <a {% if view == 'home' %}href="#about"{% else %}href="/{% if zh %}?lang=zh{% endif %}#about" data-zh-url="/?lang=zh#about"{% endif %} data-zh="关于我">{% if zh %}关于我{% else %}About{% endif %}</a>
+      <a {% if view == 'home' %}href="#about"{% else %}href="{{ prefix }}/#about" data-zh-url="/zh/#about"{% endif %} data-zh="关于我">{% if zh %}关于我{% else %}About{% endif %}</a>
       {% for item in site.data.navigation.main %}
         <a href="{{ prefix }}{{ item.url }}" data-zh-url="/zh{{ item.url }}" data-zh="{{ item.zh }}"{% if en_url contains item.url %} aria-current="page"{% endif %}>{% if zh %}{{ item.zh }}{% else %}{{ item.title | escape }}{% endif %}</a>
       {% endfor %}
     </nav>
     <div class="tools">
-      {% if page.chapter %}
+      {% if page.chapter and view != 'home' %}
         <button class="lang" type="button" lang="zh-Hans">中文</button>
       {% elsif view != 'utility' %}
         {% if zh %}

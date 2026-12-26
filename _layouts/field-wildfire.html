@@ -1,14 +1,15 @@
 ---
 layout: field
 ---
+{% assign edition = 0 %}{% if page.lang == 'zh-CN' %}{% assign edition = 1 %}{% endif %}
 <section class="hero" aria-labelledby="headline">
     <div class="headline">
       <svg class="flock" viewBox="0 0 125 77" aria-hidden="true" fill="currentColor">
         <path d="M6 36q13-6 23 2 6-11 22-10-16 4-20 15Q23 35 6 36Zm51-18Q69 16 75 21 82 13 95 15 83 16 76 26 69 19 57 18Zm22 35q11-7 19 0 5-8 18-8-12 4-17 13-8-7-20-5Z"/>
       </svg>
-      <h1 id="headline"><span data-zh="从山火到">From wildfires to </span><em data-zh="我们呼吸的空气">the air we breathe</em><span class="period" data-zh=""></span></h1>
+      <h1 id="headline"><span data-zh="从山火到">{{ site.data.wildfire.headline[0][edition] }}</span><em data-zh="我们呼吸的空气">{{ site.data.wildfire.headline[1][edition] }}</em><span class="period" data-zh=""></span></h1>
       {% if page.view == "home" %}
-      <p class="study-jump"><span data-zh="这四道互动题来自">Four interactive quizzes based on </span><a href="#lib-title"><span data-zh="三篇已发表的论文">three published studies</span><span aria-hidden="true"> ↓</span></a></p>
+      <p class="study-jump"><span>{% if edition == 1 %}这四道互动题来自{% else %}Four interactive quizzes based on {% endif %}</span><a href="#lib-title"><span>{% if edition == 1 %}三篇已发表的论文{% else %}three published studies{% endif %}</span><span aria-hidden="true"> ↓</span></a></p>
       {% else %}
       <p data-zh="几百公里外烧起山火，烟却能飘到你窗前。这一路上，烟发生了哪些变化？">A fire hundreds of miles away can send smoke to your doorstep. What happens to it along the way?</p>
       {% endif %}
@@ -19,9 +20,9 @@ layout: field
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M8 5v14M16 5v14"/><path class="resume-icon" d="M6 4v16l13-8z"/></svg>
         <span>Pause</span>
       </button>
-    <div class="scene" id="atlas" role="group" aria-label="Explore four questions from three wildfire smoke studies and the tools behind them">
+    <div class="scene" id="atlas" role="group" aria-label="{{ site.data.wildfire.description[edition] | escape }}">
       <div class="painted-sky">
-      <picture class="panorama day"><source media="(max-width: 680px)" srcset="/art/hills.webp"><img src="/art/valley.webp" alt="A research plane crosses a wildfire plume as a satellite passes overhead. Smoke drifts over the mountains, through town and past a brown bear in firefighter gear walking by the riverside air monitor." fetchpriority="high"></picture>
+      <picture class="panorama day"><source media="(max-width: 680px)" srcset="/art/hills.webp"><img src="/art/valley.webp" alt="{{ site.data.wildfire.alt[edition] | escape }}" fetchpriority="high"></picture>
       <template id="night-scene"><picture class="panorama night" aria-hidden="true"><source media="(max-width: 680px)" srcset="/art/hills-night.webp"><img src="/art/valley-night.webp" alt=""></picture></template>
       <canvas class="weather" aria-hidden="true"></canvas>
       </div>
@@ -113,10 +114,10 @@ layout: field
           </g>
         </svg>
       </button>
-      <button class="pin fire" data-stop="emissions" type="button" aria-haspopup="dialog" aria-controls="study"><span class="target"></span><span class="stem"></span><span class="pinname"><span data-zh="野火排放">What fires emit</span><span class="sign" aria-hidden="true"></span></span></button>
-      <button class="pin plane" data-stop="age" type="button" aria-haspopup="dialog" aria-controls="study"><span class="target"></span><span class="stem"></span><span class="pinname"><span data-zh="烟雾怎么变">How smoke ages</span><span class="sign" aria-hidden="true"></span></span></button>
-      <button class="pin town" data-stop="transport" type="button" aria-haspopup="dialog" aria-controls="study"><span class="target"></span><span class="stem"></span><span class="pinname"><span data-zh="几百公里外">Far from the fire</span><span class="sign" aria-hidden="true"></span></span></button>
-      <button class="pin riverside" data-stop="health" type="button" aria-haspopup="dialog" aria-controls="study"><span class="pinname"><span data-zh="我们吸进了什么">What we breathe</span><span class="sign" aria-hidden="true"></span></span>
+      <button class="pin fire" data-stop="emissions" type="button" aria-haspopup="dialog" aria-controls="study"><span class="target"></span><span class="stem"></span><span class="pinname"><span data-zh="野火排放">{{ site.data.wildfire.stops[0].label[edition] | escape }}</span><span class="sign" aria-hidden="true"></span></span></button>
+      <button class="pin plane" data-stop="age" type="button" aria-haspopup="dialog" aria-controls="study"><span class="target"></span><span class="stem"></span><span class="pinname"><span data-zh="烟雾怎么变">{{ site.data.wildfire.stops[1].label[edition] | escape }}</span><span class="sign" aria-hidden="true"></span></span></button>
+      <button class="pin town" data-stop="transport" type="button" aria-haspopup="dialog" aria-controls="study"><span class="target"></span><span class="stem"></span><span class="pinname"><span data-zh="几百公里外">{{ site.data.wildfire.stops[2].label[edition] | escape }}</span><span class="sign" aria-hidden="true"></span></span></button>
+      <button class="pin riverside" data-stop="health" type="button" aria-haspopup="dialog" aria-controls="study"><span class="pinname"><span data-zh="我们吸进了什么">{{ site.data.wildfire.stops[3].label[edition] | escape }}</span><span class="sign" aria-hidden="true"></span></span>
         <svg class="walker" viewBox="0 0 64 88" aria-hidden="true">
           <ellipse cx="31" cy="84" rx="26" ry="3.4" fill="#142e27" opacity=".62"/>
           <defs>
@@ -209,10 +210,10 @@ layout: field
     </div>
     </div>
     <div class="motion-tools">
-      <button type="button" data-instrument="flight" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="飞机观测">Aircraft</span></button>
-      <button type="button" data-instrument="station" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="地面观测">Station</span></button>
-      <button type="button" data-instrument="model" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="大气模型">Models</span></button>
-      <button type="button" data-instrument="satellite" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="卫星观测">Satellite</span></button>
+      <button type="button" data-instrument="flight" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="飞机观测">{% if edition == 1 %}飞机观测{% else %}Aircraft{% endif %}</span></button>
+      <button type="button" data-instrument="station" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="地面观测">{% if edition == 1 %}地面观测{% else %}Station{% endif %}</span></button>
+      <button type="button" data-instrument="model" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="大气模型">{% if edition == 1 %}大气模型{% else %}Models{% endif %}</span></button>
+      <button type="button" data-instrument="satellite" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="卫星观测">{% if edition == 1 %}卫星观测{% else %}Satellite{% endif %}</span></button>
     </div>
     <p id="invite" role="status" hidden></p>
   </section>
@@ -220,8 +221,8 @@ layout: field
 
   {{ content }}
   <section class="library inner" aria-labelledby="lib-title">
-    <div class="bookhead"><h2 id="lib-title" data-zh="我们发现了什么？">What we found</h2>
-      <a href="/publications/" data-zh-url="/zh/publications/" data-zh="论文列表">Publications</a>
+    <div class="bookhead"><h2 id="lib-title" data-zh="我们发现了什么？">{{ site.data.wildfire.library[edition] }}</h2>
+      <a href="{% if edition == 1 %}/zh{% endif %}/publications/" data-zh-url="/zh/publications/" data-zh="论文列表">{% if edition == 1 %}论文列表{% else %}Publications{% endif %}</a>
     </div>
     <div id="readings">
     {% for study in site.data.wildfire.studies %}
@@ -229,11 +230,11 @@ layout: field
       <article class="studyrow">
         <div class="study-illustration" aria-hidden="true" data-illustration="{{ study.illustration }}"></div>
         <div class="study-text">
-          <p class="meta"><a lang="en" href="https://doi.org/{{ paper.doi }}" aria-describedby="paper-title-{{ study.slug }}">{{ study.short }} · {{ study.date }}</a><span role="tooltip" id="paper-title-{{ study.slug }}"><strong lang="en">{{ paper.journal | escape }}</strong><br><span data-zh="{{ study.paperTitleZh | escape }}">{{ paper.title | escape }}</span></span></p>
-          <h3 data-zh="{{ study.title[1] | escape }}">{{ study.title[0] | escape }}</h3>
-          <p class="takeaway" data-zh="{{ study.finding[1] | escape }}">{{ study.finding[0] | escape }}</p>
+          <p class="meta"><a lang="en" href="https://doi.org/{{ paper.doi }}" aria-describedby="paper-title-{{ study.slug }}">{{ study.short }} · {{ study.date }}</a><span role="tooltip" id="paper-title-{{ study.slug }}"><strong lang="en">{{ paper.journal | escape }}</strong><br><span data-zh="{{ study.paperTitleZh | escape }}">{% if edition == 1 %}{{ study.paperTitleZh | escape }}{% else %}{{ paper.title | escape }}{% endif %}</span></span></p>
+          <h3 data-zh="{{ study.title[1] | escape }}">{{ study.title[edition] | escape }}</h3>
+          <p class="takeaway" data-zh="{{ study.finding[1] | escape }}">{{ study.finding[edition] | escape }}</p>
           {% if study.additionalFinding %}
-          <p class="takeaway" data-zh="{{ study.additionalFinding[1] | escape }}">{{ study.additionalFinding[0] | escape }}</p>
+          <p class="takeaway" data-zh="{{ study.additionalFinding[1] | escape }}">{{ study.additionalFinding[edition] | escape }}</p>
           {% endif %}
         </div>
       </article>
@@ -241,10 +242,10 @@ layout: field
     </div>
   </section>
 {% if page.view == 'home' %}
-<section class="ongoing inner" id="stay-tuned" aria-labelledby="ongoing-title"><h2 id="ongoing-title" data-zh="敬请期待">Stay tuned</h2>
+<section class="ongoing inner" id="stay-tuned" aria-labelledby="ongoing-title"><h2 id="ongoing-title">{% if edition == 1 %}敬请期待{% else %}Stay tuned{% endif %}</h2>
 <ol>
-  <li><strong data-zh="野火烟雾中的呋喃类化合物">Furanoids in wildfire smoke</strong> — <span data-zh="忽略这些气体会如何影响空气质量预测？">How do overlooked wildfire gases affect air quality predictions?</span></li>
-  <li><strong data-zh="卫星观测">Satellite observations</strong> — <span data-zh="在几场野火中观察到的臭氧生成规律，在美国本土其他地区也成立吗？">Do the patterns of ozone formation seen in a few smoke plumes hold across the contiguous U.S.?</span></li>
+  <li><strong>{% if edition == 1 %}野火烟雾中的呋喃类化合物{% else %}Furanoids in wildfire smoke{% endif %}</strong> — <span>{% if edition == 1 %}忽略这些气体会如何影响空气质量预测？{% else %}How do overlooked wildfire gases affect air quality predictions?{% endif %}</span></li>
+  <li><strong>{% if edition == 1 %}卫星观测{% else %}Satellite observations{% endif %}</strong> — <span>{% if edition == 1 %}在几场野火中观察到的臭氧生成规律，在美国本土其他地区也成立吗？{% else %}Do the patterns of ozone formation seen in a few smoke plumes hold across the contiguous U.S.?{% endif %}</span></li>
 </ol>
 </section>
 {% endif %}

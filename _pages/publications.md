@@ -50,4 +50,4 @@ last_modified_at: "2026-12-26"
 
 - Permar, W., Wielgasz, C., **Jin, L.**, *et al.* (2023). [Assessing formic and acetic acid emissions and chemistry in western U.S. wildfire smoke: implications for atmospheric modeling](https://doi.org/10.1039/D3EA00098B). *Environmental Science: Atmospheres*, 3, 1620–1641.
 
-For a fuller publication record, see my [Google Scholar profile](https://scholar.google.com/citations?user=Q_sLQJIAAAAJ&hl=en), [ORCID profile](https://orcid.org/{{ site.data.cv.contact.orcid }}), or [current CV]({{ site.data.cv.pdf_url }}).
+For a fuller publication record, see my [Google Scholar profile](https://scholar.google.com/citations?user=Q_sLQJIAAAAJ&hl=en), [ORCID profile](https://orcid.org/{{ site.data.cv.contact.orcid }}), or [full CV (PDF)]({{ site.data.cv.pdf_url }}).

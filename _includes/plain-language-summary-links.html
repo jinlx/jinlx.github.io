@@ -1,9 +1,11 @@
+{% assign english_story = site.publications | where: 'summary_slug', include.slug | first %}
+{% assign chinese_story = site.publications_zh | where: 'translation_of', include.slug | first %}
 {% capture story_url %}/publications/{{ include.slug }}/{% endcapture %}
 {% capture story_zh_url %}/zh/publications/{{ include.slug }}/{% endcapture %}
-<span class="publication-summary-inline" role="group" aria-label="{% if page.lang == 'zh-CN' %}论文解读语言{% else %}Plain-language summaries for {{ include.title }}{% endif %}">
+<span class="publication-summary-inline" role="group" aria-label="{% if page.lang == 'zh-CN' %}论文解读：{{ chinese_story.title | escape }}{% else %}Plain-language summaries for {{ include.title }}{% endif %}">
   <span class="publication-summary-inline__label">{% if page.lang == 'zh-CN' %}论文解读：{% else %}Plain-language summary:{% endif %}</span>
   <span class="publication-summary-inline__links">
-    <a class="publication-summary-inline__link" href="{{ story_url | relative_url }}"{% if page.lang == 'zh-CN' %} lang="en"{% endif %} hreflang="en">English</a>
-    <a class="publication-summary-inline__link" href="{{ story_zh_url | relative_url }}" lang="zh-CN" hreflang="zh-CN">中文</a>
+    <a class="publication-summary-inline__link" href="{{ story_url | relative_url }}"{% if page.lang == 'zh-CN' %} lang="en"{% endif %} hreflang="en" aria-label="English summary: {{ english_story.display_title | escape }}">English</a>
+    <a class="publication-summary-inline__link" href="{{ story_zh_url | relative_url }}" lang="zh-CN" hreflang="zh-CN" aria-label="中文解读：{{ chinese_story.title | escape }}">中文</a>
   </span>
 </span>
