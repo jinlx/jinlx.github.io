@@ -99,7 +99,11 @@ A plane can fly straight through a narrow band of smoke. A model averages the ai
 
 At seven of nine ground stations, GEOS-Chem also predicted too little carbon monoxide when we used GFAS. The following year, the FIREX-AQ aircraft found a similar pattern for several gases at other fires.
 
-We also tried five ways of estimating how high the smoke rose. None explained the gap. For several gases, GEOS-Chem came close to the measured ratios of each gas to carbon monoxide. Yet it underestimated the concentrations of both the gases and carbon monoxide. The most likely explanation was that the inventories **underestimated how much vegetation burned**.
+We also tried five ways of estimating how high the smoke rose. None explained the gap.
+
+GFAS assigns a plume height of zero to areas without fires. Those zeros can pull down a simple average of plume heights across a model grid cell. To better estimate how high the smoke rose, we gave more weight to areas with higher fire emissions.
+
+For several gases, GEOS-Chem came close to the measured ratios of each gas to carbon monoxide. Yet it underestimated the concentrations of both the gases and carbon monoxide. The most likely explanation was that the inventories **underestimated how much vegetation burned**.
 
 The inventories also disagreed on the mix of gases. Estimates for 14 types of organic gases combined differed by 30% to 40%. For xylenes alone, the highest estimate was five times the lowest.
 

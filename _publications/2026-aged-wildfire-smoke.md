@@ -90,6 +90,8 @@ There’s a catch. We had to assume a starting ratio of toluene to benzene, so t
 
 In light smoke, ground-level ozone generally rose as fine particle levels increased. In heavier smoke, **ozone leveled off or fell**, as earlier studies have also found. Two air quality models, GEOS-Chem and AIRPACT, both predicted that ozone would keep rising.
 
+We saw the same problem at sites in Oregon and Washington. In heavy smoke, AIRPACT predicted that ozone would keep rising even as measured levels fell.
+
 <h2 id="topic-model-test"><span id="why-did-the-model-predict-too-little-of-some-gases">Could we improve the model by changing the emissions?</span></h2>
 
 GEOS-Chem got the timing of the first two waves right but predicted too little of many gases. The fires likely released more gas than the model assumed, and the model used up some gases too quickly. In the simulation, the smoke encountered about twice as much OH as we inferred from ground measurements.
