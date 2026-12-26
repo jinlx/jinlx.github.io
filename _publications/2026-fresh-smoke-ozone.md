@@ -111,7 +111,7 @@ Our model showed that the clock ran fastest in the first two hours. At the cente
 
 {% include publication-figure.html %}
 
-<p id="four-findings">How much ozone formed per hour on the chemical clock? This time the fastest rate was <strong>about twice the slowest</strong>. After accounting for smoke dilution, chemical age explained about two-thirds of the variation in how much ozone formed. It also helped explain differences in how quickly organic gases were consumed and how fast another pollutant, PAN, formed.</p>
+<p id="four-findings">How much ozone formed per hour on the chemical clock? This time the fastest rate was <strong>about twice the slowest</strong>. When we used carbon monoxide to account for dilution, chemical age explained about two-thirds of the variation in ozone enhancement. It also helped explain differences in how quickly organic gases were consumed and how fast another pollutant, PAN, formed.</p>
 
 <h2 id="topic-ozone-sensitivity">What does smoke need to make more ozone?</h2>
 

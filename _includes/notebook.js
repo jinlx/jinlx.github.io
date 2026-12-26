@@ -4,6 +4,7 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
   const all = selector => [...document.querySelectorAll(selector)];
   const root = document.documentElement;
   const pins = stops.map(stop => $('.pin[data-stop="'+stop.id+'"]'));
+  pins.forEach((pin,i)=>pin.querySelector(".sign").dataset.number=i+1);
   const panel = $("#study");
   const params = new URLSearchParams(location.search);
   const title = document.title;
@@ -88,13 +89,14 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
   function progress(){
     pins.forEach((b,i)=>{
       b.classList.toggle("seen",visited.has(i));
-      b.setAttribute("aria-label",pinLabel(i)+(visited.has(i)?tr(" · Read again"," · 再读一次"):""));
+      b.setAttribute("aria-label",tr("Quiz "+(i+1)+": ","第"+(i+1)+"题：")+pinLabel(i)+(visited.has(i)?tr(" · Read again"," · 再读一次"):""));
     });
     $("#invite").hidden=visited.size<stops.length;
     if(!$("#invite").hidden) {
       const day=root.dataset.light==="day";
-      $("#invite").textContent=tr("You’ve visited every stop.","所有站点都走完了。")+
-        ($(".sky")?tr(" Try clicking the "+(day?"sun.":"moon."),"再点点天上的"+(day?"太阳":"月亮")+"试试？"):"");
+      const hint=day ? tr(" Tap the sun for the night view.","点一下太阳，看看夜景吧。")
+                     : tr(" Tap the moon to bring back daylight.","点一下月亮，回到白天吧。");
+      $("#invite").textContent=tr("You’ve seen all four answers.","四道题都看完了。")+($(".sky")?hint:"");
     }
   }
   function pinLabel(i){return pins[i].querySelector(".pinname").textContent;}

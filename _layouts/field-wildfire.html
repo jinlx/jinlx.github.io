@@ -226,11 +226,12 @@ layout: field
     <div id="readings">
     {% for study in site.data.wildfire.studies %}
       {% assign paper = site.publications | where: 'summary_slug', study.slug | first %}
+      {% assign paper_zh = site.publications_zh | where: 'translation_of', study.slug | first %}
       <article class="studyrow">
         <div class="study-illustration" aria-hidden="true" data-illustration="{{ study.illustration }}"></div>
         <div class="study-text">
           <p class="meta"><a lang="en" href="https://doi.org/{{ paper.doi }}" aria-describedby="paper-title-{{ study.slug }}">{{ study.short }} · {{ study.date }}</a><span role="tooltip" id="paper-title-{{ study.slug }}"><strong lang="en">{{ paper.journal | escape }}</strong><br><span data-zh="{{ study.paperTitleZh | escape }}">{{ paper.title | escape }}</span></span></p>
-          <h3 data-zh="{{ study.title[1] | escape }}">{{ study.title[0] | escape }}</h3>
+          <h3><a href="{{ paper.url | relative_url }}" data-zh-url="{{ paper_zh.url | relative_url }}" data-zh="{{ study.title[1] | escape }}">{{ study.title[0] | escape }}</a></h3>
           <p class="takeaway" data-zh="{{ study.finding[1] | escape }}">{{ study.finding[0] | escape }}</p>
           {% if study.additionalFinding %}
           <p class="takeaway" data-zh="{{ study.additionalFinding[1] | escape }}">{{ study.additionalFinding[0] | escape }}</p>

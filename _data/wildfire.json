@@ -76,8 +76,8 @@
         "我们用飞机追踪了五股烟羽。头五个小时里，臭氧净生成速率最快的约为最慢的四倍。按化学年龄来比，差距就从四倍缩小到了两倍。这只“化学钟”记录的是烟雾沿途接触了多少羟基自由基（OH）。模型显示，在最初两小时里，烟羽中心的一小时抵得上普通空气中的三四个小时。"
       ],
       "additionalFinding": [
-        "In our tests, including the right mix of VOCs mattered more than describing each reaction in greater detail. Without reactive gases such as acrolein and furanoids, the models predicted too much OH and, in two plumes, too little ozone.",
-        "对这五股烟来说，模型里包含哪些有机气体，比把化学反应写得多细更重要。漏掉丙烯醛和呋喃类化合物等活性较高的 VOCs 后，模型高估了 OH 浓度，还低估了其中两股烟羽里的臭氧浓度。"
+        "In our tests, including the right mix of VOCs mattered more than describing each reaction in greater detail. When the models left out reactive gases such as acrolein and furanoids, they predicted too much OH. In two plumes, they also underestimated the rise in ozone relative to carbon monoxide.",
+        "模拟这五股烟羽时，模型里包含哪些有机气体，比把每一步反应写得多细更重要。漏掉丙烯醛、呋喃类化合物等活性气体后，模型算出的 OH 浓度偏高。以一氧化碳为参照，模型还低估了两股烟羽中的臭氧增幅。"
       ],
       "doi": "10.1126/sciadv.ads2157",
       "journal": "Science Advances",
@@ -196,12 +196,12 @@
         "我们用科研飞机追踪了五股刚离开火场的烟。烟里的许多气体都能和羟基自由基（OH）发生反应。"
       ],
       "question": [
-        "Where does more of the gas react?",
-        "哪边的气体反应得更多？"
+        "Where does the gas react faster?",
+        "这种气体在哪儿反应得更快？"
       ],
       "setup": [
-        "Start with equal amounts of the same gas in fresh smoke and ordinary air. After one hour, where has more of it reacted with OH?",
-        "把同一种气体分成两等份，一份放进刚冒出的野火烟雾里，另一份放进普通空气里。过一小时，哪一份和 OH 反应得更多？"
+        "Put equal amounts of the same gas in fresh smoke and in ordinary air. Where will OH use up more of the gas in one hour?",
+        "把同一种气体分成两等份，一份放进刚冒出的烟里，一份放进普通空气里。一小时内，哪边会有更多的气体和 OH 发生反应？"
       ],
       "choices": [
         [
@@ -337,8 +337,8 @@
         "细颗粒物还是看不见的气体？"
       ],
       "setup": [
-        "Wildfire smoke contains both. But do they pose the same health risks? Take a guess!",
-        "野火烟雾里两样都有。猜猜看，下面两道题的答案一样吗？"
+        "Wildfire smoke contains both. Imagine a smoke season like this one every year. Would you pick the same answer twice?",
+        "野火烟雾里两样都有。假如年年都遇上这样的烟季，你觉得下面两道题的答案会一样吗？"
       ],
       "choices": [
         [
@@ -353,8 +353,8 @@
       "views": [
         {
           "prompt": [
-            "Which matters more for cancer risk?",
-            "哪一类对患癌风险的影响更大？"
+            "Which would add more to the risk of cancer over a lifetime?",
+            "哪一类会让人一生中患癌的风险增加得更多？"
           ],
           "right": 0,
           "metric": "cancer",

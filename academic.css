@@ -19,12 +19,6 @@
 .academic .page__updated,.academic .page__date{font-size:.94rem;color:var(--soft);margin:.36rem 0 1.35rem}
 .academic :is(.publications-page,.presentations-page,.cv-page,.research-page) h2{margin:1.55rem 0 .76rem;border-top:1px solid var(--line);padding-top:1.43rem}
 .academic :is(.publications-page,.presentations-page) .page__updated{margin-bottom:.875rem}
-.page__updated .corresponding{display:inline-block}
-.page__updated .corresponding::before{content:"· "}
-@media(max-width:30rem){
- .page__updated .corresponding{display:block}
- .page__updated .corresponding::before{content:none}
-}
 .academic :is(.publications-page,.presentations-page) .page__updated+h2{margin-top:.875rem;padding-top:.875rem}
 .academic .publication-list{list-style:none;padding:0}
 .academic .publication-list li{padding:.74rem 0 .94rem;margin:0;border-bottom:1px solid var(--line)}

@@ -62,7 +62,7 @@ function mountTools(ui) {
         'In September 2020, we combined hourly measurements of 75 organic gases in Missoula, Montana, with local ozone and fine particle data. We used these observations to identify the pollutants people breathed and assess potential health risks.',
         '2020 年 9 月，野火烟雾笼罩了蒙大拿州米苏拉市。我们在当地逐小时跟踪 75 种有机气体的浓度变化，再结合臭氧和细颗粒物的监测数据，了解居民吸入了哪些污染物，并评估潜在的健康风险。'
       ],
-      caption: ['The chemical composition of aged smoke offers clues to what happened along the way.', '烟雾抵达地面时的化学组成，能为了解它在途中发生的变化提供线索。'],
+      caption: ['Satellites see smoke overhead. Ground stations measure what reaches us.', '卫星能看到空中的烟。地面站能测出哪些污染物到了我们身边。'],
       links: [
         ['Missoula data', '米苏拉观测数据', 'https://doi.org/10.5281/zenodo.18209324'],
         ['Methods', '观测方法', 'https://acp.copernicus.org/articles/26/11047/2026/#section2']

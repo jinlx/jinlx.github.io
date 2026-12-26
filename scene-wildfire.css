@@ -140,6 +140,12 @@ html:has(.frozen,dialog[open]) .equipment *{animation-play-state:paused}
 .pin:not(.seen) .sign:after{display:none}
 .scene .pin:not(.seen):is(:hover,:focus-visible) .sign{transform:rotate(-10deg) scale(1.11)}
 .scene .pinname:lang(zh-Hans){letter-spacing:.025em}
+/* In the stacked landscape the second marker sits above the first. */
+@media(max-width:680px){
+ .scene .pin .sign:before{content:attr(data-number);position:static;width:auto;height:auto;background:transparent;font:700 .87rem/1 var(--sans)}
+ .scene .pin .sign:after{display:none}
+ .scene .pin.seen .sign{background:transparent;color:var(--viewed);box-shadow:inset 0 0 0 1.5px currentColor}
+}
 /* One quiet surface. Only the verdict uses the two feedback colors. */
 #study{
  --paper:#fffdf9;--ink:#192f32;--body:#354448;--soft:#566469;--line:#213d4926;

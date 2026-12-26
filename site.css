@@ -64,9 +64,11 @@ h1 em{color:var(--accent);font-weight:510;white-space:nowrap}
 .sign{position:relative;display:grid;place-items:center;border-radius:50%;width:1.53rem;height:1.53rem;background:#b4461c;color:#fffaf0;transition:transform .25s}
 .sign:before,.sign:after{content:"";width:46%;height:2px;background:currentColor;border-radius:1px;position:absolute}
 .sign:after{transform:rotate(90deg)}
-.pin.seen .sign,.pin.seen .target{background:#236655}
-.pin.seen .sign:after{display:none}
-.pin.seen .sign:before{width:38%;height:20%;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-10%) rotate(-45deg);background:none}
+/* Viewed, not graded: an eye on the map, verdicts only inside the quiz. */
+.pin.seen{--viewed:#516471}
+.pin.seen .sign,.pin.seen .target{background:var(--viewed)}
+.pin.seen .sign:before{width:66%;height:43%;border-radius:50%}
+.pin.seen .sign:after{width:25%;height:25%;background:var(--viewed);border-radius:50%}
 .pin:is(:hover,:focus-visible) .pinname{transform:translateY(-3px);background:#fff0cc}
 .pin:is(:hover,:focus-visible) .target{transform:scale(1.3)}
 .pin:not(.seen):is(:hover,:focus-visible) .sign{transform:rotate(90deg)}
@@ -340,6 +342,8 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
  :is(.studyrow .meta,.research-citation):not(.dismissed) a:hover + [role=tooltip],:is(.studyrow .meta,.research-citation):not(.dismissed) [role=tooltip]:hover{visibility:visible}
 }
 .studyrow h3{font-size:clamp(1.27rem,1.85vw,1.5rem);font-weight:555}
+.studyrow h3 a{font-weight:inherit;text-underline-offset:.14em}
+.studyrow h3 a:not(:hover,:focus-visible){color:inherit;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 .studyrow h3:lang(zh){text-wrap:balance}
 .takeaway{margin:.34rem 0 .48rem;line-height:1.48;text-wrap:pretty;max-width:75ch;font-size:1rem}
 .readlinks{column-gap:1.3rem}

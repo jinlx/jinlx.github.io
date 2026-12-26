@@ -6,10 +6,10 @@ permalink: /publications/
 author_profile: true
 classes: publications-page
 excerpt: "Selected peer-reviewed studies of wildfire emissions, smoke chemistry, atmospheric modeling, and air quality."
-last_modified_at: "2026-09-11"
+last_modified_at: "2026-12-26"
 ---
 
-<p class="page__updated">Updated September 11, 2026 <span class="corresponding">*&nbsp;Corresponding&nbsp;author</span></p>
+<p class="page__updated">*&nbsp;Corresponding&nbsp;author</p>
 
 ## First-author publications
 

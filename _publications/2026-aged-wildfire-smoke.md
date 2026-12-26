@@ -1,7 +1,7 @@
 ---
 title: "Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city"
 display_title: "What Are We Breathing Hundreds of Miles From a Wildfire?"
-summary_intro: "By the time wildfire smoke reached a town in Montana, much of it had traveled for days. Along the way, chemical reactions had used up some gases and produced others."
+summary_intro: "After the rain on September 20, 2020, fine particle levels dropped sharply in Missoula, Montana. But levels of two gases from the fires, carbon monoxide and furan, stayed high. What would we have missed if we’d measured only particles?"
 related_title: "What reaches people far from a fire"
 quiz_links:
   - id: transport
@@ -68,13 +68,11 @@ abstract: >-
 citation: "Jin, L., Tan, L., Ketcherside, D. T., Selimovic, V., Nauman, K., Yokelson, R. J., and Hu, L. (2026). Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city. Atmospheric Chemistry and Physics, 26, 11047–11066. https://doi.org/10.5194/acp-26-11047-2026"
 ---
 
-On September 8, 2020, winds swept smoke from Oregon and California west over the Pacific. Then the wind turned. The smoke drifted back inland, mixing with smoke from other fires. By September 11, satellites could see a long ribbon of smoke stretching into western Montana.
+On September 8, winds swept smoke from Oregon and California west over the Pacific. Then the wind turned. The smoke drifted back inland, mixing with smoke from other fires. By September 11, satellites could see a long ribbon of smoke stretching into western Montana.
 
 That was the heaviest of three waves of smoke to reach Missoula that month. Nearby fires may have added to the mix. During smoky hours, fine particles (PM₂.₅) averaged 43&nbsp;ug/m3, **about seven times the usual local level**. The highest hourly reading was 120&nbsp;ug/m3.
 
-On September 20, rain washed many of the particles out of the air. Carbon monoxide and furan, two gases released by fires, were still elevated.
-
-That’s why we used several clues to tell when smoke reached the ground. We compared satellite maps of smoke overhead with ground measurements of particles and gases. In all, we tracked 75 organic gases hour by hour.
+To tell when smoke reached the ground, we compared satellite maps of smoke overhead with local measurements of particles and gases. We tracked 75 organic gases hour by hour.
 
 <h2 id="topic-emission-ratios"><span id="what-reached-people-on-the-ground">Could we still tell what the fires had released?</span></h2>
 
