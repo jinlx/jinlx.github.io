@@ -1,0 +1,4 @@
+User-agent: ClaudeBot
+Disallow: /
+
+Sitemap: https://jinlx.github.io/sitemap.xml
