@@ -10,7 +10,6 @@ Email me with research questions, ideas for collaboration, speaking invitations 
 
 - **Email:** [{{ site.data.cv.contact.email }}](mailto:{{ site.data.cv.contact.email }})
 - **Affiliation:** {{ site.data.cv.current_position.title }}, {{ site.data.cv.current_position.institution }}, New Brunswick, NJ
-- **ORCID:** [{{ site.data.cv.contact.orcid }}](https://orcid.org/{{ site.data.cv.contact.orcid }})
 
 ## Data and code
 
