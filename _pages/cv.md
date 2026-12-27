@@ -10,6 +10,7 @@ last_modified_at: "2026-12-21"
 ---
 
 {% assign cv = site.data.cv %}
+{% assign undergrad = cv.research_experience | where: "role", "Undergraduate Research Assistant" | first %}
 
 <p class="page__updated">Updated {{ cv.updated_display }}</p>
 
@@ -24,7 +25,7 @@ last_modified_at: "2026-12-21"
 ## Education
 
 {% for item in cv.education %}
-- {{ item.degree }}, {{ item.institution }}, {{ item.year }}{% if item.note %} *({{ item.note }})*{% endif %}
+- {{ item.degree }}, {{ item.institution }}, {{ item.year }}{% if item.note %} *({{ item.note }})*{% elsif item.institution == undergrad.institution and undergrad.note %} *(worked {{ undergrad.note }})*{% endif %}
 {% endfor %}
 
 ## Skills
