@@ -288,20 +288,22 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
  .signature span{font-size:.9rem}
  .signature small{font-size:.82rem}
 }
-.signature .short-role,.signature .tiny-role{display:none}
+.signature .short-role{display:none}
 @media(max-width:490px){
  .signature small.long-role{display:none}
- .signature small.short-role{display:block;font-size:.825rem;letter-spacing:-.012em}
+ .signature small.short-role{display:block;font-size:clamp(.75rem,3.4vw,.825rem);letter-spacing:-.012em}
 }
 @media(max-width:393px){
  .wordmark .headshot{width:2.25rem}
  .wordmark{gap:.44rem}
- .signature small.short-role{display:none}
- .signature small.tiny-role{display:block;font-size:.82rem}
  .headrow{min-height:4.2rem}
  .signature strong{font-size:1.15rem}
  .wordmark .signature span{font-size:.82rem;margin-left:.06rem}
  .tools button{min-width:2.1rem}
+}
+@media(max-width:350px){
+ .wordmark .headshot{width:1.55rem;align-self:flex-start}
+ .wordmark .headshot + .signature small.short-role{margin-left:-1.99rem;margin-top:.42rem}
 }
 /* Put a specific result and its explanation within reach on first load. */
 [data-page=home] .headline{padding:clamp(1rem,1.6vw,1.75rem) 0 .15rem}
@@ -373,7 +375,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
  .studyrow .readlinks{column-gap:1.05rem}
  .library{padding-block:1.8rem .65rem}
  .bio{gap:1rem}
- .bio .photo{width:min(54%,12rem)}
+ .bio .photo{width:min(44%,9.5rem);padding:.5rem .5rem 1.08rem}
 }
 /* In a narrow window the heading and portrait still fit alongside their text. */
 @media(min-width:540px) and (max-width:820px){

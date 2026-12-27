@@ -11,7 +11,7 @@
 
   <nav class="publication-resources" aria-label="{% if is_chinese %}论文资源{% else %}Paper resources{% endif %}">
     <a href="{{ publication.paper_url }}">{% if is_chinese %}论文{% else %}Paper{% endif %}</a>
-    {% if publication.data_url %}<a href="{{ publication.data_url }}">{% if is_chinese %}数据{% else %}Data{% endif %}</a>{% endif %}
+    {% if publication.data_url %}<a href="{{ publication.data_url }}">{% if is_chinese %}{{ publication.data_label_zh | default: '数据' | escape }}{% else %}{{ publication.data_label | default: 'Data' | escape }}{% endif %}</a>{% endif %}
     {% if publication.code_url %}<a href="{{ publication.code_url }}">{% if is_chinese %}代码{% else %}Code{% endif %}</a>{% endif %}
     {% if publication.code_archive_url %}<a href="{{ publication.code_archive_url }}">{% if is_chinese %}代码存档{% else %}Code archive{% endif %}</a>{% endif %}
     {% if publication.supplement_url %}<a href="{{ publication.supplement_url }}">{% if is_chinese %}补充材料{% else %}Supplement{% endif %}</a>{% endif %}

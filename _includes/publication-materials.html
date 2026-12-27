@@ -1,7 +1,7 @@
 {% assign resource_paper = site.publications | where: 'summary_slug', include.slug | first %}
 {% if resource_paper.data_url or resource_paper.code_url or resource_paper.code_archive_url %}
 <span class="publication-materials" role="group" aria-label="{% if page.lang == 'zh-CN' %}研究数据与代码{% else %}Research data and code{% endif %}">
-  {% if resource_paper.data_url %}<a href="{{ resource_paper.data_url | escape }}">{% if page.lang == 'zh-CN' %}数据{% else %}Data{% endif %}</a>{% endif %}
+  {% if resource_paper.data_url %}<a href="{{ resource_paper.data_url | escape }}">{% if page.lang == 'zh-CN' %}{{ resource_paper.data_label_zh | default: '数据' | escape }}{% else %}{{ resource_paper.data_label | default: 'Data' | escape }}{% endif %}</a>{% endif %}
   {% if resource_paper.code_url %}
     {% if resource_paper.data_url %}<span aria-hidden="true">·</span>{% endif %}
     <a href="{{ resource_paper.code_url | escape }}">{% if page.lang == 'zh-CN' %}代码{% else %}Code{% endif %}</a>

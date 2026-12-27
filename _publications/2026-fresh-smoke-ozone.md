@@ -92,7 +92,7 @@ citation: "Jin, L., Coggon, M. M., Permar, W., Juncosa Calahorrano, J. F., Palm,
 
 Flying through the same smoke plume several times doesn’t guarantee that we’re sampling the same air. To see how the smoke changes, the crew flies farther downwind with each pass, trying to sample the same air as it drifts away from the fire.
 
-Observations like these are rare. Across three U.S. aircraft campaigns, we identified five plumes that we could follow this way in daylight for up to five hours.
+Opportunities like this are rare. Across three U.S. aircraft campaigns, we found five plumes we could follow this way in daylight. They came from both wildfires and planned burns. In one case, we had measurements only for the first hour. In two others, the aircraft sampled smoke up to five hours old.
 
 The smoke spread out as it traveled, so ozone concentrations alone couldn’t tell us how fast ozone was forming. We compared the extra ozone in each plume with the extra carbon monoxide, both measured relative to the surrounding air. By that measure, **ozone formed about four times as fast in one plume as in another.** Why?
 
