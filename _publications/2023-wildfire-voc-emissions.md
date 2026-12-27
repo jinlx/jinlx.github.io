@@ -117,6 +117,6 @@ Why those three? Fires release them, but they also form as other gases react in 
 
 The aircraft measured 161 volatile organic compounds (VOCs). We added up how much the fires released for every unit of carbon monoxide. The 14 types of VOCs in the model accounted for only **about half** of that total.
 
-Standard GEOS-Chem estimated that wildfires accounted for just **1% to 10%** of the VOCs emitted directly across the western U.S. during the two fire seasons.
+During the 2018 fire season, the original model estimated that wildfires accounted for about 10% of direct VOC emissions in the western U.S. In the milder 2019 season, that share was just 1–3%.
 
-When we accounted for the missing gases and the extra vegetation burned, we estimated that wildfires contributed **about 45% in 2018** and **about 10% in the milder 2019 season**.
+After accounting for the missing gases and the additional vegetation burned, we estimated that wildfires contributed **about 45% in 2018 and 10% in 2019**.
