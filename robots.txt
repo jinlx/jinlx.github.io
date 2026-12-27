@@ -1,4 +1,16 @@
 User-agent: ClaudeBot
 Disallow: /
 
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
 Sitemap: https://jinlx.github.io/sitemap.xml
