@@ -165,7 +165,7 @@ const fieldArt=(()=>{
     const gases=100-particles;
     const label=showCancer?t("Extra lifetime cancer risk","烟雾带来的额外终生患癌风险"):t("Chronic noncancer hazard index","慢性非致癌危害指数");
     const note=showCancer
-      ? t("High-end estimate: a smoke season like 2020’s every year for 70 years. Assuming one-tenth the cancer risk from the same particle exposure gave a nearly even split.","按上限估算，假设连续 70 年都遇上和 2020 年一样的烟季。如果把同等颗粒物暴露带来的患癌风险调低到原来的十分之一，两类污染物就各占一半左右。")
+      ? t("High-end estimate: a smoke season like 2020’s every year for 70 years. If wildfire particles carried one-tenth as much cancer risk per unit of exposure, particles and gases would split the risk nearly evenly.","按上限估算，假设连续 70 年都遇上和 2020 年一样的烟季。如果野火细颗粒物的单位致癌风险只有常规假设的十分之一，颗粒物和有害气体带来的风险就各占一半左右。")
       : t("Based on annual average smoke exposure","按全年平均暴露水平估算");
     return `<div class="axis-label">${label}</div><div class="shares">
       <svg viewBox="0 0 140 140" aria-hidden="true" fill="none" stroke-width="14">

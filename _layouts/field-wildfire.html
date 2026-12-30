@@ -9,7 +9,7 @@ layout: field
       </svg>
       <h1 id="headline"><span data-zh="从山火到">{{ site.data.wildfire.headline[0][edition] }}</span><em data-zh="我们呼吸的空气">{{ site.data.wildfire.headline[1][edition] }}</em><span class="period" data-zh=""></span></h1>
       {% if page.view == "home" %}
-      <p class="study-jump"><span>{% if edition == 1 %}这四道互动题来自{% else %}Four interactive quizzes based on {% endif %}</span><a href="#lib-title"><span>{% if edition == 1 %}三篇已发表的论文{% else %}three published studies{% endif %}</span><span aria-hidden="true"> ↓</span></a></p>
+      <p class="study-jump"><span>{% if edition == 1 %}以下四道互动题来自{% else %}Four interactive quizzes based on {% endif %}</span><a href="#lib-title"><span>{% if edition == 1 %}三篇已发表的论文{% else %}three published studies{% endif %}</span><span aria-hidden="true"> ↓</span></a></p>
       {% else %}
       <p data-zh="几百公里外烧起山火，烟却能飘到你窗前。这一路上，烟发生了哪些变化？">A fire hundreds of miles away can send smoke to your doorstep. What happens to it along the way?</p>
       {% endif %}
@@ -213,7 +213,7 @@ layout: field
       <button type="button" data-instrument="flight" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="飞机观测">{% if edition == 1 %}飞机观测{% else %}Aircraft{% endif %}</span></button>
       <button type="button" data-instrument="station" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="地面观测">{% if edition == 1 %}地面观测{% else %}Station{% endif %}</span></button>
       <button type="button" data-instrument="model" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="大气模型">{% if edition == 1 %}大气模型{% else %}Models{% endif %}</span></button>
-      <button type="button" data-instrument="satellite" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="卫星观测">{% if edition == 1 %}卫星观测{% else %}Satellite{% endif %}</span></button>
+      <button type="button" data-instrument="satellite" aria-controls="fieldbook" aria-haspopup="dialog"><span data-zh="卫星观测">{% if edition == 1 %}卫星观测{% else %}Satellites{% endif %}</span></button>
     </div>
     <p id="invite" role="status" hidden></p>
   </section>
@@ -244,8 +244,8 @@ layout: field
 {% if page.view == 'home' %}
 <section class="ongoing inner" id="stay-tuned" aria-labelledby="ongoing-title"><h2 id="ongoing-title">{% if edition == 1 %}正在研究的问题{% else %}Stay tuned{% endif %}</h2>
 <ol>
-  <li><strong>{% if edition == 1 %}野火烟雾中的呋喃类化合物{% else %}Furanoids in wildfire smoke{% endif %}</strong> — <span>{% if edition == 1 %}忽略这些气体会如何影响空气质量预测？{% else %}How do overlooked wildfire gases affect air quality predictions?{% endif %}</span></li>
-  <li><strong>{% if edition == 1 %}卫星观测{% else %}Satellite observations{% endif %}</strong> — <span>{% if edition == 1 %}在几场野火中观察到的臭氧生成规律，在美国本土其他地区也成立吗？{% else %}Do the patterns of ozone formation seen in a few smoke plumes hold across the contiguous U.S.?{% endif %}</span></li>
+  <li><strong>{% if edition == 1 %}野火烟雾中的呋喃类化合物{% else %}Furanoids in wildfire smoke{% endif %}</strong> — <span>{% if edition == 1 %}忽略这些气体会如何影响空气质量预测？{% else %}How do these overlooked wildfire gases affect air quality predictions?{% endif %}</span></li>
+  <li><strong>{% if edition == 1 %}卫星观测{% else %}Satellite observations{% endif %}</strong> — <span>{% if edition == 1 %}在几股烟羽中观察到的臭氧生成规律，在美国本土更大范围内也成立吗？{% else %}Do the patterns of ozone formation seen in a few smoke plumes hold across the contiguous U.S.?{% endif %}</span></li>
 </ol>
 </section>
 {% endif %}

@@ -125,7 +125,7 @@ One way to spot the switch is to compare the concentrations of formaldehyde and 
 
 We tried two ways to improve the models: describe the reactions in more detail or include more of the gases that fires release. **For OH and ozone in these plumes, the choice of gases mattered more.**
 
-Some of the gases that fires release are especially reactive. These volatile organic compounds (VOCs) use up OH in reactions that can also help make ozone. When we used a shorter list of gases, the models underestimated the ability of VOCs to remove OH by nearly half. Acrolein, 1,3-butadiene and a family of gases called furanoids accounted for about three-quarters of that gap.
+Some of the gases that fires release are especially reactive. These volatile organic compounds (VOCs) use up OH in reactions that can also help make ozone. When we used a shorter list of gases, the models underestimated the ability of VOCs to remove OH by nearly half. Acrolein, 1,3-butadiene, and a family of gases called furanoids accounted for about three-quarters of that gap.
 
 With these gases missing, the models predicted up to 50% more OH than we inferred from the aircraft data. Yet in the two plumes where ozone formation was most sensitive to VOCs, the rise in ozone relative to carbon monoxide was 20% to 30% smaller than we measured.
 

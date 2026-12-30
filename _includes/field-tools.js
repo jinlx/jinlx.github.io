@@ -52,8 +52,8 @@ function mountTools(ui) {
       studies: ['emissions','age']
     },
     station: {
-      name: ['Wildfire smoke at ground level', '野火烟雾的地面观测'],
-      type: ['Missoula Science Observatory (MSO)', '米苏拉科学观测站（MSO）'],
+      name: ['Missoula Science Observatory (MSO)', '米苏拉科学观测站（MSO）'],
+      type: ['Ground observations', '地面观测'],
       intro: [
         'Wildfire smoke can travel for days before reaching a community. The gases we measure at ground level offer clues to how the smoke changed along the way.',
         '野火烟雾有时要飘上好几天才到城里。看看烟里还剩下哪些气体、各有多少，就能推断烟雾在途中发生了哪些变化。'

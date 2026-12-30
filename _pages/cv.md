@@ -20,7 +20,7 @@ last_modified_at: "2026-12-21"
 
 **{{ cv.current_position.title }}**, {{ cv.current_position.institution }}, {{ cv.current_position.years }}{% if cv.current_position.note %} *({{ cv.current_position.note }})*{% endif %}
 
-{{ cv.current_position.focus }}
+**Research focus:** {{ cv.current_position.focus }}.
 
 ## Education
 

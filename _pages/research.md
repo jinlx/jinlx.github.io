@@ -4,7 +4,7 @@ title: "Research"
 permalink: /research/
 author_profile: true
 classes: research-page
-excerpt: "Lixu Jin studies wildfire emissions, smoke chemistry and exposure to air pollution using aircraft, ground stations, satellites and atmospheric models."
+excerpt: "Lixu Jin studies wildfire emissions, smoke chemistry, and exposure to air pollution using aircraft, ground stations, satellites, and atmospheric models."
 last_modified_at: "2026-12-26"
 redirect_from:
   - /researches/
@@ -32,12 +32,12 @@ redirect_from:
 
 <h2 id="furanoid-chemistry">Chemical mechanism development</h2>
 
-<p>Which wildfire gases matter most for predicting ozone? In our fresh smoke simulations, models with a shorter list of VOCs underestimated the total reactivity of those gases with OH. Acrolein, 1,3-butadiene and furanoids together explained about three quarters of that shortfall. I’m now testing how the reactions of furanoids and their oxidation products affect predictions of OH and ozone.</p>
+<p>Which wildfire gases matter most for predicting ozone? In our fresh smoke simulations, models with a shorter list of VOCs underestimated the total reactivity of those gases with OH. Acrolein, 1,3-butadiene, and furanoids together explained about three-quarters of that shortfall. I’m now testing how the reactions of furanoids and their oxidation products affect predictions of OH and ozone.</p>
 
 <p class="research-citations"><strong>Related publications:</strong> <span class="research-citation"><a href="https://doi.org/10.1126/sciadv.ads2157" aria-describedby="research-paper-5">Jin et al., 2026, <em>Sci. Adv.</em></a><span role="tooltip" id="research-paper-5">Ozone photochemistry in fresh biomass burning smoke over the United States</span></span> <span aria-hidden="true">·</span> <span class="research-citation"><a href="https://doi.org/10.1039/D2EA00063F" aria-describedby="research-paper-6">Permar et al., 2023, <em>Environ. Sci.: Atmos.</em></a><span role="tooltip" id="research-paper-6">Atmospheric OH reactivity in the western United States determined from comprehensive gas-phase measurements during WE-CAN</span></span></p>
 
 <h2 id="exposure-health">Air quality and human exposure</h2>
 
-<p>How do errors in air quality models affect estimates of exposure and health risks? I compare predictions for ozone, fine particles (PM₂.₅) and hazardous gases with ground measurements. In our study of aged smoke, the version of GEOS-Chem we tested left out acrolein. That gas alone accounted for more than half of the chronic noncancer hazard index we estimated from ground measurements.</p>
+<p>How do errors in air quality models affect estimates of exposure and health risks? I compare predictions for ozone, fine particles (PM₂.₅), and hazardous gases with ground measurements. In our study of aged smoke, the version of GEOS-Chem we tested left out acrolein. That gas alone accounted for more than half of the chronic noncancer hazard index we estimated from ground measurements.</p>
 
 <p class="research-citations"><strong>Related publication:</strong> <span class="research-citation"><a href="https://doi.org/10.5194/acp-26-11047-2026" aria-describedby="research-paper-7">Jin et al., 2026, <em>ACP</em></a><span role="tooltip" id="research-paper-7">Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city</span></span></p>

@@ -35,7 +35,7 @@
     "跟着烟走四站，了解三项野火烟雾研究和研究方法"
   ],
   "alt": [
-    "A research plane crosses a wildfire plume as a satellite passes overhead. Smoke drifts over the mountains, through town and past a brown bear in firefighter gear walking by the riverside air monitor.",
+    "A research plane crosses a wildfire plume as a satellite passes overhead. Smoke drifts over the mountains, through town, and past a brown bear in firefighter gear walking by the riverside air monitor.",
     "卫星从上空掠过，科研飞机穿过烟羽。山火的烟越过群山，飘进小城。河边的空气监测站旁，一只穿着消防服的棕熊正从薄烟中走过。"
   ],
   "tools": [
@@ -196,16 +196,16 @@
         "野火烟雾中的化学反应有多快？"
       ],
       "setting": [
-        "We tracked five fresh smoke plumes by plane. Many gases in smoke react with OH, a molecule called the hydroxyl radical.",
-        "我们用科研飞机追踪了五股刚离开火场的烟。烟里的许多气体都能和羟基自由基（OH）发生反应。"
+        "We tracked five fresh smoke plumes by plane as they drifted downwind.",
+        "我们用科研飞机追踪了五股刚离开火场、随风飘散的烟。"
       ],
       "question": [
-        "Where does the gas react faster?",
-        "这种气体在哪儿反应得更快？"
+        "Where do gases react faster?",
+        "气体在哪儿反应得更快？"
       ],
       "setup": [
-        "Put equal amounts of the same gas in fresh smoke and in ordinary air. Where will OH use up more of the gas in one hour?",
-        "把同一种气体分成两等份，一份放进刚冒出的烟里，一份放进普通空气里。一小时内，哪边会有更多的气体和 OH 发生反应？"
+        "Many smoke gases react with a short-lived molecule called the hydroxyl radical (OH). Put equal amounts of the same gas in fresh smoke and in ordinary air. Where will OH use up more of it in one hour?",
+        "烟里的许多气体都会和羟基自由基（OH）发生反应。把同一种气体分成两等份，分别放进刚冒出的烟里和普通空气里。一小时内，哪边会有更多气体被 OH 消耗掉？"
       ],
       "choices": [
         [
@@ -264,7 +264,7 @@
         "浓烟天的臭氧一定更多吗？"
       ],
       "sketchAlt": [
-        "Possible smoke paths from California, Oregon and Idaho to the ground station in Missoula, Montana.",
+        "Possible smoke paths from California, Oregon, and Idaho to the ground station in Missoula, Montana.",
         "示意图：烟雾可能从加州、俄勒冈州和爱达荷州飘到蒙大拿州米苏拉的地面观测站。"
       ],
       "setting": [

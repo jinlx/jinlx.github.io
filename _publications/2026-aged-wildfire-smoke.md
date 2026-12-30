@@ -53,7 +53,7 @@ key_figure: "/images/publications/2026-aged-wildfire-smoke/key-figure.png"
 key_figure_width: 600
 key_figure_height: 518
 key_figure_alt: "Smoke reaching a community. Fine particles accounted for most of the estimated excess cancer risk. Gases accounted for most of the hazard index for other long-term effects."
-key_figure_caption: "Orange shows the share from particles and blue the share from gases. The estimate of 100 extra cancer cases per million people assumes repeated smoke seasons. A hazard index (HI) of 3 does not mean anyone was three times as likely to get sick. Jin et al. (2026), CC BY 4.0."
+key_figure_caption: "Orange shows the share from particles and blue the share from gases. The estimate of 100 extra cancer cases per million people assumes repeated smoke seasons. A hazard index (HI) of 3 does not mean anyone is three times as likely to get sick. Jin et al. (2026), CC BY 4.0."
 license_url: "https://creativecommons.org/licenses/by/4.0/"
 keywords:
   - "aged wildfire smoke"
@@ -68,9 +68,9 @@ abstract: >-
 citation: "Jin, L., Tan, L., Ketcherside, D. T., Selimovic, V., Nauman, K., Yokelson, R. J., and Hu, L. (2026). Characterizing emissions, chemistry, and health impacts of aged wildfire smoke in a western US city. Atmospheric Chemistry and Physics, 26, 11047–11066. https://doi.org/10.5194/acp-26-11047-2026"
 ---
 
-On September 8, winds swept smoke from Oregon and California west over the Pacific. Then the wind turned. The smoke drifted back inland, mixing with smoke from other fires. By September 11, satellites could see a long ribbon of smoke stretching into western Montana.
+On September 8, 2020, winds swept smoke from Oregon and California west over the Pacific. Then the wind turned. The smoke drifted back inland, mixing with smoke from other fires. By September 11, satellites could see a long ribbon of smoke stretching into western Montana.
 
-That was the heaviest of three waves of smoke to reach Missoula that month. Nearby fires may have added to the mix. During smoky hours, fine particles (PM₂.₅) averaged 43&nbsp;ug/m3, **about seven times the usual local level**. The highest hourly reading was 120&nbsp;ug/m3.
+That was the heaviest of three waves of smoke to reach Missoula that month. Nearby fires may have added to the mix. During smoky hours, fine particles (PM₂.₅) averaged 43&nbsp;µg/m³, **about seven times the usual local level**. The highest hourly reading was 120&nbsp;µg/m³.
 
 To tell when smoke reached the ground, we compared satellite maps of smoke overhead with local measurements of particles and gases. We tracked 75 organic gases hour by hour.
 
@@ -108,4 +108,4 @@ For long-term effects other than cancer, we compared annual average exposure wit
 
 <p id="four-findings">The version of GEOS-Chem we tested left out acrolein. That one gas accounted for <strong>more than half of the chronic noncancer hazard index</strong> we estimated from ground measurements.</p>
 
-Using the original model predictions instead of measured concentrations gave us a hazard index only one-tenth as high. The estimated extra lifetime cancer risk was about 40% lower. These estimates reflect one season in one city. They don’t tell us how many people got sick.
+Using the original model predictions instead of measured concentrations gave us a hazard index only one-tenth as high. The estimated extra lifetime cancer risk was about 40% lower. These estimates reflect one season in one city. They don’t tell us how many people will get sick.

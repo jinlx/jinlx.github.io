@@ -10,7 +10,7 @@ excerpt: "Invited talks, conference presentations, and posters on wildfire smoke
 <p class="page__updated">Updated December 1, 2026</p>
 
 ## Invited talks
-- **L. Jin** *et al.* (2027): A Satellite View of Ozone Chemistry from Fresh Biomass-Burning Plumes to Downwind Cities (invited). *29th Conference on Atmospheric Chemistry, 107th AMS Annual Meeting, Denver, CO, January 2027.*
+- **L. Jin** *et al.* (2027): A Satellite View of Ozone Chemistry from Fresh Biomass-Burning Plumes to Downwind Cities. *29th Conference on Atmospheric Chemistry, 107th AMS Annual Meeting, Denver, CO, January 2027.*
 
 - **L. Jin** *et al.* (2026): Plumes to People: Constraining Wildfire Smoke Emissions, Chemistry, and Health Impacts. *Rutgers University departmental seminar, New Brunswick, NJ, May 2026.*
 

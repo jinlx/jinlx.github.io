@@ -72,7 +72,7 @@ key_figure: "/images/publications/2023-wildfire-voc-emissions/key-figure.png"
 key_figure_width: 882
 key_figure_height: 691
 key_figure_alt: "Aircraft measurements of carbon monoxide at different heights are generally higher than the three standard model predictions. Tripling emissions in one test brings the two closer."
-key_figure_caption: "Farther right means more carbon monoxide. At most heights, the black line (aircraft measurements) lies to the right of the red, blue and orange lines (our three model runs). The gray line shows what happened when we tripled the fire emissions in one run. Figure 3 from Jin et al. (2023), CC BY 4.0."
+key_figure_caption: "Farther right means more carbon monoxide. At most heights, the black line (aircraft measurements) lies to the right of the red, blue, and orange lines (our three model runs). The gray line shows what happened when we tripled the fire emissions in one run. Figure 3 from Jin et al. (2023), CC BY 4.0."
 license_url: "https://creativecommons.org/licenses/by/4.0/"
 keywords:
   - "wildfire emissions"
@@ -91,7 +91,7 @@ In the summer of 2018, a research plane sampled 27 smoke plumes across the weste
 
 But spotting a fire is one thing. Estimating how much gas it releases is another. We ran the same air quality model, GEOS-Chem, with each inventory. All three runs predicted too little carbon monoxide and too little of most organic gases we compared.
 
-Take one inventory, called GFAS. We used air with little or no smoke as a baseline. For gases such as carbon monoxide, propane, benzene and toluene, the increases above that baseline were **three to seven times** what the model predicted.
+Take one inventory, called GFAS. We used air with little or no smoke as a baseline. For gases such as carbon monoxide, propane, benzene, and toluene, the increases above that baseline were **three to seven times** what the model predicted.
 
 {% include publication-figure.html %}
 
@@ -103,7 +103,7 @@ At seven of nine ground stations, GEOS-Chem also predicted too little carbon mon
 
 We also tried five ways of estimating how high the smoke rose. None explained the gap.
 
-GFAS assigns a plume height of zero to areas without fires. Those zeros can pull down a simple average of plume heights across a model grid cell. To better estimate how high the smoke rose, we gave more weight to areas with higher fire emissions.
+One of those tests addressed a quirk in GFAS, which assigns a plume height of zero to areas without fires. Those zeros can pull down a simple average of plume heights across a model grid cell. To better estimate how high the smoke rose, we gave more weight to areas with higher fire emissions.
 
 For several gases, GEOS-Chem came close to the measured ratios of each gas to carbon monoxide. Yet it underestimated the concentrations of both the gases and carbon monoxide. The most likely explanation was that the inventories **underestimated how much vegetation burned**.
 
@@ -111,7 +111,7 @@ The inventories also disagreed on the mix of gases. Estimates for 14 types of or
 
 <h2 id="topic-secondary-gases">Would raising the emissions fix the problem?</h2>
 
-We tried tripling the fire emissions in GFAS. This was a test, not a correction to apply to every fire. The model came much closer to the aircraft measurements for carbon monoxide and most gases emitted directly by fires. It still predicted too little formaldehyde, formic acid and acetic acid.
+We tried tripling the fire emissions in GFAS. This was a test, not a correction to apply to every fire. The model came much closer to the aircraft measurements for carbon monoxide and most gases emitted directly by fires. It still predicted too little formaldehyde, formic acid, and acetic acid.
 
 Why those three? Fires release them, but they also form as other gases react in the drifting smoke. The model may have missed some of those starting gases or the reactions that produce these pollutants.
 
