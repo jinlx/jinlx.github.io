@@ -105,6 +105,20 @@ const fieldArt=(()=>{
     return `<svg viewBox="0 0 360 224" stroke-linecap="round" stroke-linejoin="round">${scenes[id]}</svg>`;
   }
 
+  function emissions(_,t){
+    const row=(name,val,p,muted)=>`<div class="bar-row">
+      <span class="bar-name">${name}</span>
+      <b class="bar-val">${val}</b>
+      <span class="bar-track half" aria-hidden="true"><span class="bar-fill${muted?" muted":""}" style="--p:${p}"></span></span>
+    </div>`;
+    return `<div class="axis-label">${t("Wildfire share of organic gases (2018)","2018 年有机气体排放中的野火占比")}</div>
+      <div class="bars">
+        ${row(t("Standard model","常规模型"),t("≈ 10%","约 10%"),"10%",true)}
+        ${row(t("With aircraft data","结合飞机观测"),t("≈ 45%","约 45%"),"45%",false)}
+        <div class="bar-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+      </div>
+      <small>${t("Western U.S. wildfire season · Direct organic-gas emissions","美国西部野火季 · 有机气体直接排放估算")}</small>`;
+  }
   function age(_,t){
     const clock=(kind,label,value)=>`<div>
       <svg viewBox="0 0 164 164" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${dial(82,91,66,kind)}</svg>
@@ -112,7 +126,7 @@ const fieldArt=(()=>{
     return `<div class="clocks">
       ${clock("hour",t("Time in the air","实际经过的时间"),t("1 hour","1 小时"))}
       ${clock("chemical",t("Chemical age","化学年龄"),t("≈ 3–4 hours","约 3–4 小时"))}</div>
-      <small>${t("Chemical age is the time it would take to get the same OH exposure in ordinary air.","在普通空气里，接触到同样多的 OH 要花多久？这段时间就是化学年龄。")}</small>`;
+      <small>${t("In fresh sunlit smoke, 1 hour of chemistry equals roughly 3–4 hours in ordinary air.","在照着阳光的新鲜烟雾里，1 小时的化学变化约抵得上普通空气里的 3–4 小时。")}</small>`;
   }
   function sunlight(t){
     // Same valley and sun on both sides. Only the smoke and light change.
@@ -141,11 +155,11 @@ const fieldArt=(()=>{
   // A schematic of the three smoothed trends in Jin et al. (2026), Fig. 6B.
   // Horizontal position represents daytime PM2.5, not time. The GEOS-Chem
   // trend stops earlier, as in the paper. No individual days are reconstructed.
-  function ozone(showLight,t){
-    if(showLight)return sunlight(t);
-    const description=t("Days are ordered from lower to higher daytime PM₂.₅. Measured ozone rose in light smoke but leveled off or fell in heavy smoke. Both models predicted it would keep rising.","横轴按各天白天的细颗粒物平均浓度从低到高排列。烟较淡的日子里，细颗粒物越多，实测臭氧浓度往往越高。烟很浓时，臭氧浓度持平或下降。两套模型却都预测臭氧浓度会继续升高。");
-    return `<div class="axis-label">${t("Highest 8-hour average ozone each day","每日最高 8 小时平均臭氧浓度")}</div>
-      <div class="legend-lines"><span>${t("Measured","实测")}</span><span>GEOS-Chem</span><span>AIRPACT</span></div>
+  function ozone(metric,t){
+    if(metric==="sunlight" || metric===1)return sunlight(t);
+    const description=t("Days are ordered from lighter to heavier smoke. Measured ozone rose in light smoke but leveled off or fell in heavy smoke. Both air-quality models predicted it would keep rising.","横轴按烟雾从淡到浓排列。烟较淡时，实测臭氧浓度往往升高；烟很浓时，臭氧持平或下降。两套模型却都预测臭氧会继续升高。");
+    return `<div class="axis-label">${t("Ground-level ozone","地面臭氧浓度")}</div>
+      <div class="legend-lines"><span>${t("Measured","实测")}</span><span>${t("Global model","全球模型")}</span><span>${t("Regional forecast","区域预报模型")}</span></div>
       <svg viewBox="0 0 330 124" class="ozone" role="img" aria-label="${description}" fill="none" preserveAspectRatio="none">
         <path d="M10 6V114H322" stroke="currentColor" stroke-width="1.6"/>
         <path d="M11 30H322M11 58H322M11 86H322" stroke="var(--line)" stroke-dasharray="4 5"/>
@@ -156,17 +170,17 @@ const fieldArt=(()=>{
         </g>
       </svg>
       <div class="endlabels"><span>${t("Lighter smoke","烟较淡")}</span><span>${t("Heavier smoke","烟较浓")}</span></div>
-      <small>${t("Daytime average PM₂.₅ · Simplified trend across days in September 2020","白天 PM₂.₅ 平均浓度 · 2020 年 9 月各日数据的趋势示意图")}</small>`;
+      <small>${t("Smoothed trend across smoky days in Missoula, Sept. 2020","2020 年 9 月米苏拉烟雾天趋势示意图")}</small>`;
   }
   function health(metric,t){
     // Jin et al. (2026), Fig. 7A and B: shares of two separate screening measures.
     const showCancer=metric==="cancer";
     const particles=showCancer?90:12;
     const gases=100-particles;
-    const label=showCancer?t("Extra lifetime cancer risk","烟雾带来的额外终生患癌风险"):t("Chronic noncancer hazard index","慢性非致癌危害指数");
+    const label=showCancer?t("Extra lifetime cancer risk","额外终生患癌风险占比"):t("Other long-term health risks","其他长期健康风险占比");
     const note=showCancer
-      ? t("High-end estimate: a smoke season like 2020’s every year for 70 years. If wildfire particles carried one-tenth as much cancer risk per unit of exposure, particles and gases would split the risk nearly evenly.","按上限估算，假设连续 70 年都遇上和 2020 年一样的烟季。如果野火细颗粒物的单位致癌风险只有常规假设的十分之一，颗粒物和有害气体带来的风险就各占一半左右。")
-      : t("Based on annual average smoke exposure","按全年平均暴露水平估算");
+      ? t("Assuming a 2020-level smoke season every year for 70 years.","假设连续 70 年都遇上 2020 年级别的烟季。")
+      : t("Compares yearly smoke exposure against long-term health guidelines.","将全年烟雾暴露水平与长期健康参考值作对比估算。");
     return `<div class="axis-label">${label}</div><div class="shares">
       <svg viewBox="0 0 140 140" aria-hidden="true" fill="none" stroke-width="14">
         <circle cx="70" cy="70" r="61" stroke="var(--water)"/>
@@ -174,12 +188,12 @@ const fieldArt=(()=>{
         <g transform="translate(70 70)">${smokeSample(!showCancer)}</g>
       </svg>
       <dl>
-        <div><dt>${t("Fine particles","细颗粒物")}</dt><dd>${particles}%</dd></div>
-        <div><dt>${t("Hazardous gases","有害气体")}</dt><dd>${gases}%</dd></div>
+        <div><dt>${t("Tiny particles","细颗粒物")}</dt><dd>${particles}%</dd></div>
+        <div><dt>${t("Invisible gases","看不见的气体")}</dt><dd>${gases}%</dd></div>
       </dl></div>
       <small>${note}</small>`;
   }
-  const charts={age,transport:ozone,health};
+  const charts={emissions,age,transport:ozone,health};
   function spotlight(id){
     return id==="age"?`<svg viewBox="0 0 162 96" stroke-linecap="round" stroke-linejoin="round">
       ${dial(42,54,38,"hour")}${dial(119,54,38,"chemical")}</svg>`:"";

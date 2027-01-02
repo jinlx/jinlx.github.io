@@ -5,7 +5,7 @@ summary_intro: "After the rain on September 20, 2020, fine particle levels dropp
 related_title: "What reaches people far from a fire"
 quiz_links:
   - id: transport
-    label: "Did smokier days always mean more ozone?"
+    label: "Does thicker smoke always mean more ozone?"
   - id: health
     label: "How do the health risks from particles and gases differ?"
 description: "Ground measurements in Montana showed what remained in wildfire smoke after days in the air and why a model could get the timing right but miss how much pollution people breathed."

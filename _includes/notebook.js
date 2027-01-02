@@ -159,7 +159,7 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
       const copy=add(row,"div",null,"result-copy");
       const title=add(copy,"div",null,"result-title");
       if(graded){
-        add(title,"strong",correct?tr("Bingo!","答对了！"):tr("Not quite!","猜错啦！"));
+        add(title,"strong",correct?tr("Spot on!","答对了！"):tr("Good guess","其实不是"));
       }else if(!paired){
         add(title,"strong",tr("Answer","答案"));
       }
@@ -263,9 +263,15 @@ function startNotebook(chapter, fieldArt, mountTools, mountScene) {
     compare(0);
     $("#takeaway").setAttribute("aria-live","polite");
     $("#question").removeAttribute("aria-describedby");
+    const mainStudy=studies[s.study];
+    const storyLink=$("#story");
+    if(storyLink){
+      storyLink.href=tr("/","/zh/")+"publications/"+mainStudy.slug+"/";
+      storyLink.textContent=tr("Read the plain-language story","阅读完整通俗解读");
+    }
     const related=studies[s.relatedStudy];
     $("#paper-label").textContent=related?tr("Related papers:","相关论文："):tr("Paper:","论文原文：");
-    citePaper("original",studies[s.study]);
+    citePaper("original",mainStudy);
     $("#related-paper").hidden=!related;
     if(related)citePaper("related",related);
     else{

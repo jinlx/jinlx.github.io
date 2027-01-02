@@ -5,7 +5,7 @@ summary_intro: "Satellites spotted the fires. Our model generally put the smoke 
 related_title: "Underestimated wildfire emissions"
 quiz_links:
   - id: emissions
-    label: "How well did the model predict wildfire pollution?"
+    label: "What share of organic-gas pollution came from wildfires?"
 description: "Aircraft and ground measurements showed why knowing where a wildfire burned wasn’t enough to predict how much gas it released into the air."
 publication_date: "2023-05-31"
 last_modified_at: "2026-12-26"

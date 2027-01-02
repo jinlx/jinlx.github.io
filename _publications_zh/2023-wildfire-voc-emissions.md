@@ -4,7 +4,7 @@ summary_intro: "卫星看到了火场，模型也大致算对了烟往哪儿飘�
 related_title: "排放清单低估了多少野火排放？"
 quiz_links:
   - id: emissions
-    label: "模型算出的浓度比飞机实测的高还是低？"
+    label: "美国西部有多少有机气体排放来自野火？"
 description: "我们把两项机载观测计划和九个地面站的数据放在一起，追查模型为什么低估了美国西部野火带来的空气污染。"
 translation_of: "2023-wildfire-voc-emissions"
 publication_date: "2023-05-31"

@@ -9,9 +9,10 @@ layout: field
       </svg>
       <h1 id="headline"><span data-zh="从山火到">{{ site.data.wildfire.headline[0][edition] }}</span><em data-zh="我们呼吸的空气">{{ site.data.wildfire.headline[1][edition] }}</em><span class="period" data-zh=""></span></h1>
       {% if page.view == "home" %}
-      <p class="study-jump"><span>{% if edition == 1 %}以下四道互动题来自{% else %}Four interactive quizzes based on {% endif %}</span><a href="#lib-title"><span>{% if edition == 1 %}三篇已发表的论文{% else %}three published studies{% endif %}</span><span aria-hidden="true"> ↓</span></a></p>
+      <p class="study-jump map-cue"><span data-zh="点击画上的标签猜一猜，或点">{% if edition == 1 %}点击画上的标签猜一猜，或点{% else %}Pick a map pin for a quick quiz, or {% endif %}</span><span class="cue-i">i</span><span data-zh="探索研究工具——来自">{% if edition == 1 %}探索研究工具——来自{% else %} to explore our tools — from {% endif %}</span><a href="#lib-title"><span data-zh="三篇已发表的论文">{% if edition == 1 %}三篇已发表的论文{% else %}three published studies{% endif %}</span><span aria-hidden="true"> ↓</span></a></p>
       {% else %}
       <p data-zh="几百公里外烧起山火，烟却能飘到你窗前。这一路上，烟发生了哪些变化？">A fire hundreds of miles away can send smoke to your doorstep. What happens to it along the way?</p>
+      <p class="study-jump map-cue"><span data-zh="点击画上的标签猜一猜，或点">Pick a map pin for a quick quiz, or </span><span class="cue-i">i</span><span data-zh="看看我们怎么观测烟雾。"> to see how we study smoke.</span></p>
       {% endif %}
 
     </div>
@@ -236,6 +237,7 @@ layout: field
           {% if study.additionalFinding %}
           <p class="takeaway" data-zh="{{ study.additionalFinding[1] | escape }}">{{ study.additionalFinding[edition] | escape }}</p>
           {% endif %}
+          <p class="readlinks"><a href="{% if edition == 1 %}/zh{% endif %}/publications/{{ study.slug }}/" data-zh-url="/zh/publications/{{ study.slug }}/" data-zh="阅读通俗解读 →">{% if edition == 1 %}阅读通俗解读 →{% else %}Read the plain-language story →{% endif %}</a></p>
         </div>
       </article>
     {% endfor %}
@@ -244,8 +246,8 @@ layout: field
 {% if page.view == 'home' %}
 <section class="ongoing inner" id="stay-tuned" aria-labelledby="ongoing-title"><h2 id="ongoing-title">{% if edition == 1 %}正在研究的问题{% else %}Stay tuned{% endif %}</h2>
 <ol>
-  <li><strong>{% if edition == 1 %}野火烟雾中的呋喃类化合物{% else %}Furanoids in wildfire smoke{% endif %}</strong> — <span>{% if edition == 1 %}忽略这些气体会如何影响空气质量预测？{% else %}How do these overlooked wildfire gases affect air quality predictions?{% endif %}</span></li>
-  <li><strong>{% if edition == 1 %}卫星观测{% else %}Satellite observations{% endif %}</strong> — <span>{% if edition == 1 %}在几股烟羽中观察到的臭氧生成规律，在美国本土更大范围内也成立吗？{% else %}Do the patterns of ozone formation seen in a few smoke plumes hold across the contiguous U.S.?{% endif %}</span></li>
+  <li><strong>{% if edition == 1 %}被忽略的活性烟雾气体（呋喃类化合物）{% else %}Overlooked smoke gases (furanoids){% endif %}</strong> — <span>{% if edition == 1 %}这些木材燃烧释放的气体会如何影响空气质量预测？{% else %}How do these fast-reacting gases from burning wood affect air-quality predictions?{% endif %}</span></li>
+  <li><strong>{% if edition == 1 %}卫星观测{% else %}Satellite observations{% endif %}</strong> — <span>{% if edition == 1 %}在几股烟羽中观察到的臭氧生成规律，在全美更大范围内也成立吗？{% else %}Do the ozone patterns we saw in individual smoke plumes hold across the U.S.?{% endif %}</span></li>
 </ol>
 </section>
 {% endif %}

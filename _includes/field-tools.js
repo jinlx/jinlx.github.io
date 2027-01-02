@@ -23,6 +23,7 @@ function mountTools(ui) {
   const entries = {
     satellite: {
       name: ['TEMPO and TROPOMI','TEMPO 和 TROPOMI'],
+      hint: ['Satellites · Smoke from space','卫星 · 从太空看烟雾'],
       type: ['Satellite instruments','卫星观测'],
       intro: [
         'Aircraft and ground stations give us detailed measurements at specific locations. Satellites let us see how air pollution varies across entire regions.',
@@ -40,6 +41,7 @@ function mountTools(ui) {
     },
     flight: {
       name: ['WE-CAN and FIREX-AQ', 'WE-CAN 和 FIREX-AQ'],
+      hint: ['Research planes · Sampling smoke', '科研飞机 · 穿烟采样'],
       type: ['Aircraft campaigns', '飞机观测'],
       use: [
         'Research aircraft sample wildfire smoke near the fire and farther downwind. I use these measurements to study what fires emit and how chemical reactions change the smoke as it travels.',
@@ -53,6 +55,7 @@ function mountTools(ui) {
     },
     station: {
       name: ['Missoula Science Observatory (MSO)', '米苏拉科学观测站（MSO）'],
+      hint: ['Ground station · Local air monitor', '地面监测站 · 实测空气'],
       type: ['Ground observations', '地面观测'],
       intro: [
         'Wildfire smoke can travel for days before reaching a community. The gases we measure at ground level offer clues to how the smoke changed along the way.',
@@ -71,14 +74,15 @@ function mountTools(ui) {
     },
     model: {
       name: ['GEOS-Chem and F0AM', 'GEOS-Chem 和 F0AM'],
+      hint: ['Computer models · Simulating smoke', '大气模型 · 模拟烟雾'],
       type: ['Atmospheric chemistry models', '大气化学模型'],
       intro: [
         'I use GEOS-Chem to simulate where smoke travels and how it affects air quality downwind. I check its predictions against aircraft and ground measurements.',
         '我用 GEOS-Chem 模拟烟雾会飘到哪里，怎样影响下风向的空气质量，再用飞机和地面站的观测数据检验模拟结果。'
       ],
       use: [
-        'With F0AM, I zoom in on a single smoke plume. This box model lets me test which chemical reactions make ozone form faster in some plumes than in others.',
-        '为什么有的烟羽里臭氧生成得更快？我用箱式模型 F0AM 模拟烟羽内部的化学反应，找出造成这种差异的原因。'
+        'With F0AM, I zoom in on a single smoke plume. This plume-scale model lets me test which chemical reactions make ozone form faster in some plumes than in others.',
+        '为什么有的烟羽里臭氧生成得更快？我用专门模拟单股烟羽的模型 F0AM，测试究竟是哪些化学反应拉开了差距。'
       ],
       caption: ['The dashed line shows the flight path through the GEOS-Chem grid.', '方格代表 GEOS-Chem 的网格，虚线是科研飞机的航线。'],
       links: [
@@ -105,8 +109,7 @@ function mountTools(ui) {
     if(guide.open)return;
     owner=button;
     const kind=button.dataset.instrument;
-    hint.textContent=kind==='station' ? tr('MSO · Ground observations','MSO · 地面观测')
-      : entries[kind].name[ui.language];
+    hint.textContent=entries[kind].hint[ui.language];
     hint.hidden=false;
     const bounds=atlas.getBoundingClientRect(),box=button.getBoundingClientRect();
     const center=box.left-bounds.left+(box.width-hint.offsetWidth)/2;
